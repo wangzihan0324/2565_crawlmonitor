@@ -28,7 +28,7 @@
     }
 
     function formatNumber(value) {
-        var number = Number(value);
+        let number = Number(value);
         if (!isFinite(number)) {
             number = 0;
         }
@@ -41,7 +41,7 @@
     }
 
     function formatDecimal(value) {
-        var number = Number(value);
+        let number = Number(value);
         if (!isFinite(number)) {
             number = 0;
         }
@@ -58,29 +58,29 @@
     }
 
     function buildDoughnutTooltipLabel(context) {
-        var value = context.raw;
-        var total = 0;
+        let value = context.raw;
+        let total = 0;
         if (typeof value !== 'number') {
             value = Number(value) || 0;
         }
         if (context.dataset && Array.isArray(context.dataset.data)) {
             total = context.dataset.data.reduce(function (sum, item) {
-                var current = Number(item);
+                let current = Number(item);
                 return sum + (isFinite(current) ? current : 0);
             }, 0);
         }
 
-        var percentage = total > 0 ? value / total * 100 : 0;
-        var label = context.label ? context.label + ': ' : '';
+        let percentage = total > 0 ? value / total * 100 : 0;
+        let label = context.label ? context.label + ': ' : '';
         return label + formatNumber(value) + ' (' + formatDecimal(percentage) + '%)';
     }
 
     function buildValueTooltipLabel(context) {
-        var value = context.raw;
+        let value = context.raw;
         if (typeof value !== 'number') {
             value = context.parsed && typeof context.parsed === 'object' ? context.parsed.y : 0;
         }
-        var label = context.dataset && context.dataset.label ? context.dataset.label : '';
+        let label = context.dataset && context.dataset.label ? context.dataset.label : '';
         return label ? label + ': ' + formatNumber(value) : formatNumber(value);
     }
 
@@ -89,12 +89,12 @@
             return;
         }
 
-        var canvas = document.getElementById(script.getAttribute('data-wcm-chart') || '');
+        let canvas = document.getElementById(script.getAttribute('data-wcm-chart') || '');
         if (!canvas) {
             return;
         }
 
-        var config;
+        let config;
         try {
             config = JSON.parse(script.textContent || '{}');
         } catch (error) {
@@ -104,13 +104,13 @@
             return;
         }
 
-        var type = config.type === 'line' || config.type === 'doughnut' || config.type === 'pie' ? config.type : 'bar';
-        var isDoughnut = type === 'doughnut' || type === 'pie';
-        var chartOptions = config.options || {};
-        var stacked = !!chartOptions.stacked;
-        var horizontal = !!chartOptions.horizontal;
-        var gridColor = 'rgba(148, 163, 184, 0.18)';
-        var options = {
+        let type = config.type === 'line' || config.type === 'doughnut' || config.type === 'pie' ? config.type : 'bar';
+        let isDoughnut = type === 'doughnut' || type === 'pie';
+        let chartOptions = config.options || {};
+        let stacked = !!chartOptions.stacked;
+        let horizontal = !!chartOptions.horizontal;
+        let gridColor = 'rgba(148, 163, 184, 0.18)';
+        let options = {
             responsive: true,
             maintainAspectRatio: false,
             animation: prefersReducedMotion() ? false : { duration: 600, easing: 'easeOutQuart' },
@@ -172,7 +172,7 @@
                 options.scales.x.ticks.precision = 0;
                 options.scales.y.ticks.autoSkip = false;
                 options.scales.y.ticks.callback = function (value) {
-                    var label = this.getLabelForValue(value);
+                    let label = this.getLabelForValue(value);
                     return typeof label === 'string' && label.length > 22 ? label.slice(0, 21) + '…' : label;
                 };
             } else {
@@ -211,7 +211,7 @@
     onReady(function () {
         initCharts();
 
-        var root = document.querySelector('#divMain2 .wcm-zb');
+        let root = document.querySelector('#divMain2 .wcm-zb');
         if (!root) {
             return;
         }
@@ -223,7 +223,7 @@
                     return;
                 }
 
-                var message = form.getAttribute('data-wcm-confirm') || '确定执行此操作吗？';
+                let message = form.getAttribute('data-wcm-confirm') || '确定执行此操作吗？';
                 if (!window.confirm(message)) {
                     event.preventDefault();
                 }
@@ -233,14 +233,14 @@
         /* 复选框全选 / 取消全选。 */
         each(root.querySelectorAll('[data-wcm-check-toggle]'), function (button) {
             button.addEventListener('click', function () {
-                var name = button.getAttribute('data-wcm-check-toggle') || '';
-                var scope = button.closest('form') || root;
-                var boxes = scope.querySelectorAll('input[type="checkbox"][name="' + escapeSelectorValue(name) + '"]');
+                let name = button.getAttribute('data-wcm-check-toggle') || '';
+                let scope = button.closest('form') || root;
+                let boxes = scope.querySelectorAll('input[type="checkbox"][name="' + escapeSelectorValue(name) + '"]');
                 if (!boxes.length) {
                     return;
                 }
 
-                var allChecked = true;
+                let allChecked = true;
                 each(boxes, function (box) {
                     if (!box.checked) {
                         allChecked = false;
@@ -256,7 +256,7 @@
         /* 下拉筛选变更后自动提交所在表单。 */
         each(root.querySelectorAll('[data-wcm-autosubmit]'), function (field) {
             field.addEventListener('change', function () {
-                var form = field.form;
+                let form = field.form;
                 if (!form) {
                     return;
                 }
@@ -271,18 +271,18 @@
 
         /* 开关切换时同步旁边的文案（保存后才真正生效）。 */
         each(root.querySelectorAll('.wcm-zb-switch input[type="checkbox"]'), function (checkbox) {
-            var switchLabel = checkbox.closest('.wcm-zb-switch');
+            let switchLabel = checkbox.closest('.wcm-zb-switch');
             if (!switchLabel) {
                 return;
             }
 
-            var text = switchLabel.querySelector('.wcm-zb-switch-text');
+            let text = switchLabel.querySelector('.wcm-zb-switch-text');
             if (!text) {
                 return;
             }
 
-            var onText = text.getAttribute('data-wcm-on') || text.textContent;
-            var offText = text.getAttribute('data-wcm-off') || text.textContent;
+            let onText = text.getAttribute('data-wcm-on') || text.textContent;
+            let offText = text.getAttribute('data-wcm-off') || text.textContent;
 
             checkbox.addEventListener('change', function () {
                 text.textContent = checkbox.checked ? onText : offText;

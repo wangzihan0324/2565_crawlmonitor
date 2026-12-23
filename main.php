@@ -438,7 +438,7 @@ $wcm_chart_file = __DIR__ . '/assets/vendor/chart.umd.min.js';
 $wcm_chart_version = is_file($wcm_chart_file) ? (string) filemtime($wcm_chart_file) : '1';
 
 require $blogpath . 'zb_system/admin/admin_header.php';
-echo '<link rel="stylesheet" type="text/css" href="' . wcm_zb_ui_e($wcm_plugin_url . 'css/admin.css?v=' . $wcm_css_version) . '">' . "\n";
+echo '<link rel="stylesheet" href="' . wcm_zb_ui_e($wcm_plugin_url . 'css/admin.css?v=' . $wcm_css_version) . '">' . "\n";
 if (in_array($wcm_tab, $wcm_chart_tabs, true) && is_file($wcm_chart_file)) {
     echo '<script src="' . wcm_zb_ui_e($wcm_plugin_url . 'assets/vendor/chart.umd.min.js?v=' . $wcm_chart_version) . '" defer></script>' . "\n";
 }

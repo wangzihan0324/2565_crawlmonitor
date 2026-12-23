@@ -5,25 +5,25 @@
     'use strict';
 
     function init() {
-        var modal = document.getElementById('wcm-push-crawler-modal');
+        let modal = document.getElementById('wcm-push-crawler-modal');
         if (!modal) {
             return;
         }
 
-        var list = document.getElementById('wcm-push-crawler-list');
-        var title = document.getElementById('wcm-push-crawler-page');
-        var url = document.getElementById('wcm-push-crawler-url');
-        var published = document.getElementById('wcm-push-crawler-published');
-        var pushed = document.getElementById('wcm-push-crawler-pushed');
-        var close = modal.querySelector('.wcm-zb-push-modal-close');
-        var triggers = document.querySelectorAll('[data-wcm-push-crawler]');
+        let list = document.getElementById('wcm-push-crawler-list');
+        let title = document.getElementById('wcm-push-crawler-page');
+        let url = document.getElementById('wcm-push-crawler-url');
+        let published = document.getElementById('wcm-push-crawler-published');
+        let pushed = document.getElementById('wcm-push-crawler-pushed');
+        let close = modal.querySelector('.wcm-zb-push-modal-close');
+        let triggers = document.querySelectorAll('[data-wcm-push-crawler]');
 
         if (!list || !close || !triggers.length) {
             return;
         }
 
-        var opener = null;
-        var previousOverflow = '';
+        let opener = null;
+        let previousOverflow = '';
 
         function closeModal() {
             if (modal.hidden) {
@@ -39,7 +39,7 @@
         }
 
         function appendCell(row, text, className) {
-            var cell = document.createElement('td');
+            let cell = document.createElement('td');
             if (className) {
                 cell.className = className;
             }
@@ -48,9 +48,9 @@
         }
 
         function appendRow(crawler) {
-            var row = document.createElement('tr');
-            var nameCell = document.createElement('td');
-            var name = document.createElement('span');
+            let row = document.createElement('tr');
+            let nameCell = document.createElement('td');
+            let name = document.createElement('span');
 
             name.className = 'wcm-zb-push-detail-name';
             name.textContent = String(crawler.name || '');
@@ -65,7 +65,7 @@
         }
 
         function openModal(trigger) {
-            var crawlers = [];
+            let crawlers = [];
 
             try {
                 crawlers = JSON.parse(trigger.getAttribute('data-wcm-push-crawlers') || '[]');
@@ -86,8 +86,8 @@
                     }
                 });
             } else {
-                var emptyRow = document.createElement('tr');
-                var emptyCell = document.createElement('td');
+                let emptyRow = document.createElement('tr');
+                let emptyCell = document.createElement('td');
                 emptyCell.colSpan = 4;
                 emptyCell.textContent = '暂无抓取记录';
                 emptyRow.appendChild(emptyCell);
@@ -135,13 +135,13 @@
                 return;
             }
 
-            var focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+            let focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
             if (!focusable.length) {
                 return;
             }
 
-            var first = focusable[0];
-            var last = focusable[focusable.length - 1];
+            let first = focusable[0];
+            let last = focusable[focusable.length - 1];
 
             if (!modal.contains(document.activeElement)) {
                 event.preventDefault();
@@ -170,12 +170,12 @@
     'use strict';
 
     function initPushTips() {
-        var targets = document.querySelectorAll('[data-wcm-push-tip]');
+        let targets = document.querySelectorAll('[data-wcm-push-tip]');
         if (!targets.length) {
             return;
         }
 
-        var tip = document.createElement('div');
+        let tip = document.createElement('div');
         tip.className = 'wcm-zb-push-tip';
         tip.setAttribute('role', 'tooltip');
         tip.hidden = true;
@@ -193,11 +193,11 @@
             }
 
             tip.hidden = false;
-            var rect = target.getBoundingClientRect();
-            var gap = 8;
-            var padding = 10;
-            var left = rect.left;
-            var top = rect.bottom + gap;
+            let rect = target.getBoundingClientRect();
+            let gap = 8;
+            let padding = 10;
+            let left = rect.left;
+            let top = rect.bottom + gap;
 
             if (left + tip.offsetWidth > window.innerWidth - padding) {
                 left = window.innerWidth - tip.offsetWidth - padding;

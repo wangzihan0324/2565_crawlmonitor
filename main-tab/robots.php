@@ -28,7 +28,7 @@ $wcm_robots_css = $zbp->host . 'zb_users/plugin/2565_crawlmonitor/css/robots.css
 $wcm_robots_css_ver = @filemtime(dirname(__DIR__) . '/css/robots.css');
 $wcm_robots_token = $zbp->GetCSRFToken();
 ?>
-<link rel="stylesheet" type="text/css" href="<?php echo wcm_zb_ui_e($wcm_robots_css . '?v=' . (false === $wcm_robots_css_ver ? '1' : (string) $wcm_robots_css_ver)); ?>">
+<link rel="stylesheet" href="<?php echo wcm_zb_ui_e($wcm_robots_css . '?v=' . (false === $wcm_robots_css_ver ? '1' : (string) $wcm_robots_css_ver)); ?>">
 
 <div class="wcm-rb">
     <section class="wcm-rb-panel" id="wcm-rb-robots">

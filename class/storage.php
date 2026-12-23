@@ -8,13 +8,13 @@ if (!defined('ZBP_PATH')) {
 
 final class Storage
 {
-    public const TABLE = '%pre%wcm_hits';
+    public const TABLE = '%pre%plugin_2565_crawlmonitor_hits';
 
     public static function tableName(): string
     {
         global $zbp;
 
-        return $zbp->db->dbpre . 'wcm_hits';
+        return $zbp->db->dbpre . 'plugin_2565_crawlmonitor_hits';
     }
 
     public static function install(): bool
@@ -68,9 +68,9 @@ final class Storage
 
         $table = self::tableName();
         $indexes = array(
-            $zbp->db->dbpre . 'wcm_hits_time' => 'hit_Time',
-            $zbp->db->dbpre . 'wcm_hits_type' => 'hit_Type',
-            $zbp->db->dbpre . 'wcm_hits_ip'   => 'hit_IP',
+            $zbp->db->dbpre . 'plugin_2565_crawlmonitor_hits_time' => 'hit_Time',
+            $zbp->db->dbpre . 'plugin_2565_crawlmonitor_hits_type' => 'hit_Type',
+            $zbp->db->dbpre . 'plugin_2565_crawlmonitor_hits_ip'   => 'hit_IP',
         );
 
         foreach ($indexes as $name => $column) {

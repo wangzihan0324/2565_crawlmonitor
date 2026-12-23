@@ -18,10 +18,10 @@ function wcm_zb_push_table(): string
     global $zbp;
 
     if (is_object($zbp) && isset($zbp->db) && is_object($zbp->db) && isset($zbp->db->dbpre)) {
-        return (string) $zbp->db->dbpre . 'wcm_pushes';
+        return (string) $zbp->db->dbpre . 'plugin_2565_crawlmonitor_pushes';
     }
 
-    return 'wcm_pushes';
+    return 'plugin_2565_crawlmonitor_pushes';
 }
 
 function wcm_zb_push_datainfo(): array
@@ -69,8 +69,8 @@ function wcm_zb_push_ensure_indexes(): void
     $table = wcm_zb_push_table();
     $prefix = isset($zbp->db->dbpre) ? (string) $zbp->db->dbpre : '';
     $indexes = array(
-        $prefix . 'wcm_pushes_pushed_at' => 'pushed_at',
-        $prefix . 'wcm_pushes_post_id'   => 'post_id',
+        $prefix . 'plugin_2565_crawlmonitor_pushes_pushed_at' => 'pushed_at',
+        $prefix . 'plugin_2565_crawlmonitor_pushes_post_id'   => 'post_id',
     );
 
     foreach ($indexes as $name => $column) {

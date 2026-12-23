@@ -40,7 +40,7 @@ $wcm_push_css_file = __DIR__ . '/../css/push-details.css';
 $wcm_push_js_file = __DIR__ . '/../script/push-details.js';
 
 if (is_file($wcm_push_css_file)) {
-    echo '<link rel="stylesheet" type="text/css" href="' . wcm_zb_ui_e($wcm_plugin_url . 'css/push-details.css?v=' . filemtime($wcm_push_css_file)) . '">' . "\n";
+    echo '<link rel="stylesheet" href="' . wcm_zb_ui_e($wcm_plugin_url . 'css/push-details.css?v=' . filemtime($wcm_push_css_file)) . '">' . "\n";
 }
 if (is_file($wcm_push_js_file)) {
     echo '<script src="' . wcm_zb_ui_e($wcm_plugin_url . 'script/push-details.js?v=' . filemtime($wcm_push_js_file)) . '" defer></script>' . "\n";
