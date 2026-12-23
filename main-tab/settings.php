@@ -12,7 +12,7 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
 
 <form method="post" action="main.php?tab=settings" class="wcm-zb-form" autocomplete="off">
     <input type="hidden" name="wcm_action" value="save_settings">
-    <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e($zbp->GetCSRFToken()); ?>">
+    <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($zbp->GetCSRFToken()); ?>">
 
     <section class="wcm-zb-card">
         <div class="wcm-zb-card-head">
@@ -93,7 +93,7 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
                 </div>
                 <div class="wcm-zb-field-control">
                     <input class="wcm-zb-input wcm-zb-input--wide wcm-zb-mono" type="text" id="wcm-license-api-base" name="license_api_base"
-                           value="<?php echo wcm_zb_ui_e($wcm_api_base); ?>" placeholder="https://www.2565.cn" spellcheck="false" autocomplete="off">
+                           value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_api_base); ?>" placeholder="https://www.2565.cn" spellcheck="false" autocomplete="off">
                     <p class="wcm-zb-help">留空会恢复默认值 https://www.2565.cn。本地调试时也可以填写本地授权服务地址。</p>
                 </div>
             </div>
@@ -116,7 +116,7 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
         <form method="post" action="main.php?tab=settings"
               data-wcm-confirm="确定要清空全部爬虫日志吗？此操作无法撤销。">
             <input type="hidden" name="wcm_action" value="clear_logs">
-            <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e($zbp->GetCSRFToken()); ?>">
+            <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($zbp->GetCSRFToken()); ?>">
             <button type="submit" class="wcm-zb-btn wcm-zb-btn--danger">
                 <i class="icon-trash" aria-hidden="true"></i>
                 删除全部日志

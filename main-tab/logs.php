@@ -4,8 +4,8 @@ if (!defined('WCM_ZB_ADMIN')) {
     exit;
 }
 
-$wcm_filter_types = wcm_zb_types();
-$wcm_filters = \WCM\LogFilters::fromArray($_GET);
+$wcm_filter_types = wcm_zb_types_2565_crawlmonitor();
+$wcm_filters = \WCM\LogFilters_2565_crawlmonitor::fromArray($_GET);
 
 $wcm_type = isset($wcm_filters['type']) ? (string) $wcm_filters['type'] : '';
 $wcm_q = isset($wcm_filters['q']) ? (string) $wcm_filters['q'] : '';
@@ -17,12 +17,12 @@ $wcm_to = isset($wcm_filters['to']) ? (string) $wcm_filters['to'] : '';
 $wcm_logs_days = isset($wcm_filters['days']) ? (int) $wcm_filters['days'] : 0;
 $wcm_blocked = isset($wcm_filters['blocked']) ? (string) $wcm_filters['blocked'] : '';
 
-$wcm_per_page = (int) wcm_zb_ui_get('per_page', '20');
+$wcm_per_page = (int) wcm_zb_ui_get_2565_crawlmonitor('per_page', '20');
 if (!in_array($wcm_per_page, array(20, 50, 100), true)) {
     $wcm_per_page = 20;
 }
 
-$wcm_page = (int) wcm_zb_ui_get('paged', '1');
+$wcm_page = (int) wcm_zb_ui_get_2565_crawlmonitor('paged', '1');
 if ($wcm_page < 1) {
     $wcm_page = 1;
 }
@@ -34,7 +34,7 @@ $wcm_result = array(
     'per_page' => $wcm_per_page,
     'pages'    => 0,
 );
-$wcm_queried = wcm_zb_hit_page($wcm_filters, $wcm_page, $wcm_per_page);
+$wcm_queried = wcm_zb_hit_page_2565_crawlmonitor($wcm_filters, $wcm_page, $wcm_per_page);
 if (is_array($wcm_queried)) {
     $wcm_result = array_merge($wcm_result, $wcm_queried);
 }
@@ -42,7 +42,7 @@ if (is_array($wcm_queried)) {
 $wcm_items = array();
 foreach ($wcm_result['items'] as $wcm_row) {
     if (is_array($wcm_row)) {
-        $wcm_items[] = wcm_zb_ui_hit($wcm_row);
+        $wcm_items[] = wcm_zb_ui_hit_2565_crawlmonitor($wcm_row);
     }
 }
 
@@ -54,7 +54,7 @@ if ($wcm_current_page > $wcm_pages) {
 }
 $wcm_per_page = max(1, (int) $wcm_result['per_page']);
 
-$wcm_bot_options = wcm_zb_bot_options();
+$wcm_bot_options = wcm_zb_bot_options_2565_crawlmonitor();
 
 $wcm_log_params = $wcm_filters;
 if (20 !== $wcm_per_page) {
@@ -62,7 +62,7 @@ if (20 !== $wcm_per_page) {
 }
 
 $wcm_has_filter = array() !== $wcm_filters;
-$wcm_export_url = 'export.php' . (array() === $wcm_filters ? '' : '?' . http_build_query($wcm_filters));
+$wcm_export_url = 'admin/export.php' . (array() === $wcm_filters ? '' : '?' . http_build_query($wcm_filters));
 
 $wcm_page_numbers = array();
 if ($wcm_pages <= 7) {
@@ -93,8 +93,8 @@ if ($wcm_pages <= 7) {
             <option value="">所有类型</option>
             <option value="ai"<?php echo 'ai' === $wcm_type ? ' selected' : ''; ?>>所有 AI 爬虫</option>
             <?php foreach ($wcm_filter_types as $wcm_filter_type) { ?>
-                <option value="<?php echo wcm_zb_ui_e($wcm_filter_type); ?>"<?php echo $wcm_type === $wcm_filter_type ? ' selected' : ''; ?>>
-                    <?php echo wcm_zb_ui_e(wcm_zb_type_label($wcm_filter_type)); ?>
+                <option value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_filter_type); ?>"<?php echo $wcm_type === $wcm_filter_type ? ' selected' : ''; ?>>
+                    <?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_type_label_2565_crawlmonitor($wcm_filter_type)); ?>
                 </option>
             <?php } ?>
         </select>
@@ -108,8 +108,8 @@ if ($wcm_pages <= 7) {
                 $wcm_bot_name = isset($wcm_bot_row['bot_name']) ? (string) $wcm_bot_row['bot_name'] : '';
                 $wcm_bot_label = '' !== $wcm_bot_name ? $wcm_bot_name : $wcm_bot_key;
                 ?>
-                <option value="<?php echo wcm_zb_ui_e($wcm_bot_key); ?>"<?php echo $wcm_bot === $wcm_bot_key ? ' selected' : ''; ?>>
-                    <?php echo wcm_zb_ui_e($wcm_bot_label); ?>
+                <option value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_bot_key); ?>"<?php echo $wcm_bot === $wcm_bot_key ? ' selected' : ''; ?>>
+                    <?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_bot_label); ?>
                 </option>
             <?php } ?>
         </select>
@@ -120,19 +120,19 @@ if ($wcm_pages <= 7) {
     </label>
     <label class="wcm-zb-filter">
         <span>IP</span>
-        <input class="wcm-zb-input" type="text" name="ip" value="<?php echo wcm_zb_ui_e($wcm_ip); ?>">
+        <input class="wcm-zb-input" type="text" name="ip" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_ip); ?>">
     </label>
     <label class="wcm-zb-filter wcm-zb-filter--grow">
         <span>关键词</span>
-        <input class="wcm-zb-input" type="search" name="q" value="<?php echo wcm_zb_ui_e($wcm_q); ?>" placeholder="路径、查询字符串、爬虫名称或用户代理">
+        <input class="wcm-zb-input" type="search" name="q" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_q); ?>" placeholder="路径、查询字符串、爬虫名称或用户代理">
     </label>
     <label class="wcm-zb-filter">
         <span>起始日期</span>
-        <input class="wcm-zb-input" type="date" name="from" value="<?php echo wcm_zb_ui_e($wcm_from); ?>">
+        <input class="wcm-zb-input" type="date" name="from" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_from); ?>">
     </label>
     <label class="wcm-zb-filter">
         <span>结束日期</span>
-        <input class="wcm-zb-input" type="date" name="to" value="<?php echo wcm_zb_ui_e($wcm_to); ?>">
+        <input class="wcm-zb-input" type="date" name="to" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_to); ?>">
     </label>
     <label class="wcm-zb-filter">
         <span>时间范围</span>
@@ -161,7 +161,7 @@ if ($wcm_pages <= 7) {
     </label>
     <div class="wcm-zb-filter-actions">
         <button type="submit" class="wcm-zb-btn wcm-zb-btn--primary">筛选</button>
-        <a class="wcm-zb-btn wcm-zb-btn--ghost" href="<?php echo wcm_zb_ui_e(wcm_zb_ui_url('logs')); ?>">重置筛选</a>
+        <a class="wcm-zb-btn wcm-zb-btn--ghost" href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs')); ?>">重置筛选</a>
     </div>
 </form>
 
@@ -170,10 +170,10 @@ if ($wcm_pages <= 7) {
         <div>
             <h3 class="wcm-zb-card-title">请求日志</h3>
             <p class="wcm-zb-card-sub">
-                <?php echo wcm_zb_ui_num($wcm_total); ?> 条匹配记录 · 第 <?php echo (int) $wcm_current_page; ?> 页，共 <?php echo (int) $wcm_pages; ?> 页 · 每页 <?php echo (int) $wcm_per_page; ?> 条
+                <?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_total); ?> 条匹配记录 · 第 <?php echo (int) $wcm_current_page; ?> 页，共 <?php echo (int) $wcm_pages; ?> 页 · 每页 <?php echo (int) $wcm_per_page; ?> 条
             </p>
         </div>
-        <a class="wcm-zb-btn wcm-zb-btn--primary" href="<?php echo wcm_zb_ui_e($wcm_export_url); ?>">
+        <a class="wcm-zb-btn wcm-zb-btn--primary" href="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_export_url); ?>">
             <i class="icon-download" aria-hidden="true"></i>
             导出 CSV
         </a>
@@ -185,7 +185,7 @@ if ($wcm_pages <= 7) {
                 <p>没有爬虫请求匹配当前筛选条件。</p>
                 <?php if ($wcm_has_filter) { ?>
                     <div class="wcm-zb-empty-action">
-                        <a class="wcm-zb-btn wcm-zb-btn--ghost" href="<?php echo wcm_zb_ui_e(wcm_zb_ui_url('logs')); ?>">重置筛选</a>
+                        <a class="wcm-zb-btn wcm-zb-btn--ghost" href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs')); ?>">重置筛选</a>
                     </div>
                 <?php } ?>
             </div>
@@ -210,32 +210,32 @@ if ($wcm_pages <= 7) {
                             $wcm_hit_name = '' !== $wcm_hit['bot_name'] ? $wcm_hit['bot_name'] : $wcm_hit['bot_key'];
                             ?>
                             <tr>
-                                <td class="wcm-zb-nowrap"><?php echo wcm_zb_ui_e(wcm_zb_ui_time($wcm_hit['time'], 'Y-m-d H:i:s')); ?></td>
+                                <td class="wcm-zb-nowrap"><?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_time_2565_crawlmonitor($wcm_hit['time'], 'Y-m-d H:i:s')); ?></td>
                                 <td>
                                     <div class="wcm-zb-bot-cell">
-                                        <span class="wcm-zb-bot-name" title="<?php echo wcm_zb_ui_e($wcm_hit_name); ?>"><?php echo wcm_zb_ui_e($wcm_hit_name); ?></span>
+                                        <span class="wcm-zb-bot-name" title="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_hit_name); ?>"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_hit_name); ?></span>
                                         <?php if ('' !== $wcm_hit['bot_name'] && '' !== $wcm_hit['bot_key'] && $wcm_hit['bot_name'] !== $wcm_hit['bot_key']) { ?>
-                                            <span class="wcm-zb-bot-key"><?php echo wcm_zb_ui_e($wcm_hit['bot_key']); ?></span>
+                                            <span class="wcm-zb-bot-key"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_hit['bot_key']); ?></span>
                                         <?php } ?>
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="wcm-zb-type <?php echo wcm_zb_ui_e(wcm_zb_ui_tone_class($wcm_hit['type'])); ?>"><?php echo wcm_zb_ui_e(wcm_zb_type_label($wcm_hit['type'])); ?></span>
+                                    <span class="wcm-zb-type <?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_tone_class_2565_crawlmonitor($wcm_hit['type'])); ?>"><?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_type_label_2565_crawlmonitor($wcm_hit['type'])); ?></span>
                                 </td>
                                 <td>
                                     <div class="wcm-zb-path-cell">
-                                        <span class="wcm-zb-path" title="<?php echo wcm_zb_ui_e($wcm_hit_full); ?>"><?php echo wcm_zb_ui_e($wcm_hit_full); ?></span>
+                                        <span class="wcm-zb-path" title="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_hit_full); ?>"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_hit_full); ?></span>
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="wcm-zb-status wcm-zb-status--<?php echo wcm_zb_ui_e(wcm_zb_ui_status_tone($wcm_hit['status'])); ?>"><?php echo (int) $wcm_hit['status']; ?></span>
+                                    <span class="wcm-zb-status wcm-zb-status--<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_status_tone_2565_crawlmonitor($wcm_hit['status'])); ?>"><?php echo (int) $wcm_hit['status']; ?></span>
                                     <?php if ($wcm_hit['blocked']) { ?>
                                         <span class="wcm-zb-blocked-tag">已屏蔽</span>
                                     <?php } ?>
                                 </td>
-                                <td><span class="wcm-zb-ip" title="<?php echo wcm_zb_ui_e($wcm_hit['ip']); ?>"><?php echo wcm_zb_ui_e($wcm_hit['ip']); ?></span></td>
+                                <td><span class="wcm-zb-ip" title="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_hit['ip']); ?>"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_hit['ip']); ?></span></td>
                                 <td>
-                                    <span class="wcm-zb-ua" title="<?php echo wcm_zb_ui_e($wcm_hit['ua']); ?>"><?php echo wcm_zb_ui_e('' !== $wcm_hit['ua'] ? $wcm_hit['ua'] : '—'); ?></span>
+                                    <span class="wcm-zb-ua" title="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_hit['ua']); ?>"><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_hit['ua'] ? $wcm_hit['ua'] : '—'); ?></span>
                                 </td>
                             </tr>
                         <?php } ?>
@@ -247,7 +247,7 @@ if ($wcm_pages <= 7) {
                 <span class="wcm-zb-pager-info">第 <?php echo (int) $wcm_current_page; ?> 页，共 <?php echo (int) $wcm_pages; ?> 页</span>
                 <div class="wcm-zb-pager-links">
                     <?php if ($wcm_current_page > 1) { ?>
-                        <a class="wcm-zb-pager-link" href="<?php echo wcm_zb_ui_e(wcm_zb_ui_url('logs', array_merge($wcm_log_params, array('paged' => $wcm_current_page - 1)))); ?>" rel="prev">上一页</a>
+                        <a class="wcm-zb-pager-link" href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', array_merge($wcm_log_params, array('paged' => $wcm_current_page - 1)))); ?>" rel="prev">上一页</a>
                     <?php } else { ?>
                         <span class="wcm-zb-pager-link is-disabled" aria-disabled="true">上一页</span>
                     <?php } ?>
@@ -258,12 +258,12 @@ if ($wcm_pages <= 7) {
                         <?php } elseif ((int) $wcm_page_number === $wcm_current_page) { ?>
                             <span class="wcm-zb-pager-link is-active" aria-current="page"><?php echo (int) $wcm_page_number; ?></span>
                         <?php } else { ?>
-                            <a class="wcm-zb-pager-link" href="<?php echo wcm_zb_ui_e(wcm_zb_ui_url('logs', array_merge($wcm_log_params, array('paged' => (int) $wcm_page_number)))); ?>"><?php echo (int) $wcm_page_number; ?></a>
+                            <a class="wcm-zb-pager-link" href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', array_merge($wcm_log_params, array('paged' => (int) $wcm_page_number)))); ?>"><?php echo (int) $wcm_page_number; ?></a>
                         <?php } ?>
                     <?php } ?>
 
                     <?php if ($wcm_current_page < $wcm_pages) { ?>
-                        <a class="wcm-zb-pager-link" href="<?php echo wcm_zb_ui_e(wcm_zb_ui_url('logs', array_merge($wcm_log_params, array('paged' => $wcm_current_page + 1)))); ?>" rel="next">下一页</a>
+                        <a class="wcm-zb-pager-link" href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', array_merge($wcm_log_params, array('paged' => $wcm_current_page + 1)))); ?>" rel="next">下一页</a>
                     <?php } else { ?>
                         <span class="wcm-zb-pager-link is-disabled" aria-disabled="true">下一页</span>
                     <?php } ?>

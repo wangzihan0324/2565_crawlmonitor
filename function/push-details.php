@@ -13,17 +13,17 @@ if (!defined('WCM_ZB_PUSH_CRAWLER_LIMIT')) {
     define('WCM_ZB_PUSH_CRAWLER_LIMIT', 100);
 }
 
-function wcm_zb_push_url_path($url): string
+function wcm_zb_push_url_path_2565_crawlmonitor($url): string
 {
     $path = parse_url((string) $url, PHP_URL_PATH);
     if (!is_string($path) || '' === $path) {
         return '/';
     }
 
-    return wcm_zb_push_normalize_path($path);
+    return wcm_zb_push_normalize_path_2565_crawlmonitor($path);
 }
 
-function wcm_zb_push_normalize_path($path): string
+function wcm_zb_push_normalize_path_2565_crawlmonitor($path): string
 {
     $path = urldecode((string) $path);
     if ('' === $path) {
@@ -36,7 +36,7 @@ function wcm_zb_push_normalize_path($path): string
     return $path;
 }
 
-function wcm_zb_push_crawlers_for_paths(array $paths): array
+function wcm_zb_push_crawlers_for_paths_2565_crawlmonitor(array $paths): array
 {
     global $zbp;
 
@@ -44,7 +44,7 @@ function wcm_zb_push_crawlers_for_paths(array $paths): array
     $variants = array();
 
     foreach ($paths as $rawPath) {
-        $path = wcm_zb_push_normalize_path($rawPath);
+        $path = wcm_zb_push_normalize_path_2565_crawlmonitor($rawPath);
         if (!isset($normalized[$path])) {
             $normalized[$path] = array();
         }
@@ -60,8 +60,8 @@ function wcm_zb_push_crawlers_for_paths(array $paths): array
         return $normalized;
     }
 
-    $table = class_exists('\\WCM\\Storage')
-        ? \WCM\Storage::tableName()
+    $table = class_exists('\\WCM\\Storage_2565_crawlmonitor')
+        ? \WCM\Storage_2565_crawlmonitor::tableName()
         : $zbp->db->dbpre . 'wcm_hits';
 
     $sql = $zbp->db->sql->get()

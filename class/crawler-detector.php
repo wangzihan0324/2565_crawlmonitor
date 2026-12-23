@@ -10,7 +10,7 @@ if (!defined('ZBP_PATH')) {
 	exit;
 }
 
-final class CrawlerDetector {
+final class CrawlerDetector_2565_crawlmonitor {
 
 	public const TYPES = array(
 		'search',

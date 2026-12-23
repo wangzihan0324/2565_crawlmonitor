@@ -6,14 +6,14 @@ if (!defined('ZBP_PATH')) {
     exit;
 }
 
-final class LogFilters
+final class LogFilters_2565_crawlmonitor
 {
     public static function fromArray(array $source): array
     {
         $filters = array();
 
         $type = self::text($source, 'type');
-        if ('ai' === $type || in_array($type, Storage::types(), true)) {
+        if ('ai' === $type || in_array($type, Storage_2565_crawlmonitor::types(), true)) {
             $filters['type'] = $type;
         }
 

@@ -9,8 +9,17 @@
 ## 环境
 
 - Z-BlogPHP 1.7.5+
-- PHP 8.1+
+- PHP 8.1+（需启用 cURL 扩展）
 - 数据库：MySQL 或 SQLite
+
+## 代码结构
+
+- `include.php`：插件加载入口。
+- `class/`：设置、存储、统计、爬虫识别、策略文件等类与 trait。
+- `function/`：授权、推送和后台 UI 等按职责拆分的函数。
+- `main.php`、`main-tab/`、`views/`：后台主入口和页面模板。
+- `admin/`：导出、robots.txt / llms.txt 动作入口。
+- `css/`、`script/`：样式与脚本；`assets/` 为随插件提供的第三方图表库。
 
 ## 安装
 

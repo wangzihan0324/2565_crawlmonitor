@@ -17,10 +17,10 @@ if (empty($wcm_type_filters) || !is_array($wcm_type_filters)) {
             $wcm_filter_active = !empty($wcm_filter['active']);
             ?>
             <a class="wcm-zb-filter-tab<?php echo $wcm_filter_active ? ' is-active' : ''; ?>"
-               href="<?php echo wcm_zb_ui_e($wcm_filter_url); ?>"
+               href="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_filter_url); ?>"
                <?php echo $wcm_filter_active ? 'aria-current="page"' : ''; ?>>
-                <?php echo wcm_zb_ui_e($wcm_filter_label); ?>
-                <span class="wcm-zb-count"><?php echo wcm_zb_ui_num($wcm_filter_count); ?></span>
+                <?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_filter_label); ?>
+                <span class="wcm-zb-count"><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_filter_count); ?></span>
             </a>
         <?php } ?>
     </div>

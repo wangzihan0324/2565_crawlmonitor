@@ -9,14 +9,14 @@ $wcm_blocking_bots = $wcm_settings['blocking_bots'];
 $wcm_blocking_ips = $wcm_settings['blocking_ips'];
 $wcm_blocking_on = !empty($wcm_settings['blocking_enabled']);
 $wcm_blocking_rules = array_merge($wcm_blocking_types, $wcm_blocking_bots, $wcm_blocking_ips);
-$wcm_all_types = wcm_zb_types();
+$wcm_all_types = wcm_zb_types_2565_crawlmonitor();
 ?>
 
 <div class="wcm-zb-note">
     <i class="icon-exclamation-triangle" aria-hidden="true"></i>
     <div>
         屏蔽依据 User-Agent、爬虫标识与 IP，User-Agent 可以被伪造，因此它不能替代 WAF 或 DDoS 防护。被屏蔽的请求在开启采集时仍会记录到请求日志中。
-        <a href="<?php echo wcm_zb_ui_e(wcm_zb_ui_url('logs', array('blocked' => '1'))); ?>">查看已屏蔽日志</a>
+        <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', array('blocked' => '1'))); ?>">查看已屏蔽日志</a>
     </div>
 </div>
 
@@ -29,7 +29,7 @@ $wcm_all_types = wcm_zb_types();
 
 <form method="post" action="main.php?tab=blocking" class="wcm-zb-form" autocomplete="off">
     <input type="hidden" name="wcm_action" value="save_blocking">
-    <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e($zbp->GetCSRFToken()); ?>">
+    <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($zbp->GetCSRFToken()); ?>">
 
     <section class="wcm-zb-card">
         <div class="wcm-zb-card-head">
@@ -66,9 +66,9 @@ $wcm_all_types = wcm_zb_types();
                     </div>
                     <div class="wcm-zb-checks" role="group" aria-labelledby="wcm-blocking-types-label">
                         <?php foreach ($wcm_all_types as $wcm_type) { ?>
-                            <label class="wcm-zb-check" title="<?php echo wcm_zb_ui_e($wcm_type); ?>">
-                                <input type="checkbox" name="blocking_types[]" value="<?php echo wcm_zb_ui_e($wcm_type); ?>"<?php echo in_array($wcm_type, $wcm_blocking_types, true) ? ' checked="checked"' : ''; ?>>
-                                <span><?php echo wcm_zb_ui_e(wcm_zb_type_label($wcm_type)); ?></span>
+                            <label class="wcm-zb-check" title="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_type); ?>">
+                                <input type="checkbox" name="blocking_types[]" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_type); ?>"<?php echo in_array($wcm_type, $wcm_blocking_types, true) ? ' checked="checked"' : ''; ?>>
+                                <span><?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_type_label_2565_crawlmonitor($wcm_type)); ?></span>
                             </label>
                         <?php } ?>
                     </div>
@@ -82,7 +82,7 @@ $wcm_all_types = wcm_zb_types();
                     <p>每行或逗号分隔一个爬虫 key，大小写不敏感。</p>
                 </div>
                 <div class="wcm-zb-field-control">
-                    <textarea id="wcm-blocking-bots" class="wcm-zb-textarea" name="blocking_bots" rows="5" spellcheck="false" placeholder="gptbot&#10;claudebot"><?php echo wcm_zb_ui_e(implode("\n", $wcm_blocking_bots)); ?></textarea>
+                    <textarea id="wcm-blocking-bots" class="wcm-zb-textarea" name="blocking_bots" rows="5" spellcheck="false" placeholder="gptbot&#10;claudebot"><?php echo wcm_zb_ui_e_2565_crawlmonitor(implode("\n", $wcm_blocking_bots)); ?></textarea>
                     <p class="wcm-zb-help">例如 gptbot、claudebot、googlebot。使用爬虫的标识（key），不是 User-Agent 全文。</p>
                 </div>
             </div>
@@ -93,7 +93,7 @@ $wcm_all_types = wcm_zb_types();
                     <p>每行一个 IPv4 / IPv6 地址，也支持 CIDR 网段。</p>
                 </div>
                 <div class="wcm-zb-field-control">
-                    <textarea id="wcm-blocking-ips" class="wcm-zb-textarea" name="blocking_ips" rows="5" spellcheck="false" placeholder="203.0.113.10&#10;2001:db8::/32"><?php echo wcm_zb_ui_e(implode("\n", $wcm_blocking_ips)); ?></textarea>
+                    <textarea id="wcm-blocking-ips" class="wcm-zb-textarea" name="blocking_ips" rows="5" spellcheck="false" placeholder="203.0.113.10&#10;2001:db8::/32"><?php echo wcm_zb_ui_e_2565_crawlmonitor(implode("\n", $wcm_blocking_ips)); ?></textarea>
                     <p class="wcm-zb-help">例如 203.0.113.10 或 203.0.113.0/24。无效的 IP 地址会在保存时被忽略。</p>
                 </div>
             </div>

@@ -35,20 +35,20 @@ $wcm_reason_messages = array(
 );
 ?>
 <div class="wcm-rb-scan">
-    <h3>线上 <?php echo wcm_zb_ui_e($wcm_filename); ?> 分析</h3>
+    <h3>线上 <?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_filename); ?> 分析</h3>
     <p class="wcm-rb-muted">
-        上次检查：<?php echo wcm_zb_ui_e(date('Y-m-d H:i', $wcm_time)); ?><?php echo $wcm_cached ? '（缓存结果）' : ''; ?>
+        上次检查：<?php echo wcm_zb_ui_e_2565_crawlmonitor(date('Y-m-d H:i', $wcm_time)); ?><?php echo $wcm_cached ? '（缓存结果）' : ''; ?>
     </p>
 
     <?php if ('' !== $wcm_error) { ?>
         <div class="wcm-rb-note wcm-rb-note--error">
-            <p>无法获取线上 <?php echo wcm_zb_ui_e($wcm_filename); ?>：<?php echo wcm_zb_ui_e($wcm_error); ?></p>
+            <p>无法获取线上 <?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_filename); ?>：<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_error); ?></p>
         </div>
     <?php } ?>
 
     <?php if ('' !== $wcm_note) { ?>
         <div class="wcm-rb-note">
-            <p><?php echo wcm_zb_ui_e($wcm_note); ?></p>
+            <p><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_note); ?></p>
         </div>
     <?php } ?>
 
@@ -58,7 +58,7 @@ $wcm_reason_messages = array(
             <ul>
                 <?php foreach ($wcm_reasons as $wcm_reason) { ?>
                     <?php $wcm_reason = is_scalar($wcm_reason) ? (string) $wcm_reason : ''; ?>
-                    <li><?php echo wcm_zb_ui_e(isset($wcm_reason_messages[$wcm_reason]) ? $wcm_reason_messages[$wcm_reason] : $wcm_reason); ?></li>
+                    <li><?php echo wcm_zb_ui_e_2565_crawlmonitor(isset($wcm_reason_messages[$wcm_reason]) ? $wcm_reason_messages[$wcm_reason] : $wcm_reason); ?></li>
                 <?php } ?>
             </ul>
         </div>
@@ -69,7 +69,7 @@ $wcm_reason_messages = array(
             <h4>线上 URL</h4>
             <p>
                 <?php if ('' !== $wcm_url && preg_match('#^https?://#i', $wcm_url)) { ?>
-                    <a href="<?php echo wcm_zb_ui_e($wcm_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo wcm_zb_ui_e($wcm_url); ?></a>
+                    <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_url); ?></a>
                 <?php } else { ?>
                     <span class="wcm-rb-muted">—</span>
                 <?php } ?>
@@ -96,7 +96,7 @@ $wcm_reason_messages = array(
         <div class="wcm-rb-analysis-item">
             <h4>物理文件</h4>
             <?php if ($wcm_physical) { ?>
-                <p><?php echo $wcm_managed ? '由本插件写入：' : '不是本插件写入的内容：'; ?><code><?php echo wcm_zb_ui_e($wcm_physical_path); ?></code></p>
+                <p><?php echo $wcm_managed ? '由本插件写入：' : '不是本插件写入的内容：'; ?><code><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_physical_path); ?></code></p>
             <?php } else { ?>
                 <p class="wcm-rb-muted">站点根目录没有物理文件。</p>
             <?php } ?>
@@ -114,7 +114,7 @@ $wcm_reason_messages = array(
     <?php if ($wcm_exists && '' !== trim($wcm_remote)) { ?>
         <details class="wcm-rb-details">
             <summary>显示线上内容</summary>
-            <pre class="wcm-rb-pre"><?php echo wcm_zb_ui_e(substr($wcm_remote, 0, 5000)); ?></pre>
+            <pre class="wcm-rb-pre"><?php echo wcm_zb_ui_e_2565_crawlmonitor(substr($wcm_remote, 0, 5000)); ?></pre>
         </details>
     <?php } ?>
 </div>

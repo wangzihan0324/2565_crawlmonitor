@@ -4,7 +4,7 @@ if (!defined('WCM_ZB_ADMIN')) {
     exit;
 }
 
-function wcm_zb_chart_type_color($type)
+function wcm_zb_chart_type_color_2565_crawlmonitor($type)
 {
     $colors = array(
         'search'       => '#6366f1',
@@ -23,7 +23,7 @@ function wcm_zb_chart_type_color($type)
     return isset($colors[$type]) ? $colors[$type] : '#94a3b8';
 }
 
-function wcm_zb_chart_status_color($code)
+function wcm_zb_chart_status_color_2565_crawlmonitor($code)
 {
     $code = (int) $code;
     if ($code >= 200 && $code < 300) {
@@ -42,18 +42,18 @@ function wcm_zb_chart_status_color($code)
     return '#94a3b8';
 }
 
-function wcm_zb_chart_decimal($value, $decimals = 1)
+function wcm_zb_chart_decimal_2565_crawlmonitor($value, $decimals = 1)
 {
     return number_format((float) $value, $decimals);
 }
 
-function wcm_zb_chart_trend_datasets(array $trend, array $series)
+function wcm_zb_chart_trend_datasets_2565_crawlmonitor(array $trend, array $series)
 {
     $datasets = array();
 
     foreach ($series as $key => $label) {
         $values = isset($trend[$key]) && is_array($trend[$key]) ? array_values($trend[$key]) : array();
-        $color = wcm_zb_chart_type_color($key);
+        $color = wcm_zb_chart_type_color_2565_crawlmonitor($key);
 
         $datasets[] = array(
             'label'            => $label,
@@ -89,7 +89,7 @@ function wcm_zb_chart_trend_datasets(array $trend, array $series)
     return $datasets;
 }
 
-function wcm_zb_chart_trend_has_data(array $trend, array $keys)
+function wcm_zb_chart_trend_has_data_2565_crawlmonitor(array $trend, array $keys)
 {
     foreach ($keys as $key) {
         if (isset($trend[$key]) && is_array($trend[$key]) && array_sum($trend[$key]) > 0) {
@@ -100,7 +100,7 @@ function wcm_zb_chart_trend_has_data(array $trend, array $keys)
     return false;
 }
 
-function wcm_zb_chart_render(array $args)
+function wcm_zb_chart_render_2565_crawlmonitor(array $args)
 {
     $id = isset($args['id']) ? (string) $args['id'] : '';
     if ('' === $id) {
@@ -112,28 +112,20 @@ function wcm_zb_chart_render(array $args)
     $hasData = !empty($args['has_data']);
     $payload = isset($args['payload']) && is_array($args['payload']) ? $args['payload'] : array();
 
-    echo '<section class="wcm-zb-card wcm-zb-chart-panel">';
-    echo '<div class="wcm-zb-card-head"><div><h3 class="wcm-zb-card-title">' . wcm_zb_ui_e($title) . '</h3>';
-    if ('' !== $desc) {
-        echo '<p class="wcm-zb-card-sub">' . wcm_zb_ui_e($desc) . '</p>';
-    }
-    echo '</div></div>';
-
-    echo '<div class="wcm-zb-card-body">';
-    if (!$hasData) {
-        echo '<div class="wcm-zb-empty"><p>该时间段没有数据。</p></div>';
-    } else {
+    $wcm_chart_id = $id;
+    $wcm_chart_title = $title;
+    $wcm_chart_desc = $desc;
+    $wcm_chart_has_data = $hasData;
+    $wcm_chart_json = '{}';
+    if ($hasData) {
         $json = json_encode(
             $payload,
             JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE
         );
-        if (!is_string($json) || '' === $json) {
-            $json = '{}';
+        if (is_string($json) && '' !== $json) {
+            $wcm_chart_json = $json;
         }
-        echo '<div class="wcm-zb-chart-box"><canvas id="wcm-chart-' . wcm_zb_ui_e($id) . '" role="img" aria-label="'
-            . wcm_zb_ui_e($title) . '"></canvas></div>';
-        echo '<script type="application/json" id="wcm-chart-data-' . wcm_zb_ui_e($id)
-            . '" data-wcm-chart="wcm-chart-' . wcm_zb_ui_e($id) . '">' . $json . '</script>';
     }
-    echo '</div></section>';
+    require __DIR__ . '/../views/chart-panel.php';
+
 }

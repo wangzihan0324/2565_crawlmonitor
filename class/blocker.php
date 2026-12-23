@@ -6,11 +6,11 @@ if (!defined('ZBP_PATH')) {
     exit;
 }
 
-final class Blocker
+final class Blocker_2565_crawlmonitor
 {
     public static function isIpBlocked(string $ip): bool
     {
-        $settings = Settings::all();
+        $settings = Settings_2565_crawlmonitor::all();
 
         if (empty($settings['blocking_enabled'])) {
             return false;
@@ -30,7 +30,7 @@ final class Blocker
 
     public static function isBlocked(array $match, string $ua, string $ip): bool
     {
-        $settings = Settings::all();
+        $settings = Settings_2565_crawlmonitor::all();
 
         if (empty($settings['blocking_enabled'])) {
             return false;
@@ -121,6 +121,10 @@ final class Blocker
 
     public static function deny(): void
     {
+        global $zbp;
+
+        $blocked_css_url = $zbp->host . 'zb_users/plugin/2565_crawlmonitor/css/blocked.css';
+
         if (!headers_sent()) {
             http_response_code(403);
             header('Content-Type: text/html; charset=UTF-8');
@@ -128,15 +132,8 @@ final class Blocker
             header('X-Robots-Tag: noindex, nofollow');
         }
 
-        echo '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
-            . '<meta name="robots" content="noindex,nofollow">'
-            . '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            . '<title>403 Forbidden</title>'
-            . '<style>body{margin:0;background:#f8fafc;color:#334155;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}'
-            . '.wcm-403{max-width:560px;margin:12vh auto;padding:36px;background:#fff;border:1px solid #e2e8f0;border-radius: 5px;box-shadow:0 10px 30px -12px rgba(15,23,42,.12)}'
-            . 'h1{margin:0 0 12px;font-size:22px;color:#0f172a}p{margin:0;color:#64748b}</style>'
-            . '</head><body><div class="wcm-403"><h1>403 Forbidden</h1>'
-            . '<p>此请求已被 2565 爬虫监控拦截。</p></div></body></html>';
+        $wcm_blocker_css_url = $blocked_css_url;
+        require __DIR__ . '/../views/blocked-page.php';
         exit;
     }
 }

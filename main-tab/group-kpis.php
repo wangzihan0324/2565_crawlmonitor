@@ -20,8 +20,8 @@ $wcm_kpi_avg = isset($wcm_ps['avg_response_ms']) ? (int) $wcm_ps['avg_response_m
             <span class="wcm-zb-kpi-icon"><i class="icon-bar-chart" aria-hidden="true"></i></span>
             <span class="wcm-zb-kpi-label">总访问次数</span>
         </div>
-        <div class="wcm-zb-kpi-value"><?php echo wcm_zb_ui_num($wcm_kpi_total); ?></div>
-        <div class="wcm-zb-kpi-meta">不同路径数：<?php echo wcm_zb_ui_num($wcm_kpi_paths); ?></div>
+        <div class="wcm-zb-kpi-value"><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_kpi_total); ?></div>
+        <div class="wcm-zb-kpi-meta">不同路径数：<?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_kpi_paths); ?></div>
     </article>
 
     <article class="wcm-zb-kpi wcm-zb-kpi--cyan">
@@ -29,8 +29,8 @@ $wcm_kpi_avg = isset($wcm_ps['avg_response_ms']) ? (int) $wcm_ps['avg_response_m
             <span class="wcm-zb-kpi-icon"><i class="icon-diagram-3" aria-hidden="true"></i></span>
             <span class="wcm-zb-kpi-label">不同爬虫数</span>
         </div>
-        <div class="wcm-zb-kpi-value"><?php echo wcm_zb_ui_num($wcm_kpi_bots); ?></div>
-        <div class="wcm-zb-kpi-meta">不同 IP 数：<?php echo wcm_zb_ui_num($wcm_kpi_ips); ?></div>
+        <div class="wcm-zb-kpi-value"><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_kpi_bots); ?></div>
+        <div class="wcm-zb-kpi-meta">不同 IP 数：<?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_kpi_ips); ?></div>
     </article>
 
     <article class="wcm-zb-kpi wcm-zb-kpi--rose">
@@ -38,8 +38,8 @@ $wcm_kpi_avg = isset($wcm_ps['avg_response_ms']) ? (int) $wcm_ps['avg_response_m
             <span class="wcm-zb-kpi-icon"><i class="icon-shield" aria-hidden="true"></i></span>
             <span class="wcm-zb-kpi-label">已屏蔽 (403)</span>
         </div>
-        <div class="wcm-zb-kpi-value"><?php echo wcm_zb_ui_num($wcm_kpi_blocked); ?></div>
-        <div class="wcm-zb-kpi-meta">屏蔽率：<?php echo wcm_zb_ui_e(wcm_zb_chart_decimal($wcm_kpi_rate, 1)); ?>%</div>
+        <div class="wcm-zb-kpi-value"><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_kpi_blocked); ?></div>
+        <div class="wcm-zb-kpi-meta">屏蔽率：<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_chart_decimal_2565_crawlmonitor($wcm_kpi_rate, 1)); ?>%</div>
     </article>
 
     <article class="wcm-zb-kpi wcm-zb-kpi--amber">
@@ -47,6 +47,6 @@ $wcm_kpi_avg = isset($wcm_ps['avg_response_ms']) ? (int) $wcm_ps['avg_response_m
             <span class="wcm-zb-kpi-icon"><i class="icon-stopwatch" aria-hidden="true"></i></span>
             <span class="wcm-zb-kpi-label">平均响应时间</span>
         </div>
-        <div class="wcm-zb-kpi-value"><?php echo wcm_zb_ui_num($wcm_kpi_avg); ?> 毫秒</div>
+        <div class="wcm-zb-kpi-value"><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_kpi_avg); ?> 毫秒</div>
     </article>
 </div>

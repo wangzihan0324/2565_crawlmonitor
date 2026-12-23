@@ -6,7 +6,7 @@ if (!defined('ZBP_PATH')) {
     exit;
 }
 
-final class Llms extends PolicyFile
+final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
 {
     const MAX_ITEMS = 10;
 

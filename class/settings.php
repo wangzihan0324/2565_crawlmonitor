@@ -6,7 +6,7 @@ if (!defined('ZBP_PATH')) {
     exit;
 }
 
-final class Settings
+final class Settings_2565_crawlmonitor
 {
     public const CONFIG_NAME = '2565_crawlmonitor';
     public const KEY = 'wcm_settings';
@@ -165,8 +165,8 @@ final class Settings
 
     private static function allowedTypes(): array
     {
-        if (class_exists('\\WCM\\CrawlerDetector')) {
-            return CrawlerDetector::TYPES;
+        if (class_exists('\\WCM\\CrawlerDetector_2565_crawlmonitor')) {
+            return CrawlerDetector_2565_crawlmonitor::TYPES;
         }
 
         return array(

@@ -4,13 +4,13 @@ if (!defined('WCM_ZB_ADMIN')) {
     exit;
 }
 
-$wcm_license = wcm_zb_license_state();
+$wcm_license = wcm_zb_license_state_2565_crawlmonitor();
 
-list($wcm_license_label, $wcm_license_tone) = wcm_zb_ui_license_label($wcm_license);
+list($wcm_license_label, $wcm_license_tone) = wcm_zb_ui_license_label_2565_crawlmonitor($wcm_license);
 $wcm_license_valid = !empty($wcm_license['valid']);
 
-$wcm_user_center = wcm_zb_license_user_center_url();
-$wcm_site_host = (string) wcm_zb_license_site_host();
+$wcm_user_center = wcm_zb_license_user_center_url_2565_crawlmonitor();
+$wcm_site_host = (string) wcm_zb_license_site_host_2565_crawlmonitor();
 
 $wcm_license_message = isset($wcm_license['message']) && is_scalar($wcm_license['message']) ? trim((string) $wcm_license['message']) : '';
 $wcm_license_code = isset($wcm_license['code']) && is_scalar($wcm_license['code']) ? (string) $wcm_license['code'] : '';
@@ -23,7 +23,7 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
 <?php if ($wcm_license_valid && '' !== $wcm_license_last_error) { ?>
     <div class="wcm-zb-note wcm-zb-note--warn">
         <i class="icon-exclamation-triangle" aria-hidden="true"></i>
-        <div><strong>最近一次校验遇到问题，但已保留上次有效授权。</strong><?php echo wcm_zb_ui_e($wcm_license_last_error); ?></div>
+        <div><strong>最近一次校验遇到问题，但已保留上次有效授权。</strong><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_license_last_error); ?></div>
     </div>
 <?php } ?>
 
@@ -31,10 +31,10 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
     <div class="wcm-zb-license-banner wcm-zb-license-banner--<?php echo $wcm_license_valid ? 'valid' : 'invalid'; ?>">
         <span class="wcm-zb-license-icon"><i class="icon-<?php echo $wcm_license_valid ? 'shield-check' : 'key'; ?>" aria-hidden="true"></i></span>
         <div class="wcm-zb-license-copy">
-            <h3 class="wcm-zb-license-title"><?php echo wcm_zb_ui_e($wcm_license_label); ?></h3>
-            <p class="wcm-zb-license-desc"><?php echo wcm_zb_ui_e('' !== $wcm_license_message ? $wcm_license_message : ($wcm_license_valid ? '授权有效。' : '尚未验证授权。')); ?></p>
+            <h3 class="wcm-zb-license-title"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_license_label); ?></h3>
+            <p class="wcm-zb-license-desc"><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_license_message ? $wcm_license_message : ($wcm_license_valid ? '授权有效。' : '尚未验证授权。')); ?></p>
         </div>
-        <a class="wcm-zb-license-center" href="<?php echo wcm_zb_ui_e($wcm_user_center); ?>" target="_blank" rel="noopener noreferrer">
+        <a class="wcm-zb-license-center" href="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_user_center); ?>" target="_blank" rel="noopener noreferrer">
             2565 用户中心 <i class="icon-arrow-right-short" aria-hidden="true"></i>
         </a>
     </div>
@@ -44,7 +44,7 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
                 <dt>授权码</dt>
                 <dd>
                     <?php if ('' !== $wcm_license_code) { ?>
-                        <code class="wcm-zb-code"><?php echo wcm_zb_ui_e($wcm_license_code); ?></code>
+                        <code class="wcm-zb-code"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_license_code); ?></code>
                     <?php } else { ?>
                         <span class="wcm-zb-muted">未保存授权码</span>
                     <?php } ?>
@@ -52,26 +52,26 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
             </div>
             <div class="wcm-zb-kv-row">
                 <dt>授权方案</dt>
-                <dd><?php echo '' !== $wcm_license_plan ? wcm_zb_ui_e($wcm_license_plan) : '<span class="wcm-zb-muted">—</span>'; ?></dd>
+                <dd><?php echo '' !== $wcm_license_plan ? wcm_zb_ui_e_2565_crawlmonitor($wcm_license_plan) : '<span class="wcm-zb-muted">—</span>'; ?></dd>
             </div>
             <div class="wcm-zb-kv-row">
                 <dt>到期时间</dt>
-                <dd><?php echo '' !== (string) $wcm_license_expires ? wcm_zb_ui_e(wcm_zb_ui_time($wcm_license_expires, 'Y-m-d H:i')) : '<span class="wcm-zb-muted">—</span>'; ?></dd>
+                <dd><?php echo '' !== (string) $wcm_license_expires ? wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_time_2565_crawlmonitor($wcm_license_expires, 'Y-m-d H:i')) : '<span class="wcm-zb-muted">—</span>'; ?></dd>
             </div>
             <div class="wcm-zb-kv-row">
                 <dt>最近校验</dt>
-                <dd><?php echo wcm_zb_ui_time($wcm_license_checked, 'Y-m-d H:i:s', '从未校验'); ?></dd>
+                <dd><?php echo wcm_zb_ui_time_2565_crawlmonitor($wcm_license_checked, 'Y-m-d H:i:s', '从未校验'); ?></dd>
             </div>
             <?php if ('' !== $wcm_license_last_error) { ?>
                 <div class="wcm-zb-kv-row">
                     <dt>最近错误</dt>
-                    <dd><span class="wcm-zb-error-text"><?php echo wcm_zb_ui_e($wcm_license_last_error); ?></span></dd>
+                    <dd><span class="wcm-zb-error-text"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_license_last_error); ?></span></dd>
                 </div>
             <?php } ?>
             <?php if ('' !== $wcm_site_host) { ?>
                 <div class="wcm-zb-kv-row">
                     <dt>绑定站点</dt>
-                    <dd><code class="wcm-zb-code"><?php echo wcm_zb_ui_e($wcm_site_host); ?></code></dd>
+                    <dd><code class="wcm-zb-code"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_site_host); ?></code></dd>
                 </div>
             <?php } ?>
         </dl>
@@ -88,7 +88,7 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
     <div class="wcm-zb-card-body">
         <form method="post" action="main.php?tab=license" class="wcm-zb-license-form" autocomplete="off">
             <input type="hidden" name="wcm_action" value="license_verify">
-            <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e($zbp->GetCSRFToken()); ?>">
+            <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($zbp->GetCSRFToken()); ?>">
             <label class="wcm-zb-license-form-label" for="wcm-license-code">授权码</label>
             <div class="wcm-zb-license-form-row">
                 <input class="wcm-zb-input wcm-zb-input--wide wcm-zb-mono" type="text" id="wcm-license-code" name="license_code"
@@ -111,7 +111,7 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
         <form method="post" action="main.php?tab=license"
               data-wcm-confirm="确定要清除当前授权吗？清除后自动屏蔽与搜索推送会停止，直到重新验证授权。">
             <input type="hidden" name="wcm_action" value="license_clear">
-            <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e($zbp->GetCSRFToken()); ?>">
+            <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($zbp->GetCSRFToken()); ?>">
             <button type="submit" class="wcm-zb-btn wcm-zb-btn--danger">
                 <i class="icon-trash" aria-hidden="true"></i>
                 清除授权

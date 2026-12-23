@@ -216,6 +216,11 @@
             return;
         }
 
+        /* 触发 Z-Blog 左侧菜单高亮（原 main.php 内联脚本）。 */
+        if (typeof window.ActiveLeftMenu === 'function') {
+            window.ActiveLeftMenu('a2565crawl');
+        }
+
         /* 危险操作确认。 */
         each(root.querySelectorAll('form[data-wcm-confirm]'), function (form) {
             form.addEventListener('submit', function (event) {
@@ -224,6 +229,19 @@
                 }
 
                 let message = form.getAttribute('data-wcm-confirm') || '确定执行此操作吗？';
+                if (!window.confirm(message)) {
+                    event.preventDefault();
+                }
+            });
+        });
+
+        each(root.querySelectorAll('button[data-wcm-confirm]'), function (button) {
+            button.addEventListener('click', function (event) {
+                if (event.defaultPrevented) {
+                    return;
+                }
+
+                let message = button.getAttribute('data-wcm-confirm') || '确定执行此操作吗？';
                 if (!window.confirm(message)) {
                     event.preventDefault();
                 }

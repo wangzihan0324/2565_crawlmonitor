@@ -1,7 +1,7 @@
 <?php
 
-require __DIR__ . '/../../../zb_system/function/c_system_base.php';
-require __DIR__ . '/../../../zb_system/function/c_system_admin.php';
+require __DIR__ . '/../../../../zb_system/function/c_system_base.php';
+require __DIR__ . '/../../../../zb_system/function/c_system_admin.php';
 
 $zbp->Load();
 
@@ -25,20 +25,20 @@ $wcm_actions = array(
     'save_llms', 'generate_llms', 'overwrite_llms', 'scan_llms',
 );
 if (!in_array($wcm_action, $wcm_actions, true)) {
-    Redirect('./main.php?tab=robots');
+    Redirect('../main.php?tab=robots');
     exit;
 }
 
 CheckIsRefererValid();
 
-if (!wcm_zb_license_is_valid()) {
+if (!wcm_zb_license_is_valid_2565_crawlmonitor()) {
     $zbp->SetHint('bad', '当前授权无效，请先验证授权后再操作');
-    Redirect('./main.php?tab=license');
+    Redirect('../main.php?tab=license');
     exit;
 }
 
 $wcm_kind = false === strpos($wcm_action, 'llms') ? 'robots' : 'llms';
-$wcm_class = 'robots' === $wcm_kind ? '\\WCM\\Robots' : '\\WCM\\Llms';
+$wcm_class = 'robots' === $wcm_kind ? '\\WCM\\Robots_2565_crawlmonitor' : '\\WCM\\Llms_2565_crawlmonitor';
 $wcm_filename = 'robots' === $wcm_kind ? 'robots.txt' : 'llms.txt';
 $wcm_task = substr($wcm_action, 0, strpos($wcm_action, '_'));
 
@@ -61,14 +61,14 @@ if ('scan' === $wcm_task) {
         $zbp->SetHint('good', '已获取并分析线上 ' . $wcm_filename . '。');
     }
 
-    Redirect('./main.php?tab=robots');
+    Redirect('../main.php?tab=robots');
     exit;
 }
 
 if ('overwrite' === $wcm_task) {
     if (!isset($_POST['wcm_confirm']) || '1' !== (string) $_POST['wcm_confirm']) {
         $zbp->SetHint('bad', '请先确认覆盖已有文件');
-        Redirect('./main.php?tab=robots');
+        Redirect('../main.php?tab=robots');
         exit;
     }
 
@@ -81,7 +81,7 @@ if ('overwrite' === $wcm_task) {
         $zbp->SetHint('bad', $wcm_result['message']);
     }
 
-    Redirect('./main.php?tab=robots');
+    Redirect('../main.php?tab=robots');
     exit;
 }
 
@@ -98,13 +98,13 @@ try {
             : '';
     }
 
-    \WCM\Settings::update(array(
+    \WCM\Settings_2565_crawlmonitor::update(array(
         $wcm_kind . '_content' => $wcm_content,
         $wcm_kind . '_enabled' => $wcm_enabled,
     ));
 } catch (\Throwable $e) {
     $zbp->SetHint('bad', '无法保存 ' . $wcm_filename . '。');
-    Redirect('./main.php?tab=robots');
+    Redirect('../main.php?tab=robots');
     exit;
 }
 
@@ -121,5 +121,5 @@ if (in_array($wcm_result['status'], array('conflict', 'error'), true) && '' !== 
     $zbp->SetHint('good', $wcm_filename . ' 已停用。');
 }
 
-Redirect('./main.php?tab=robots');
+Redirect('../main.php?tab=robots');
 exit;

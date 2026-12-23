@@ -6,7 +6,7 @@ if (!defined('ZBP_PATH')) {
     exit;
 }
 
-final class Collector
+final class Collector_2565_crawlmonitor
 {
     private static $pendingId = 0;
 
@@ -41,11 +41,11 @@ final class Collector
     public static function process($originalUrl = '', $url = ''): void
     {
         try {
-            if (!wcm_zb_license_is_valid()) {
+            if (!wcm_zb_license_is_valid_2565_crawlmonitor()) {
                 return;
             }
 
-            $settings = Settings::all();
+            $settings = Settings_2565_crawlmonitor::all();
             $collect = !empty($settings['collect_enabled']);
             $blocking = !empty($settings['blocking_enabled']);
             if (!$collect && !$blocking) {
@@ -66,7 +66,7 @@ final class Collector
             }
 
             $ip = function_exists('GetGuestIP') ? GetGuestIP() : (isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '');
-            $ipBlocked = $blocking && Blocker::isIpBlocked($ip);
+            $ipBlocked = $blocking && Blocker_2565_crawlmonitor::isIpBlocked($ip);
 
             if ('' === trim($ua) || self::isInternalAgent($ua)) {
                 if (!$ipBlocked) {
@@ -78,7 +78,7 @@ final class Collector
             // 再对 UA 做爬虫识别。
             $match = null;
             if ('' !== trim($ua)) {
-                $detector = new CrawlerDetector();
+                $detector = new CrawlerDetector_2565_crawlmonitor();
                 $match = $detector->detect($ua, self::requestHeaders());
             }
             if (!is_array($match)) {
@@ -93,7 +93,7 @@ final class Collector
                 );
             }
 
-            $blocked = $ipBlocked || ($blocking && Blocker::isBlocked($match, $ua, $ip));
+            $blocked = $ipBlocked || ($blocking && Blocker_2565_crawlmonitor::isBlocked($match, $ua, $ip));
 
             $method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper((string) $_SERVER['REQUEST_METHOD']) : 'GET';
             $query = self::sanitizeQueryString(self::queryFromUri($requestUri));
@@ -126,7 +126,7 @@ final class Collector
 
             $id = 0;
             if ($collect) {
-                $id = wcm_zb_record_hit($row);
+                $id = wcm_zb_record_hit_2565_crawlmonitor($row);
                 if (!is_int($id)) {
                     $id = 0;
                 }
@@ -138,7 +138,7 @@ final class Collector
             }
 
             if ($blocked) {
-                Blocker::deny();
+                Blocker_2565_crawlmonitor::deny();
             }
         } catch (\Throwable $e) {
             // 监控插件绝不能影响前台正常访问。
@@ -163,11 +163,11 @@ final class Collector
             if ($duration < 0) {
                 $duration = 0;
             }
-            Storage::update($id, array('hit_Status' => $status, 'hit_Duration' => $duration));
+            Storage_2565_crawlmonitor::update($id, array('hit_Status' => $status, 'hit_Duration' => $duration));
 
             // 低频执行保留策略（后台保存设置时也会执行）。
             if (function_exists('mt_rand') && 1 === mt_rand(1, 100)) {
-                Storage::applyRetention();
+                Storage_2565_crawlmonitor::applyRetention();
             }
         } catch (\Throwable $e) {
             // 忽略：页面已输出。

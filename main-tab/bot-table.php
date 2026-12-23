@@ -13,9 +13,9 @@ $wcm_table_desc = isset($wcm_table_desc) ? (string) $wcm_table_desc : '';
 <section class="wcm-zb-card">
     <div class="wcm-zb-card-head">
         <div>
-            <h3 class="wcm-zb-card-title"><?php echo wcm_zb_ui_e($wcm_table_title); ?></h3>
+            <h3 class="wcm-zb-card-title"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_table_title); ?></h3>
             <?php if ('' !== $wcm_table_desc) { ?>
-                <p class="wcm-zb-card-sub"><?php echo wcm_zb_ui_e($wcm_table_desc); ?></p>
+                <p class="wcm-zb-card-sub"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_table_desc); ?></p>
             <?php } ?>
         </div>
     </div>
@@ -63,20 +63,20 @@ $wcm_table_desc = isset($wcm_table_desc) ? (string) $wcm_table_desc : '';
                             <tr>
                                 <td>
                                     <?php if ('' !== $wcm_key) { ?>
-                                        <a href="<?php echo wcm_zb_ui_e(wcm_zb_ui_url('logs', array('q' => $wcm_key))); ?>"><strong><?php echo wcm_zb_ui_e('' !== $wcm_label ? $wcm_label : '未知'); ?></strong></a>
+                                        <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', array('q' => $wcm_key))); ?>"><strong><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_label ? $wcm_label : '未知'); ?></strong></a>
                                     <?php } else { ?>
-                                        <strong><?php echo wcm_zb_ui_e('' !== $wcm_label ? $wcm_label : '未知'); ?></strong>
+                                        <strong><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_label ? $wcm_label : '未知'); ?></strong>
                                     <?php } ?>
                                     <?php if ('' !== $wcm_name && '' !== $wcm_key && $wcm_name !== $wcm_key) { ?>
-                                        <br><code class="wcm-zb-code"><?php echo wcm_zb_ui_e($wcm_key); ?></code>
+                                        <br><code class="wcm-zb-code"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_key); ?></code>
                                     <?php } ?>
                                 </td>
                                 <?php if ($wcm_show_type) { ?>
-                                    <td><span class="wcm-zb-type <?php echo wcm_zb_ui_e(wcm_zb_ui_tone_class($wcm_type)); ?>"><?php echo wcm_zb_ui_e(wcm_zb_type_label($wcm_type)); ?></span></td>
+                                    <td><span class="wcm-zb-type <?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_tone_class_2565_crawlmonitor($wcm_type)); ?>"><?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_type_label_2565_crawlmonitor($wcm_type)); ?></span></td>
                                 <?php } ?>
-                                <td><?php echo wcm_zb_ui_e('' !== $wcm_vendor ? $wcm_vendor : '—'); ?></td>
-                                <td><?php echo wcm_zb_ui_num($wcm_hits); ?></td>
-                                <td class="wcm-zb-nowrap"><?php echo wcm_zb_ui_e(wcm_zb_ui_time($wcm_last, 'Y-m-d H:i')); ?></td>
+                                <td><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_vendor ? $wcm_vendor : '—'); ?></td>
+                                <td><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_hits); ?></td>
+                                <td class="wcm-zb-nowrap"><?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_time_2565_crawlmonitor($wcm_last, 'Y-m-d H:i')); ?></td>
                                 <td>
                                     <?php if (array() === $wcm_paths) { ?>
                                         <span class="wcm-zb-muted">—</span>
@@ -90,15 +90,15 @@ $wcm_table_desc = isset($wcm_table_desc) ? (string) $wcm_table_desc : '';
                                                 $wcm_path_hits = isset($wcm_path_row['hits']) ? (int) $wcm_path_row['hits'] : 0;
                                                 ?>
                                                 <li>
-                                                    <a href="<?php echo wcm_zb_ui_e(wcm_zb_ui_url('logs', array('q' => $wcm_path))); ?>"><?php echo wcm_zb_ui_e('' !== $wcm_path ? $wcm_path : '/'); ?></a>
-                                                    <span class="wcm-zb-muted">(<?php echo wcm_zb_ui_num($wcm_path_hits); ?>)</span>
+                                                    <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', array('q' => $wcm_path))); ?>"><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_path ? $wcm_path : '/'); ?></a>
+                                                    <span class="wcm-zb-muted">(<?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_path_hits); ?>)</span>
                                                 </li>
                                             <?php } ?>
                                         </ul>
                                     <?php } ?>
                                 </td>
-                                <td class="wcm-zb-nowrap"><?php echo wcm_zb_ui_num($wcm_client) . ' / ' . wcm_zb_ui_num($wcm_server); ?></td>
-                                <td><?php echo wcm_zb_ui_num($wcm_block); ?></td>
+                                <td class="wcm-zb-nowrap"><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_client) . ' / ' . wcm_zb_ui_num_2565_crawlmonitor($wcm_server); ?></td>
+                                <td><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_block); ?></td>
                             </tr>
                         <?php } ?>
                     </tbody>

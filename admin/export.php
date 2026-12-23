@@ -1,6 +1,6 @@
 <?php
 
-require __DIR__ . '/../../../zb_system/function/c_system_base.php';
+require __DIR__ . '/../../../../zb_system/function/c_system_base.php';
 
 $zbp->Load();
 
@@ -22,15 +22,15 @@ if (!$zbp->CheckPlugin('2565_crawlmonitor')) {
     die();
 }
 
-if (!wcm_zb_license_is_valid()) {
+if (!wcm_zb_license_is_valid_2565_crawlmonitor()) {
     http_response_code(403);
     header('Content-Type: text/plain; charset=utf-8');
     echo '授权无效，无法导出。';
     exit;
 }
 
-$wcm_filters = \WCM\LogFilters::fromArray($_GET);
-$wcm_rows = \WCM\Storage::exportHits($wcm_filters);
+$wcm_filters = \WCM\LogFilters_2565_crawlmonitor::fromArray($_GET);
+$wcm_rows = \WCM\Storage_2565_crawlmonitor::exportHits($wcm_filters);
 
 if (!headers_sent()) {
     header('Content-Type: text/csv; charset=utf-8');
@@ -72,7 +72,7 @@ foreach ($wcm_rows as $wcm_row) {
         gmdate('Y-m-d H:i:s', (int) $wcm_row['hit_Time']),
         (string) $wcm_row['hit_BotKey'],
         (string) $wcm_row['hit_BotName'],
-        wcm_zb_type_label((string) $wcm_row['hit_Type']),
+        wcm_zb_type_label_2565_crawlmonitor((string) $wcm_row['hit_Type']),
         (string) $wcm_row['hit_Vendor'],
         (string) $wcm_row['hit_Method'],
         (string) $wcm_row['hit_Path'],

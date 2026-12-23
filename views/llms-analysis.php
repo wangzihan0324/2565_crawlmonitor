@@ -34,14 +34,14 @@ $wcm_check_labels = array(
             <?php echo $wcm_valid ? '有效' : '需要注意'; ?>
         </span>
         <?php if (isset($wcm_analysis['length'])) { ?>
-            <span class="wcm-rb-muted"><?php echo wcm_zb_ui_num((int) $wcm_analysis['length']); ?> 字节</span>
+            <span class="wcm-rb-muted"><?php echo wcm_zb_ui_num_2565_crawlmonitor((int) $wcm_analysis['length']); ?> 字节</span>
         <?php } ?>
     </p>
 
     <?php if (!empty($wcm_warnings)) { ?>
         <ul class="wcm-rb-warnings">
             <?php foreach ($wcm_warnings as $wcm_warning) { ?>
-                <li><?php echo wcm_zb_ui_e($wcm_warning); ?></li>
+                <li><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_warning); ?></li>
             <?php } ?>
         </ul>
     <?php } ?>
@@ -49,11 +49,11 @@ $wcm_check_labels = array(
     <div class="wcm-rb-grid">
         <div class="wcm-rb-analysis-item">
             <h4>标题</h4>
-            <p><?php echo wcm_zb_ui_e('' !== $wcm_title ? $wcm_title : '—'); ?></p>
+            <p><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_title ? $wcm_title : '—'); ?></p>
         </div>
         <div class="wcm-rb-analysis-item">
             <h4>摘要</h4>
-            <p><?php echo wcm_zb_ui_e('' !== $wcm_summary ? $wcm_summary : '—'); ?></p>
+            <p><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_summary ? $wcm_summary : '—'); ?></p>
         </div>
         <div class="wcm-rb-analysis-item">
             <h4>章节</h4>
@@ -62,7 +62,7 @@ $wcm_check_labels = array(
             <?php } else { ?>
                 <ul class="wcm-rb-tokens">
                     <?php foreach ($wcm_sections as $wcm_section) { ?>
-                        <li><?php echo wcm_zb_ui_e($wcm_section); ?></li>
+                        <li><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_section); ?></li>
                     <?php } ?>
                 </ul>
             <?php } ?>
@@ -75,7 +75,7 @@ $wcm_check_labels = array(
                         <span class="wcm-rb-badge wcm-rb-badge--<?php echo $wcm_check_value ? 'ok' : 'warn'; ?>">
                             <?php echo $wcm_check_value ? '是' : '否'; ?>
                         </span>
-                        <?php echo wcm_zb_ui_e($wcm_check_labels[$wcm_check_key]); ?>
+                        <?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_check_labels[$wcm_check_key]); ?>
                     </li>
                 <?php } ?>
             </ul>
@@ -84,7 +84,7 @@ $wcm_check_labels = array(
 
     <?php if (!empty($wcm_links)) { ?>
         <details class="wcm-rb-details">
-            <summary>显示 <?php echo wcm_zb_ui_num(count($wcm_links)); ?> 个链接</summary>
+            <summary>显示 <?php echo wcm_zb_ui_num_2565_crawlmonitor(count($wcm_links)); ?> 个链接</summary>
             <ul class="wcm-rb-tokens">
                 <?php foreach (array_slice($wcm_links, 0, 100) as $wcm_link) { ?>
                     <?php
@@ -95,9 +95,9 @@ $wcm_check_labels = array(
                     ?>
                     <li>
                         <?php if ($wcm_link_safe) { ?>
-                            <a href="<?php echo wcm_zb_ui_e($wcm_link_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo wcm_zb_ui_e('' !== $wcm_link_text ? $wcm_link_text : $wcm_link_url); ?></a>
+                            <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_link_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_link_text ? $wcm_link_text : $wcm_link_url); ?></a>
                         <?php } else { ?>
-                            <?php echo wcm_zb_ui_e('' !== $wcm_link_text ? $wcm_link_text : $wcm_link_url); ?>
+                            <?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_link_text ? $wcm_link_text : $wcm_link_url); ?>
                         <?php } ?>
                     </li>
                 <?php } ?>

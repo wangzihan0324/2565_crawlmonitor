@@ -6,7 +6,7 @@ if (!defined('ZBP_PATH')) {
     exit;
 }
 
-final class Robots extends PolicyFile
+final class Robots_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
 {
     public static function key(): string
     {
@@ -192,7 +192,7 @@ final class Robots extends PolicyFile
 
     private static function blockedAgents(): array
     {
-        $settings = Settings::all();
+        $settings = Settings_2565_crawlmonitor::all();
         if (empty($settings['blocking_enabled'])) {
             return array();
         }

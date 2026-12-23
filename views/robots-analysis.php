@@ -23,13 +23,13 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
         <span class="wcm-rb-badge wcm-rb-badge--<?php echo $wcm_valid ? 'ok' : 'warn'; ?>">
             <?php echo $wcm_valid ? '有效' : '需要注意'; ?>
         </span>
-        <span class="wcm-rb-muted"><?php echo wcm_zb_ui_num(count($wcm_groups)); ?> 个用户代理分组</span>
+        <span class="wcm-rb-muted"><?php echo wcm_zb_ui_num_2565_crawlmonitor(count($wcm_groups)); ?> 个用户代理分组</span>
     </p>
 
     <?php if (!empty($wcm_warnings)) { ?>
         <ul class="wcm-rb-warnings">
             <?php foreach ($wcm_warnings as $wcm_warning) { ?>
-                <li><?php echo wcm_zb_ui_e($wcm_warning); ?></li>
+                <li><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_warning); ?></li>
             <?php } ?>
         </ul>
     <?php } ?>
@@ -42,7 +42,7 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
             <?php } else { ?>
                 <ul class="wcm-rb-tokens">
                     <?php foreach ($wcm_agents as $wcm_agent) { ?>
-                        <li><code><?php echo wcm_zb_ui_e($wcm_agent); ?></code></li>
+                        <li><code><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_agent); ?></code></li>
                     <?php } ?>
                 </ul>
             <?php } ?>
@@ -54,7 +54,7 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
             <?php } else { ?>
                 <ul class="wcm-rb-tokens">
                     <?php foreach ($wcm_ai as $wcm_agent) { ?>
-                        <li><code><?php echo wcm_zb_ui_e($wcm_agent); ?></code></li>
+                        <li><code><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_agent); ?></code></li>
                     <?php } ?>
                 </ul>
             <?php } ?>
@@ -66,7 +66,7 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
             <?php } else { ?>
                 <ul class="wcm-rb-tokens">
                     <?php foreach ($wcm_sitemaps as $wcm_sitemap) { ?>
-                        <li><code><?php echo wcm_zb_ui_e($wcm_sitemap); ?></code></li>
+                        <li><code><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_sitemap); ?></code></li>
                     <?php } ?>
                 </ul>
             <?php } ?>
@@ -78,7 +78,7 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
             <?php } else { ?>
                 <ul class="wcm-rb-tokens">
                     <?php foreach ($wcm_unknown as $wcm_directive) { ?>
-                        <li><code><?php echo wcm_zb_ui_e($wcm_directive); ?></code></li>
+                        <li><code><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_directive); ?></code></li>
                     <?php } ?>
                 </ul>
             <?php } ?>
@@ -93,7 +93,7 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
             <?php } else { ?>
                 <ul class="wcm-rb-tokens">
                     <?php foreach ($wcm_allow as $wcm_rule) { ?>
-                        <li><code><?php echo wcm_zb_ui_e('' !== (string) $wcm_rule ? (string) $wcm_rule : '/'); ?></code></li>
+                        <li><code><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== (string) $wcm_rule ? (string) $wcm_rule : '/'); ?></code></li>
                     <?php } ?>
                 </ul>
             <?php } ?>
@@ -105,7 +105,7 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
             <?php } else { ?>
                 <ul class="wcm-rb-tokens">
                     <?php foreach ($wcm_disallow as $wcm_rule) { ?>
-                        <li><code><?php echo wcm_zb_ui_e('' !== (string) $wcm_rule ? (string) $wcm_rule : '/'); ?></code></li>
+                        <li><code><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== (string) $wcm_rule ? (string) $wcm_rule : '/'); ?></code></li>
                     <?php } ?>
                 </ul>
             <?php } ?>
@@ -114,7 +114,7 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
 
     <?php if (!empty($wcm_groups)) { ?>
         <details class="wcm-rb-details">
-            <summary>显示 <?php echo wcm_zb_ui_num(count($wcm_groups)); ?> 个用户代理分组</summary>
+            <summary>显示 <?php echo wcm_zb_ui_num_2565_crawlmonitor(count($wcm_groups)); ?> 个用户代理分组</summary>
             <?php foreach ($wcm_groups as $wcm_group) { ?>
                 <?php
                 $wcm_group_agents = isset($wcm_group['agents']) && is_array($wcm_group['agents']) ? $wcm_group['agents'] : array();
@@ -124,10 +124,10 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
                 <div class="wcm-rb-group">
                     <p>
                         <strong>用户代理：</strong>
-                        <?php echo wcm_zb_ui_e(implode(', ', array_map('strval', $wcm_group_agents))); ?>
+                        <?php echo wcm_zb_ui_e_2565_crawlmonitor(implode(', ', array_map('strval', $wcm_group_agents))); ?>
                     </p>
                     <?php if ('' !== $wcm_crawl_delay) { ?>
-                        <p><strong>抓取延迟：</strong> <?php echo wcm_zb_ui_e($wcm_crawl_delay); ?></p>
+                        <p><strong>抓取延迟：</strong> <?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_crawl_delay); ?></p>
                     <?php } ?>
                     <?php if (!empty($wcm_group_rules)) { ?>
                         <ul class="wcm-rb-rules">
@@ -138,7 +138,7 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
                                 ?>
                                 <li>
                                     <span class="wcm-rb-badge wcm-rb-badge--muted"><?php echo 'allow' === $wcm_rule_type ? '允许' : '禁止'; ?></span>
-                                    <code><?php echo wcm_zb_ui_e('' !== $wcm_rule_path ? $wcm_rule_path : '/'); ?></code>
+                                    <code><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_rule_path ? $wcm_rule_path : '/'); ?></code>
                                 </li>
                             <?php } ?>
                         </ul>

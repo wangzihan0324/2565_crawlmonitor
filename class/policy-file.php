@@ -6,8 +6,10 @@ if (!defined('ZBP_PATH')) {
     exit;
 }
 
-abstract class PolicyFile
+abstract class PolicyFile_2565_crawlmonitor
 {
+    use PolicyFileFetch_2565_crawlmonitor;
+
     const MAX_READ_BYTES = 1048576;
 
     abstract public static function key(): string;
@@ -20,17 +22,17 @@ abstract class PolicyFile
 
     public static function isEnabled(): bool
     {
-        return (bool) Settings::get(static::key() . '_enabled', true);
+        return (bool) Settings_2565_crawlmonitor::get(static::key() . '_enabled', true);
     }
 
     public static function isLicensed(): bool
     {
-        return wcm_zb_license_is_valid();
+        return wcm_zb_license_is_valid_2565_crawlmonitor();
     }
 
     public static function editableContent(): string
     {
-        $saved = Settings::get(static::key() . '_content', '');
+        $saved = Settings_2565_crawlmonitor::get(static::key() . '_content', '');
 
         if (is_string($saved) && '' !== trim($saved)) {
             return $saved;
@@ -69,7 +71,7 @@ abstract class PolicyFile
     public static function isManaged(): bool
     {
         $path = static::path();
-        $hash = (string) Settings::get(static::key() . '_file_hash', '');
+        $hash = (string) Settings_2565_crawlmonitor::get(static::key() . '_file_hash', '');
 
         return '' !== $hash && '' !== $path && is_file($path) && hash_file('sha256', $path) === $hash;
     }
@@ -130,7 +132,7 @@ abstract class PolicyFile
     {
         $key = static::key();
         $path = static::path();
-        $hash = (string) Settings::get($key . '_file_hash', '');
+        $hash = (string) Settings_2565_crawlmonitor::get($key . '_file_hash', '');
         $out = array('status' => 'none', 'message' => '', 'path' => $path, 'backup' => '');
 
         if ('' === $hash) {
@@ -154,7 +156,7 @@ abstract class PolicyFile
             }
         }
 
-        Settings::update(array($key . '_file_hash' => ''));
+        Settings_2565_crawlmonitor::update(array($key . '_file_hash' => ''));
         $out['status'] = 'removed';
 
         return $out;
@@ -217,7 +219,7 @@ abstract class PolicyFile
     {
         try {
             $key = static::key();
-            $hash = (string) Settings::get($key . '_file_hash', '');
+            $hash = (string) Settings_2565_crawlmonitor::get($key . '_file_hash', '');
 
             if (!static::isLicensed() || !static::isEnabled()) {
                 if ('' !== $hash) {
@@ -266,7 +268,7 @@ abstract class PolicyFile
             return $out;
         }
 
-        Settings::update(array(static::key() . '_file_hash' => hash('sha256', $content)));
+        Settings_2565_crawlmonitor::update(array(static::key() . '_file_hash' => hash('sha256', $content)));
         $out['status'] = 'written';
 
         return $out;
@@ -351,208 +353,5 @@ abstract class PolicyFile
         }
 
         return $scan;
-    }
-
-    public static function fetchCurrent(): array
-    {
-        $url = static::url();
-        $path = static::path();
-        $physical = '' !== $path && is_file($path);
-        $physicalRaw = '';
-        if ($physical && is_readable($path)) {
-            $read = @file_get_contents($path, false, null, 0, self::MAX_READ_BYTES);
-            if (is_string($read)) {
-                $physicalRaw = $read;
-            }
-        }
-
-        $result = array(
-            'url' => $url,
-            'exists' => false,
-            'status' => 0,
-            'content' => '',
-            'error' => '',
-            'note' => '',
-            'checked_at' => gmdate('c'),
-            'physical_path' => $path,
-            'physical_exists' => $physical,
-            'physical_content' => $physicalRaw,
-            'local_content' => static::content(),
-            'matches_local' => false,
-            'conflict' => false,
-            'conflict_reasons' => array(),
-            'analysis' => null,
-        );
-
-        $response = static::request($url);
-        $reasons = array();
-
-        if ('' !== $response['note']) {
-            $result['note'] = $response['note'];
-        }
-
-        if (!$response['ok']) {
-            $result['error'] = $response['error'];
-            $reasons[] = 'unreachable';
-            $result['conflict_reasons'] = $reasons;
-            $result['conflict'] = true;
-
-            return $result;
-        }
-
-        $result['status'] = (int) $response['status'];
-        $result['content'] = (string) $response['body'];
-        $result['exists'] = $result['status'] >= 200 && $result['status'] < 300
-            && '' !== trim($result['content']);
-        $result['matches_local'] = static::normalize($result['local_content']) === static::normalize($result['content']);
-
-        if ($result['exists']) {
-            $result['analysis'] = static::analyze($result['content']);
-        }
-
-        if (!static::isEnabled() && $result['exists']) {
-            $reasons[] = 'disabled_but_served';
-        }
-        if (!static::isLicensed() && $result['exists']) {
-            $reasons[] = 'license_invalid_but_served';
-        }
-        if (static::isEnabled() && '' !== trim($result['local_content']) && !$result['exists']) {
-            $reasons[] = 'not_served';
-        }
-        if (
-            static::isEnabled() && '' !== trim($result['local_content']) && $result['exists']
-            && !$result['matches_local']
-        ) {
-            $reasons[] = 'remote_content_differs';
-        }
-
-        $result['conflict_reasons'] = $reasons;
-        $result['conflict'] = !empty($reasons);
-
-        return $result;
-    }
-
-    private static function request(string $url): array
-    {
-        $out = array('ok' => false, 'status' => 0, 'body' => '', 'error' => '', 'note' => '');
-
-        if (!preg_match('#^https?://#i', $url)) {
-            $out['error'] = '站点地址无效';
-
-            return $out;
-        }
-
-        if ('cli-server' === PHP_SAPI) {
-            $fallback = static::localFallback($url);
-            if (null !== $fallback) {
-                return $fallback;
-            }
-        }
-
-        if (function_exists('curl_init')) {
-            $ch = curl_init($url);
-            curl_setopt_array($ch, array(
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_MAXREDIRS => 3,
-                CURLOPT_CONNECTTIMEOUT => 3,
-                CURLOPT_TIMEOUT => 6,
-                CURLOPT_USERAGENT => '2565-CrawlMonitor',
-                CURLOPT_SSL_VERIFYPEER => true,
-                CURLOPT_SSL_VERIFYHOST => 2,
-                CURLOPT_ENCODING => '',
-            ));
-            $body = curl_exec($ch);
-            $out['status'] = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-            if (false === $body) {
-                $out['error'] = curl_error($ch);
-            } elseif ($out['status'] > 0) {
-                $out['ok'] = true;
-                $out['body'] = substr((string) $body, 0, self::MAX_READ_BYTES);
-            }
-            curl_close($ch);
-        } else {
-            $context = stream_context_create(array('http' => array(
-                'method' => 'GET',
-                'timeout' => 6,
-                'user_agent' => '2565-CrawlMonitor',
-                'ignore_errors' => true,
-            )));
-            $body = @file_get_contents($url, false, $context);
-            if (false === $body) {
-                $error = error_get_last();
-                $out['error'] = is_array($error) && !empty($error['message']) ? $error['message'] : '请求失败';
-            } else {
-                if (isset($http_response_header) && is_array($http_response_header)) {
-                    foreach ($http_response_header as $header) {
-                        if (preg_match('#^HTTP/\S+\s+(\d{3})#', $header, $match)) {
-                            $out['status'] = (int) $match[1];
-                        }
-                    }
-                }
-                $out['ok'] = $out['status'] > 0;
-                $out['body'] = substr((string) $body, 0, self::MAX_READ_BYTES);
-            }
-        }
-
-        if ('' === $out['error'] && !$out['ok']) {
-            $out['error'] = '请求超时或连接失败';
-        }
-
-        return $out;
-    }
-
-    private static function localFallback(string $url): ?array
-    {
-        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
-        if (!in_array($host, array('localhost', '127.0.0.1', '::1', '[::1]'), true)) {
-            return null;
-        }
-
-        $path = static::path();
-        if ('' === $path) {
-            return null;
-        }
-
-        if (!is_file($path)) {
-            return array(
-                'ok' => true,
-                'status' => 404,
-                'body' => '',
-                'error' => '',
-                'note' => '本地 PHP 开发服务器无法在请求中访问自身，已按物理文件不存在返回 404。',
-            );
-        }
-
-        $body = @file_get_contents($path, false, null, 0, self::MAX_READ_BYTES);
-
-        return array(
-            'ok' => true,
-            'status' => is_string($body) ? 200 : 500,
-            'body' => is_string($body) ? $body : '',
-            'error' => '',
-            'note' => '本地 PHP 开发服务器无法在请求中访问自身，已改为读取物理文件。',
-        );
-    }
-
-    private static function normalize(string $content): string
-    {
-        $content = str_replace(array("\r\n", "\r"), "\n", $content);
-
-        return trim($content);
-    }
-
-    protected static function sitemapUrl(): string
-    {
-        global $zbp;
-
-        if (!is_object($zbp) || empty($zbp->path) || empty($zbp->host)) {
-            return '';
-        }
-        if (!is_file(rtrim((string) $zbp->path, '/\\') . '/sitemap.xml')) {
-            return '';
-        }
-
-        return rtrim((string) $zbp->host, '/') . '/sitemap.xml';
     }
 }

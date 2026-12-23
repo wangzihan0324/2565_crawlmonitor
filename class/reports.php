@@ -6,11 +6,11 @@ if (!defined('ZBP_PATH')) {
     exit;
 }
 
-class Reports
+class Reports_2565_crawlmonitor
 {
     private static function table(): string
     {
-        return Storage::tableName();
+        return Storage_2565_crawlmonitor::tableName();
     }
 
     private static function query()
@@ -50,7 +50,7 @@ class Reports
         }
 
         if (array() !== $types) {
-            $allowed = Storage::types();
+            $allowed = Storage_2565_crawlmonitor::types();
             $list = array();
             foreach ($types as $type) {
                 if (is_scalar($type) && in_array((string) $type, $allowed, true)) {

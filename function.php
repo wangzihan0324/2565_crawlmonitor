@@ -4,21 +4,21 @@ if (!defined('ZBP_PATH')) {
     exit;
 }
 
-function wcm_zb_settings(): array
+function wcm_zb_settings_2565_crawlmonitor(): array
 {
-    return \WCM\Settings::all();
+    return \WCM\Settings_2565_crawlmonitor::all();
 }
 
-function wcm_zb_update_settings(array $patch): void
+function wcm_zb_update_settings_2565_crawlmonitor(array $patch): void
 {
-    \WCM\Settings::update($patch);
+    \WCM\Settings_2565_crawlmonitor::update($patch);
 
     if (array_key_exists('retention_days', $patch) || array_key_exists('retention_max', $patch)) {
-        wcm_zb_apply_retention();
+        wcm_zb_apply_retention_2565_crawlmonitor();
     }
 }
 
-function wcm_zb_record_hit($row)
+function wcm_zb_record_hit_2565_crawlmonitor($row)
 {
     static $tableReady = null;
 
@@ -27,41 +27,41 @@ function wcm_zb_record_hit($row)
     }
 
     if (true !== $tableReady) {
-        $tableReady = \WCM\Storage::install();
+        $tableReady = \WCM\Storage_2565_crawlmonitor::install();
         if (!$tableReady) {
             return false;
         }
     }
 
-    return \WCM\Storage::insert($row);
+    return \WCM\Storage_2565_crawlmonitor::insert($row);
 }
 
-function wcm_zb_bot_options(): array
+function wcm_zb_bot_options_2565_crawlmonitor(): array
 {
-    return \WCM\Storage::botOptions();
+    return \WCM\Storage_2565_crawlmonitor::botOptions();
 }
 
-function wcm_zb_hit_page(array $filters = array(), int $page = 1, int $per_page = 20): array
+function wcm_zb_hit_page_2565_crawlmonitor(array $filters = array(), int $page = 1, int $per_page = 20): array
 {
-    return \WCM\Storage::hitPage($filters, $page, $per_page);
+    return \WCM\Storage_2565_crawlmonitor::hitPage($filters, $page, $per_page);
 }
 
-function wcm_zb_clear_hits(): int
+function wcm_zb_clear_hits_2565_crawlmonitor(): int
 {
-    return \WCM\Storage::clearHits();
+    return \WCM\Storage_2565_crawlmonitor::clearHits();
 }
 
-function wcm_zb_apply_retention(): int
+function wcm_zb_apply_retention_2565_crawlmonitor(): int
 {
-    return \WCM\Storage::applyRetention();
+    return \WCM\Storage_2565_crawlmonitor::applyRetention();
 }
 
-function wcm_zb_types(): array
+function wcm_zb_types_2565_crawlmonitor(): array
 {
-    return \WCM\Storage::types();
+    return \WCM\Storage_2565_crawlmonitor::types();
 }
 
-function wcm_zb_type_labels(): array
+function wcm_zb_type_labels_2565_crawlmonitor(): array
 {
     return array(
         'search'       => '搜索',
@@ -78,20 +78,20 @@ function wcm_zb_type_labels(): array
     );
 }
 
-function wcm_zb_type_label($type): string
+function wcm_zb_type_label_2565_crawlmonitor($type): string
 {
     $type = (string) $type;
-    $labels = wcm_zb_type_labels();
+    $labels = wcm_zb_type_labels_2565_crawlmonitor();
 
     return isset($labels[$type]) ? $labels[$type] : $type;
 }
 
-function wcm_zb_view_auto_begin($original_url = '', $url = ''): void
+function wcm_zb_view_auto_begin_2565_crawlmonitor($original_url = '', $url = ''): void
 {
-    \WCM\Collector::onViewAutoBegin($original_url, $url);
+    \WCM\Collector_2565_crawlmonitor::onViewAutoBegin($original_url, $url);
 }
 
-function wcm_zb_admin_left_menu(&$leftmenus): void
+function wcm_zb_admin_left_menu_2565_crawlmonitor(&$leftmenus): void
 {
     global $zbp;
 
@@ -112,26 +112,26 @@ function wcm_zb_admin_left_menu(&$leftmenus): void
 
 function InstallPlugin_2565_crawlmonitor(): void
 {
-    \WCM\Storage::install();
-    \WCM\Settings::install();
+    \WCM\Storage_2565_crawlmonitor::install();
+    \WCM\Settings_2565_crawlmonitor::install();
 
-    wcm_zb_push_install();
+    wcm_zb_push_install_2565_crawlmonitor();
 
-    if (class_exists('\\WCM\\Robots')) {
-        \WCM\Robots::sync();
-        \WCM\Llms::sync();
+    if (class_exists('\\WCM\\Robots_2565_crawlmonitor')) {
+        \WCM\Robots_2565_crawlmonitor::sync();
+        \WCM\Llms_2565_crawlmonitor::sync();
     }
 }
 
 function UninstallPlugin_2565_crawlmonitor(): void
 {
-    if (class_exists('\\WCM\\Robots')) {
-        \WCM\Robots::removeOwned();
-        \WCM\Llms::removeOwned();
+    if (class_exists('\\WCM\\Robots_2565_crawlmonitor')) {
+        \WCM\Robots_2565_crawlmonitor::removeOwned();
+        \WCM\Llms_2565_crawlmonitor::removeOwned();
     }
 }
 
-function wcm_zb_is_plugin_admin_page(): bool
+function wcm_zb_is_plugin_admin_page_2565_crawlmonitor(): bool
 {
     if (!isset($_SERVER['SCRIPT_FILENAME']) || !is_string($_SERVER['SCRIPT_FILENAME'])) {
         return false;
@@ -142,25 +142,25 @@ function wcm_zb_is_plugin_admin_page(): bool
     return false !== $script && $script === realpath(__DIR__ . '/main.php');
 }
 
-function wcm_zb_policy_after_load(): void
+function wcm_zb_policy_after_load_2565_crawlmonitor(): void
 {
-    if (!class_exists('\\WCM\\Robots')) {
+    if (!class_exists('\\WCM\\Robots_2565_crawlmonitor')) {
         return;
     }
 
-    $adminPage = wcm_zb_is_plugin_admin_page();
-    \WCM\Robots::maintain($adminPage);
-    \WCM\Llms::maintain($adminPage);
+    $adminPage = wcm_zb_is_plugin_admin_page_2565_crawlmonitor();
+    \WCM\Robots_2565_crawlmonitor::maintain($adminPage);
+    \WCM\Llms_2565_crawlmonitor::maintain($adminPage);
 }
 
 function ActivePlugin_2565_crawlmonitor(): void
 {
-    Add_Filter_Plugin('Filter_Plugin_ViewAuto_Begin', 'wcm_zb_view_auto_begin');
+    Add_Filter_Plugin('Filter_Plugin_ViewAuto_Begin', 'wcm_zb_view_auto_begin_2565_crawlmonitor');
     // 首页/搜索页/Feed 等经由 ViewIndex 的请求不会进入 ViewAuto，需要单独挂载；
-    // Collector::$handled 保证同一请求最多处理一次。
-    Add_Filter_Plugin('Filter_Plugin_ViewIndex_Begin', 'wcm_zb_view_auto_begin');
-    Add_Filter_Plugin('Filter_Plugin_Admin_LeftMenu', 'wcm_zb_admin_left_menu');
-    Add_Filter_Plugin('Filter_Plugin_Zbp_Load', 'wcm_zb_policy_after_load');
+    // Collector_2565_crawlmonitor::$handled 保证同一请求最多处理一次。
+    Add_Filter_Plugin('Filter_Plugin_ViewIndex_Begin', 'wcm_zb_view_auto_begin_2565_crawlmonitor');
+    Add_Filter_Plugin('Filter_Plugin_Admin_LeftMenu', 'wcm_zb_admin_left_menu_2565_crawlmonitor');
+    Add_Filter_Plugin('Filter_Plugin_Zbp_Load', 'wcm_zb_policy_after_load_2565_crawlmonitor');
 
-    wcm_zb_push_register_hooks();
+    wcm_zb_push_register_hooks_2565_crawlmonitor();
 }
