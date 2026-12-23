@@ -10,7 +10,7 @@ abstract class PolicyFile_2565_crawlmonitor
 {
     use PolicyFileFetch_2565_crawlmonitor;
 
-    const MAX_READ_BYTES = 1048576;
+    public const MAX_READ_BYTES = 1048576;
 
     abstract public static function key(): string;
 
@@ -80,7 +80,7 @@ abstract class PolicyFile_2565_crawlmonitor
     {
         $key = static::key();
         $path = static::path();
-        $out = array('status' => 'error', 'message' => '', 'path' => $path, 'backup' => '');
+        $out = ['status' => 'error', 'message' => '', 'path' => $path, 'backup' => ''];
 
         if ('' === $path) {
             $out['message'] = '无法确定站点根目录，未写入 ' . static::filename() . '。';
@@ -133,7 +133,7 @@ abstract class PolicyFile_2565_crawlmonitor
         $key = static::key();
         $path = static::path();
         $hash = (string) Settings_2565_crawlmonitor::get($key . '_file_hash', '');
-        $out = array('status' => 'none', 'message' => '', 'path' => $path, 'backup' => '');
+        $out = ['status' => 'none', 'message' => '', 'path' => $path, 'backup' => ''];
 
         if ('' === $hash) {
             return $out;
@@ -156,7 +156,7 @@ abstract class PolicyFile_2565_crawlmonitor
             }
         }
 
-        Settings_2565_crawlmonitor::update(array($key . '_file_hash' => ''));
+        Settings_2565_crawlmonitor::update([$key . '_file_hash' => '']);
         $out['status'] = 'removed';
 
         return $out;
@@ -166,7 +166,7 @@ abstract class PolicyFile_2565_crawlmonitor
     public static function overwrite(): array
     {
         $path = static::path();
-        $out = array('status' => 'error', 'message' => '', 'path' => $path, 'backup' => '');
+        $out = ['status' => 'error', 'message' => '', 'path' => $path, 'backup' => ''];
 
         if (!static::isLicensed()) {
             $out['message'] = '授权无效，不能覆盖 ' . static::filename() . '。';
@@ -252,28 +252,6 @@ abstract class PolicyFile_2565_crawlmonitor
         }
     }
 
-    protected static function writeFile(string $content): array
-    {
-        $path = static::path();
-        $out = array('status' => 'error', 'message' => '', 'path' => $path, 'backup' => '');
-
-        $bytes = @file_put_contents($path, $content, LOCK_EX);
-        if (false === $bytes) {
-            $error = error_get_last();
-            $out['message'] = '无法写入 ' . static::filename() . '，请检查站点根目录的写入权限。';
-            if (is_array($error) && !empty($error['message'])) {
-                $out['message'] .= '（' . $error['message'] . '）';
-            }
-
-            return $out;
-        }
-
-        Settings_2565_crawlmonitor::update(array(static::key() . '_file_hash' => hash('sha256', $content)));
-        $out['status'] = 'written';
-
-        return $out;
-    }
-
     public static function clearScan(): void
     {
         global $zbp;
@@ -288,7 +266,7 @@ abstract class PolicyFile_2565_crawlmonitor
         }
 
         $name = static::key() . '_scan';
-        unset($config->$name);
+        unset($config->{$name});
         $zbp->SaveConfig('2565_crawlmonitor');
     }
 
@@ -302,11 +280,11 @@ abstract class PolicyFile_2565_crawlmonitor
 
         $config = $zbp->Config('2565_crawlmonitor');
         $name = static::key() . '_scan';
-        if (!is_object($config) || !isset($config->$name) || !is_string($config->$name)) {
+        if (!is_object($config) || !isset($config->{$name}) || !is_string($config->{$name})) {
             return null;
         }
 
-        $scan = json_decode($config->$name, true);
+        $scan = json_decode($config->{$name}, true);
         if (!is_array($scan) || empty($scan['result']) || !is_array($scan['result'])) {
             return null;
         }
@@ -323,7 +301,7 @@ abstract class PolicyFile_2565_crawlmonitor
         try {
             $result = static::fetchCurrent();
         } catch (\Throwable $e) {
-            $result = array(
+            $result = [
                 'url' => static::url(),
                 'exists' => false,
                 'status' => 0,
@@ -336,22 +314,44 @@ abstract class PolicyFile_2565_crawlmonitor
                 'local_content' => static::content(),
                 'matches_local' => false,
                 'conflict' => true,
-                'conflict_reasons' => array('unreachable'),
+                'conflict_reasons' => ['unreachable'],
                 'analysis' => null,
-            );
+            ];
         }
 
-        $scan = array('result' => $result, 'fetched_at' => time());
+        $scan = ['result' => $result, 'fetched_at' => time()];
 
         if (is_object($zbp) && method_exists($zbp, 'Config') && method_exists($zbp, 'SaveConfig')) {
             $config = $zbp->Config('2565_crawlmonitor');
             if (is_object($config)) {
                 $name = static::key() . '_scan';
-                $config->$name = json_encode($scan, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                $config->{$name} = json_encode($scan, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 $zbp->SaveConfig('2565_crawlmonitor');
             }
         }
 
         return $scan;
+    }
+
+    protected static function writeFile(string $content): array
+    {
+        $path = static::path();
+        $out = ['status' => 'error', 'message' => '', 'path' => $path, 'backup' => ''];
+
+        $bytes = @file_put_contents($path, $content, LOCK_EX);
+        if (false === $bytes) {
+            $error = error_get_last();
+            $out['message'] = '无法写入 ' . static::filename() . '，请检查站点根目录的写入权限。';
+            if (is_array($error) && !empty($error['message'])) {
+                $out['message'] .= '（' . $error['message'] . '）';
+            }
+
+            return $out;
+        }
+
+        Settings_2565_crawlmonitor::update([static::key() . '_file_hash' => hash('sha256', $content)]);
+        $out['status'] = 'written';
+
+        return $out;
     }
 }

@@ -7,6 +7,7 @@ if (!defined('ZBP_PATH')) {
 }
 
 require_once __DIR__ . '/storage-schema.php';
+
 require_once __DIR__ . '/storage-stats.php';
 
 final class Storage_2565_crawlmonitor
@@ -44,11 +45,11 @@ final class Storage_2565_crawlmonitor
             return;
         }
 
-        $allowed = array(
+        $allowed = [
             'hit_Status', 'hit_Duration', 'hit_Blocked', 'hit_Type', 'hit_BotKey',
             'hit_BotName', 'hit_Vendor',
-        );
-        $fields = array();
+        ];
+        $fields = [];
         foreach ($data as $key => $value) {
             if (!in_array($key, $allowed, true)) {
                 continue;
@@ -62,7 +63,7 @@ final class Storage_2565_crawlmonitor
             }
         }
 
-        if (array() === $fields) {
+        if ([] === $fields) {
             return;
         }
 
@@ -70,7 +71,7 @@ final class Storage_2565_crawlmonitor
             $sql = $zbp->db->sql->get()
                 ->update(self::TABLE)
                 ->data($fields)
-                ->where(array('=', 'hit_ID', $id))
+                ->where(['=', 'hit_ID', $id])
                 ->sql;
             $zbp->db->Update($sql);
         } catch (\Throwable $e) {
@@ -85,8 +86,9 @@ final class Storage_2565_crawlmonitor
         }
 
         $q = self::query()->select(self::tableName())
-            ->where(array('=', 'hit_ID', $id))
-            ->limit(1);
+            ->where(['=', 'hit_ID', $id])
+            ->limit(1)
+        ;
         $rows = self::rows($q);
 
         return isset($rows[0]) ? $rows[0] : null;
@@ -98,6 +100,7 @@ final class Storage_2565_crawlmonitor
 
         $table = self::tableName();
         $count = self::scalar(self::query()->select($table)->count('*', 'num'));
+
         try {
             $sql = $zbp->db->sql->get()->delete($table)->sql;
             $zbp->db->Delete($sql);
@@ -119,10 +122,11 @@ final class Storage_2565_crawlmonitor
         $days = isset($settings['retention_days']) ? (int) $settings['retention_days'] : 0;
         if ($days > 0) {
             $cutoff = time() - $days * 86400;
+
             try {
                 $sql = $zbp->db->sql->get()
                     ->delete($table)
-                    ->where(array('<', 'hit_Time', $cutoff))
+                    ->where(['<', 'hit_Time', $cutoff])
                     ->sql;
                 $zbp->db->Delete($sql);
             } catch (\Throwable $e) {
@@ -138,8 +142,8 @@ final class Storage_2565_crawlmonitor
                 $cutoffRow = self::rows(
                     self::query()->select($table)
                         ->column('hit_ID')
-                        ->orderBy(array('hit_ID' => 'DESC'))
-                        ->limit($offset, 1)
+                        ->orderBy(['hit_ID' => 'DESC'])
+                        ->limit($offset, 1),
                 );
                 if (isset($cutoffRow[0]['hit_ID'])) {
                     $cutoffId = (int) $cutoffRow[0]['hit_ID'];
@@ -147,7 +151,7 @@ final class Storage_2565_crawlmonitor
                         try {
                             $sql = $zbp->db->sql->get()
                                 ->delete($table)
-                                ->where(array('<', 'hit_ID', $cutoffId))
+                                ->where(['<', 'hit_ID', $cutoffId])
                                 ->sql;
                             $zbp->db->Delete($sql);
                         } catch (\Throwable $e) {
@@ -160,6 +164,18 @@ final class Storage_2565_crawlmonitor
         $after = self::scalar(self::query()->select($table)->count('*', 'num'));
 
         return max(0, $before - $after);
+    }
+
+    public static function types(): array
+    {
+        if (class_exists('\\WCM\\CrawlerDetector_2565_crawlmonitor')) {
+            return CrawlerDetector_2565_crawlmonitor::TYPES;
+        }
+
+        return [
+            'search', 'ai_training', 'ai_search', 'ai_assistant', 'seo_tool', 'social',
+            'monitoring', 'security', 'feed', 'other', 'unknown',
+        ];
     }
 
     private static function query()
@@ -179,10 +195,10 @@ final class Storage_2565_crawlmonitor
         try {
             $rows = $zbp->db->Query($query->sql);
         } catch (\Throwable $e) {
-            return array();
+            return [];
         }
 
-        return is_array($rows) ? $rows : array();
+        return is_array($rows) ? $rows : [];
     }
 
     /**
@@ -205,7 +221,7 @@ final class Storage_2565_crawlmonitor
 
     private static function normalizeRow(array $row): array
     {
-        $aliases = array(
+        $aliases = [
             'time'     => 'hit_Time',
             'method'   => 'hit_Method',
             'path'     => 'hit_Path',
@@ -220,13 +236,13 @@ final class Storage_2565_crawlmonitor
             'referer'  => 'hit_Referer',
             'duration' => 'hit_Duration',
             'blocked'  => 'hit_Blocked',
-        );
+        ];
 
         $value = static function ($key) use ($row) {
             return array_key_exists($key, $row) ? $row[$key] : null;
         };
 
-        $get = static function (string $short, string $long, $default = '') use ($row, $aliases) {
+        $get = static function (string $short, string $long, $default = '') use ($row) {
             if (array_key_exists($long, $row)) {
                 return $row[$long];
             }
@@ -247,7 +263,7 @@ final class Storage_2565_crawlmonitor
             $type = 'other';
         }
 
-        $data = array(
+        return [
             'hit_Time'     => $time,
             'hit_Method'   => strtoupper(self::clip($get('method', 'hit_Method', 'GET'), 20)),
             'hit_Path'     => self::clip($get('path', 'hit_Path', ''), 1000),
@@ -262,21 +278,7 @@ final class Storage_2565_crawlmonitor
             'hit_Referer'  => self::clip($get('referer', 'hit_Referer', ''), 1000),
             'hit_Duration' => max(0, (int) $get('duration', 'hit_Duration', 0)),
             'hit_Blocked'  => empty($get('blocked', 'hit_Blocked', 0)) ? 0 : 1,
-        );
-
-        return $data;
-    }
-
-    public static function types(): array
-    {
-        if (class_exists('\\WCM\\CrawlerDetector_2565_crawlmonitor')) {
-            return CrawlerDetector_2565_crawlmonitor::TYPES;
-        }
-
-        return array(
-            'search', 'ai_training', 'ai_search', 'ai_assistant', 'seo_tool', 'social',
-            'monitoring', 'security', 'feed', 'other', 'unknown',
-        );
+        ];
     }
 
     private static function clip($value, int $length): string

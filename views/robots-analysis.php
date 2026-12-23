@@ -9,14 +9,14 @@ if (empty($wcm_analysis) || !is_array($wcm_analysis)) {
 }
 
 $wcm_valid = !empty($wcm_analysis['valid']);
-$wcm_groups = isset($wcm_analysis['groups']) && is_array($wcm_analysis['groups']) ? $wcm_analysis['groups'] : array();
-$wcm_agents = isset($wcm_analysis['agents']) && is_array($wcm_analysis['agents']) ? $wcm_analysis['agents'] : array();
-$wcm_ai = isset($wcm_analysis['ai_agents']) && is_array($wcm_analysis['ai_agents']) ? $wcm_analysis['ai_agents'] : array();
-$wcm_sitemaps = isset($wcm_analysis['sitemaps']) && is_array($wcm_analysis['sitemaps']) ? $wcm_analysis['sitemaps'] : array();
-$wcm_unknown = isset($wcm_analysis['unknown_directives']) && is_array($wcm_analysis['unknown_directives']) ? $wcm_analysis['unknown_directives'] : array();
-$wcm_allow = isset($wcm_analysis['allow']) && is_array($wcm_analysis['allow']) ? $wcm_analysis['allow'] : array();
-$wcm_disallow = isset($wcm_analysis['disallow']) && is_array($wcm_analysis['disallow']) ? $wcm_analysis['disallow'] : array();
-$wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warnings']) ? $wcm_analysis['warnings'] : array();
+$wcm_groups = isset($wcm_analysis['groups']) && is_array($wcm_analysis['groups']) ? $wcm_analysis['groups'] : [];
+$wcm_agents = isset($wcm_analysis['agents']) && is_array($wcm_analysis['agents']) ? $wcm_analysis['agents'] : [];
+$wcm_ai = isset($wcm_analysis['ai_agents']) && is_array($wcm_analysis['ai_agents']) ? $wcm_analysis['ai_agents'] : [];
+$wcm_sitemaps = isset($wcm_analysis['sitemaps']) && is_array($wcm_analysis['sitemaps']) ? $wcm_analysis['sitemaps'] : [];
+$wcm_unknown = isset($wcm_analysis['unknown_directives']) && is_array($wcm_analysis['unknown_directives']) ? $wcm_analysis['unknown_directives'] : [];
+$wcm_allow = isset($wcm_analysis['allow']) && is_array($wcm_analysis['allow']) ? $wcm_analysis['allow'] : [];
+$wcm_disallow = isset($wcm_analysis['disallow']) && is_array($wcm_analysis['disallow']) ? $wcm_analysis['disallow'] : [];
+$wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warnings']) ? $wcm_analysis['warnings'] : [];
 ?>
 <div class="wcm-rb-analysis">
     <p class="wcm-rb-analysis-summary">
@@ -117,8 +117,8 @@ $wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warn
             <summary>显示 <?php echo wcm_zb_ui_num_2565_crawlmonitor(count($wcm_groups)); ?> 个用户代理分组</summary>
             <?php foreach ($wcm_groups as $wcm_group) { ?>
                 <?php
-                $wcm_group_agents = isset($wcm_group['agents']) && is_array($wcm_group['agents']) ? $wcm_group['agents'] : array();
-                $wcm_group_rules = isset($wcm_group['rules']) && is_array($wcm_group['rules']) ? $wcm_group['rules'] : array();
+                $wcm_group_agents = isset($wcm_group['agents']) && is_array($wcm_group['agents']) ? $wcm_group['agents'] : [];
+                $wcm_group_rules = isset($wcm_group['rules']) && is_array($wcm_group['rules']) ? $wcm_group['rules'] : [];
                 $wcm_crawl_delay = isset($wcm_group['crawl_delay']) && null !== $wcm_group['crawl_delay'] ? (string) $wcm_group['crawl_delay'] : '';
                 ?>
                 <div class="wcm-rb-group">

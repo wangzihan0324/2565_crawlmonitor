@@ -41,23 +41,23 @@ trait StorageSchemaTrait_2565_crawlmonitor
 
     public static function dataInfo(): array
     {
-        return array(
-            'ID'       => array('hit_ID', 'integer', '', 0),
-            'Time'     => array('hit_Time', 'integer', '', 0),
-            'Method'   => array('hit_Method', 'string', 20, 'GET'),
-            'Path'     => array('hit_Path', 'string', 1000, ''),
-            'Query'    => array('hit_Query', 'string', '', ''),
-            'Type'     => array('hit_Type', 'string', 40, 'other'),
-            'BotKey'   => array('hit_BotKey', 'string', 120, ''),
-            'BotName'  => array('hit_BotName', 'string', 250, ''),
-            'Vendor'   => array('hit_Vendor', 'string', 250, ''),
-            'Status'   => array('hit_Status', 'integer', '', 0),
-            'IP'       => array('hit_IP', 'string', 64, ''),
-            'UA'       => array('hit_UA', 'string', '', ''),
-            'Referer'  => array('hit_Referer', 'string', 1000, ''),
-            'Duration' => array('hit_Duration', 'integer', '', 0),
-            'Blocked'  => array('hit_Blocked', 'boolean', '', false),
-        );
+        return [
+            'ID'       => ['hit_ID', 'integer', '', 0],
+            'Time'     => ['hit_Time', 'integer', '', 0],
+            'Method'   => ['hit_Method', 'string', 20, 'GET'],
+            'Path'     => ['hit_Path', 'string', 1000, ''],
+            'Query'    => ['hit_Query', 'string', '', ''],
+            'Type'     => ['hit_Type', 'string', 40, 'other'],
+            'BotKey'   => ['hit_BotKey', 'string', 120, ''],
+            'BotName'  => ['hit_BotName', 'string', 250, ''],
+            'Vendor'   => ['hit_Vendor', 'string', 250, ''],
+            'Status'   => ['hit_Status', 'integer', '', 0],
+            'IP'       => ['hit_IP', 'string', 64, ''],
+            'UA'       => ['hit_UA', 'string', '', ''],
+            'Referer'  => ['hit_Referer', 'string', 1000, ''],
+            'Duration' => ['hit_Duration', 'integer', '', 0],
+            'Blocked'  => ['hit_Blocked', 'boolean', '', false],
+        ];
     }
 
     private static function ensureIndexes(): void
@@ -65,17 +65,17 @@ trait StorageSchemaTrait_2565_crawlmonitor
         global $zbp;
 
         $table = self::tableName();
-        $indexes = array(
+        $indexes = [
             $zbp->db->dbpre . 'plugin_2565_crawlmonitor_hits_time' => 'hit_Time',
             $zbp->db->dbpre . 'plugin_2565_crawlmonitor_hits_type' => 'hit_Type',
             $zbp->db->dbpre . 'plugin_2565_crawlmonitor_hits_ip'   => 'hit_IP',
-        );
+        ];
 
         foreach ($indexes as $name => $column) {
             try {
                 $sql = $zbp->db->sql->get()
                     ->create($table)
-                    ->index(array($name => array($column)))
+                    ->index([$name => [$column]])
                     ->sql;
                 $zbp->db->Query($sql);
             } catch (\Throwable $e) {

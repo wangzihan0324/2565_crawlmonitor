@@ -91,11 +91,11 @@ function wcm_zb_license_normalize_state_2565_crawlmonitor($raw): array
         $status = $state['valid'] ? 'active' : ('' === $state['code'] ? 'unlicensed' : 'invalid');
     }
     // valid=false 时不能留下 active/valid 这类会被界面误当成有效的状态。
-    if (!$state['valid'] && in_array(strtolower($status), array('active', 'valid'), true)) {
+    if (!$state['valid'] && in_array(strtolower($status), ['active', 'valid'], true)) {
         $status = 'invalid';
     }
     // 明确写出的失效/过期状态优先于可能残留的 valid=true。
-    if (in_array(strtolower($status), array('expired', 'invalid', 'revoked'), true)) {
+    if (in_array(strtolower($status), ['expired', 'invalid', 'revoked'], true)) {
         $state['valid'] = false;
     }
     $state['status'] = $status;
@@ -103,7 +103,7 @@ function wcm_zb_license_normalize_state_2565_crawlmonitor($raw): array
     $state['plan'] = isset($raw['plan']) ? wcm_zb_license_scalar_string_2565_crawlmonitor($raw['plan']) : '';
 
     $state['expires_at'] = null;
-    foreach (array('expires_at', 'expiresAt') as $expiresKey) {
+    foreach (['expires_at', 'expiresAt'] as $expiresKey) {
         if (!array_key_exists($expiresKey, $raw)) {
             continue;
         }
@@ -112,6 +112,7 @@ function wcm_zb_license_normalize_state_2565_crawlmonitor($raw): array
             $expiresValue = trim((string) $expiresValue);
             if ('' !== $expiresValue) {
                 $state['expires_at'] = $expiresValue;
+
                 break;
             }
         }
@@ -231,17 +232,17 @@ function wcm_zb_license_state_from_api_2565_crawlmonitor(array $data, string $co
     if ('' === $status) {
         $status = $valid ? 'active' : 'invalid';
     }
-    if (!$valid && in_array(strtolower($status), array('active', 'valid'), true)) {
+    if (!$valid && in_array(strtolower($status), ['active', 'valid'], true)) {
         $status = 'invalid';
     }
-    if (in_array(strtolower($status), array('expired', 'invalid', 'revoked'), true)) {
+    if (in_array(strtolower($status), ['expired', 'invalid', 'revoked'], true)) {
         $valid = false;
     }
 
     $plan = isset($data['plan']) ? wcm_zb_license_scalar_string_2565_crawlmonitor($data['plan']) : '';
 
     $expires = null;
-    foreach (array('expiresAt', 'expires_at') as $expiresKey) {
+    foreach (['expiresAt', 'expires_at'] as $expiresKey) {
         if (!array_key_exists($expiresKey, $data)) {
             continue;
         }
@@ -250,6 +251,7 @@ function wcm_zb_license_state_from_api_2565_crawlmonitor(array $data, string $co
             $expiresValue = trim((string) $expiresValue);
             if ('' !== $expiresValue) {
                 $expires = $expiresValue;
+
                 break;
             }
         }
@@ -266,7 +268,7 @@ function wcm_zb_license_state_from_api_2565_crawlmonitor(array $data, string $co
         }
     }
 
-    $state = array(
+    $state = [
         'valid'        => $valid,
         'code'         => $code,
         'status'       => $status,
@@ -276,7 +278,7 @@ function wcm_zb_license_state_from_api_2565_crawlmonitor(array $data, string $co
         'message'      => $message,
         'last_error'   => $valid ? '' : $message,
         'last_success' => null,
-    );
+    ];
 
     // 接口声称有效但已过期时，以本地 expires_at 判断为准。
     $state = wcm_zb_license_apply_expiry_2565_crawlmonitor($state);
@@ -356,7 +358,7 @@ function wcm_zb_license_previous_success_2565_crawlmonitor(array $previous)
 
 function wcm_zb_license_snapshot_2565_crawlmonitor(array $state): array
 {
-    return array(
+    return [
         'valid'      => !empty($state['valid']),
         'code'       => isset($state['code']) ? wcm_zb_license_scalar_string_2565_crawlmonitor($state['code']) : '',
         'status'     => isset($state['status']) ? wcm_zb_license_scalar_string_2565_crawlmonitor($state['status']) : '',
@@ -366,7 +368,7 @@ function wcm_zb_license_snapshot_2565_crawlmonitor(array $state): array
             : null,
         'checked_at' => isset($state['checked_at']) ? (int) $state['checked_at'] : 0,
         'message'    => isset($state['message']) ? wcm_zb_license_scalar_string_2565_crawlmonitor($state['message']) : '',
-    );
+    ];
 }
 
 function wcm_zb_license_default_message_2565_crawlmonitor(bool $valid, string $status): string
@@ -401,7 +403,7 @@ function wcm_zb_license_truthy_2565_crawlmonitor($value): bool
         return 1.0 === (float) $value;
     }
     if (is_string($value)) {
-        return in_array(strtolower(trim($value)), array('1', 'true'), true);
+        return in_array(strtolower(trim($value)), ['1', 'true'], true);
     }
 
     return false;
@@ -415,4 +417,3 @@ function wcm_zb_license_scalar_string_2565_crawlmonitor($value): string
 
     return trim((string) $value);
 }
-

@@ -24,11 +24,8 @@ $wcm_robots_writable = '' !== $wcm_robots_path
     && ($wcm_robots_file_exists ? is_writable($wcm_robots_path) : is_writable(dirname($wcm_robots_path)));
 $wcm_llms_writable = '' !== $wcm_llms_path
     && ($wcm_llms_file_exists ? is_writable($wcm_llms_path) : is_writable(dirname($wcm_llms_path)));
-$wcm_robots_css = $zbp->host . 'zb_users/plugin/2565_crawlmonitor/css/robots.css';
-$wcm_robots_css_ver = @filemtime(dirname(__DIR__) . '/css/robots.css');
 $wcm_robots_token = $zbp->GetCSRFToken();
 ?>
-<link rel="stylesheet" href="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_robots_css . '?v=' . (false === $wcm_robots_css_ver ? '1' : (string) $wcm_robots_css_ver)); ?>">
 
 <div class="wcm-rb">
     <section class="wcm-rb-panel" id="wcm-rb-robots">
@@ -47,7 +44,7 @@ $wcm_robots_token = $zbp->GetCSRFToken();
             </div>
         </div>
 
-        <?php if (in_array($wcm_robots_sync['status'], array('conflict', 'error'), true) && '' !== $wcm_robots_sync['message']) { ?>
+        <?php if (in_array($wcm_robots_sync['status'], ['conflict', 'error'], true) && '' !== $wcm_robots_sync['message']) { ?>
             <div class="wcm-rb-note wcm-rb-note--warn">
                 <p><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_robots_sync['message']); ?></p>
             </div>
@@ -107,11 +104,16 @@ $wcm_robots_token = $zbp->GetCSRFToken();
 
         <details class="wcm-rb-details" open>
             <summary>分析当前内容</summary>
-            <?php $wcm_analysis = $wcm_robots_analysis; include dirname(__DIR__) . '/views/robots-analysis.php'; ?>
+            <?php $wcm_analysis = $wcm_robots_analysis;
+
+include dirname(__DIR__) . '/views/robots-analysis.php'; ?>
         </details>
 
         <?php if (is_array($wcm_robots_scan)) { ?>
-            <?php $wcm_scan = $wcm_robots_scan; $wcm_kind = 'robots'; include dirname(__DIR__) . '/views/scan-result.php'; ?>
+            <?php $wcm_scan = $wcm_robots_scan;
+            $wcm_kind = 'robots';
+
+            include dirname(__DIR__) . '/views/scan-result.php'; ?>
         <?php } ?>
     </section>
 
@@ -131,7 +133,7 @@ $wcm_robots_token = $zbp->GetCSRFToken();
             </div>
         </div>
 
-        <?php if (in_array($wcm_llms_sync['status'], array('conflict', 'error'), true) && '' !== $wcm_llms_sync['message']) { ?>
+        <?php if (in_array($wcm_llms_sync['status'], ['conflict', 'error'], true) && '' !== $wcm_llms_sync['message']) { ?>
             <div class="wcm-rb-note wcm-rb-note--warn">
                 <p><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_llms_sync['message']); ?></p>
             </div>
@@ -191,11 +193,16 @@ $wcm_robots_token = $zbp->GetCSRFToken();
 
         <details class="wcm-rb-details" open>
             <summary>分析当前内容</summary>
-            <?php $wcm_analysis = $wcm_llms_analysis; include dirname(__DIR__) . '/views/llms-analysis.php'; ?>
+            <?php $wcm_analysis = $wcm_llms_analysis;
+
+include dirname(__DIR__) . '/views/llms-analysis.php'; ?>
         </details>
 
         <?php if (is_array($wcm_llms_scan)) { ?>
-            <?php $wcm_scan = $wcm_llms_scan; $wcm_kind = 'llms'; include dirname(__DIR__) . '/views/scan-result.php'; ?>
+            <?php $wcm_scan = $wcm_llms_scan;
+            $wcm_kind = 'llms';
+
+            include dirname(__DIR__) . '/views/scan-result.php'; ?>
         <?php } ?>
     </section>
 </div>

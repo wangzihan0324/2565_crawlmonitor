@@ -9,24 +9,24 @@ if (empty($wcm_analysis) || !is_array($wcm_analysis)) {
 }
 
 $wcm_valid = !empty($wcm_analysis['valid']);
-$wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warnings']) ? $wcm_analysis['warnings'] : array();
-$wcm_checks = isset($wcm_analysis['checks']) && is_array($wcm_analysis['checks']) ? $wcm_analysis['checks'] : array();
-$wcm_sections = isset($wcm_analysis['sections']) && is_array($wcm_analysis['sections']) ? $wcm_analysis['sections'] : array();
-$wcm_links = isset($wcm_analysis['links']) && is_array($wcm_analysis['links']) ? $wcm_analysis['links'] : array();
+$wcm_warnings = isset($wcm_analysis['warnings']) && is_array($wcm_analysis['warnings']) ? $wcm_analysis['warnings'] : [];
+$wcm_checks = isset($wcm_analysis['checks']) && is_array($wcm_analysis['checks']) ? $wcm_analysis['checks'] : [];
+$wcm_sections = isset($wcm_analysis['sections']) && is_array($wcm_analysis['sections']) ? $wcm_analysis['sections'] : [];
+$wcm_links = isset($wcm_analysis['links']) && is_array($wcm_analysis['links']) ? $wcm_analysis['links'] : [];
 $wcm_title = isset($wcm_analysis['title']) ? (string) $wcm_analysis['title'] : '';
 $wcm_summary = isset($wcm_analysis['summary']) ? (string) $wcm_analysis['summary'] : '';
-$wcm_checks = array(
+$wcm_checks = [
     'has_title' => !empty($wcm_checks['has_title']),
     'has_summary' => !empty($wcm_checks['has_summary']),
     'has_sections' => !empty($wcm_checks['has_sections']),
     'has_links' => !empty($wcm_checks['has_links']),
-);
-$wcm_check_labels = array(
+];
+$wcm_check_labels = [
     'has_title' => '包含一级标题',
     'has_summary' => '包含摘要引用块',
     'has_sections' => '包含章节标题',
     'has_links' => '包含 Markdown 链接',
-);
+];
 ?>
 <div class="wcm-rb-analysis">
     <p class="wcm-rb-analysis-summary">

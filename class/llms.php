@@ -8,7 +8,7 @@ if (!defined('ZBP_PATH')) {
 
 final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
 {
-    const MAX_ITEMS = 10;
+    public const MAX_ITEMS = 10;
 
     public static function key(): string
     {
@@ -31,7 +31,7 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
             $description = sprintf('%s 的重要页面和近期文章。', $heading);
         }
 
-        $lines = array();
+        $lines = [];
         $lines[] = '# ' . self::markdownText($heading);
         $lines[] = '';
         $lines[] = '> ' . self::markdownText($description);
@@ -40,7 +40,7 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
         $lines[] = '';
 
         $home = is_object($zbp) && isset($zbp->host) ? rtrim((string) $zbp->host, '/') . '/' : '';
-        $pages = array();
+        $pages = [];
         if ('' !== $home) {
             $pages[] = '- [首页](' . self::markdownUrl($home) . ')';
         }
@@ -48,7 +48,7 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
         foreach ($categories as $item) {
             $pages[] = self::formatItem($item);
         }
-        if (array() !== $pages) {
+        if ([] !== $pages) {
             $lines[] = '## 重要页面';
             $lines[] = '';
             foreach ($pages as $line) {
@@ -58,7 +58,7 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
         }
 
         $posts = self::postItems();
-        if (array() !== $posts) {
+        if ([] !== $posts) {
             $lines[] = '## 近期文章';
             $lines[] = '';
             foreach ($posts as $item) {
@@ -87,13 +87,13 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
         $hasContent = '' !== trim($content);
         $title = '';
         $summary = '';
-        $sections = array();
-        $links = array();
-        $warnings = array();
+        $sections = [];
+        $links = [];
+        $warnings = [];
 
         $lines = preg_split('/\r\n|\r|\n/', $content);
         if (!is_array($lines)) {
-            $lines = array();
+            $lines = [];
         }
 
         foreach ($lines as $line) {
@@ -112,7 +112,7 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
             }
             if (preg_match_all('/\[([^\]]*)\]\(([^)\s]+)\)/', $line, $matches, PREG_SET_ORDER)) {
                 foreach ($matches as $match) {
-                    $links[] = array('text' => $match[1], 'url' => $match[2]);
+                    $links[] = ['text' => $match[1], 'url' => $match[2]];
                 }
             }
         }
@@ -126,10 +126,10 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
             if ('' === $summary) {
                 $warnings[] = '缺少摘要引用块（> 摘要）。';
             }
-            if (array() === $sections) {
+            if ([] === $sections) {
                 $warnings[] = '缺少二级章节标题（## 章节）。';
             }
-            if (array() === $links) {
+            if ([] === $links) {
                 $warnings[] = '未找到 Markdown 链接。';
             }
             if (strlen($content) > 102400) {
@@ -137,14 +137,14 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
             }
         }
 
-        $checks = array(
+        $checks = [
             'has_title' => '' !== $title,
             'has_summary' => '' !== $summary,
-            'has_sections' => array() !== $sections,
-            'has_links' => array() !== $links,
-        );
+            'has_sections' => [] !== $sections,
+            'has_links' => [] !== $links,
+        ];
 
-        return array(
+        return [
             'exists' => $hasContent,
             'valid' => $hasContent && !in_array(false, $checks, true),
             'length' => strlen($content),
@@ -156,7 +156,7 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
             'link_count' => count($links),
             'checks' => $checks,
             'warnings' => $warnings,
-        );
+        ];
     }
 
     private static function categoryItems(): array
@@ -164,10 +164,10 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
         global $zbp;
 
         if (!is_object($zbp) || empty($zbp->categories) || !is_array($zbp->categories)) {
-            return array();
+            return [];
         }
 
-        $items = array();
+        $items = [];
         foreach ($zbp->categories as $category) {
             if (count($items) >= self::MAX_ITEMS) {
                 break;
@@ -180,7 +180,7 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
             if ('' === $title || '' === $url) {
                 continue;
             }
-            $items[] = array('title' => $title, 'url' => $url, 'description' => '');
+            $items[] = ['title' => $title, 'url' => $url, 'description' => ''];
         }
 
         return $items;
@@ -191,27 +191,27 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
         global $zbp;
 
         if (!is_object($zbp) || !method_exists($zbp, 'GetArticleList')) {
-            return array();
+            return [];
         }
 
         try {
             $posts = $zbp->GetArticleList(
                 '*',
-                array(array('=', 'log_Status', 0)),
-                array('log_PostTime' => 'DESC'),
+                [['=', 'log_Status', 0]],
+                ['log_PostTime' => 'DESC'],
                 self::MAX_ITEMS,
                 null,
-                false
+                false,
             );
         } catch (\Throwable $e) {
-            return array();
+            return [];
         }
 
         if (!is_array($posts)) {
-            return array();
+            return [];
         }
 
-        $items = array();
+        $items = [];
         foreach ($posts as $post) {
             if (!is_object($post)) {
                 continue;
@@ -223,7 +223,7 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
             }
             $excerpt = '' !== trim((string) $post->Intro) ? (string) $post->Intro : (string) $post->Content;
             $description = self::excerpt($excerpt);
-            $items[] = array('title' => $title, 'url' => $url, 'description' => $description);
+            $items[] = ['title' => $title, 'url' => $url, 'description' => $description];
         }
 
         return $items;
@@ -261,15 +261,15 @@ final class Llms_2565_crawlmonitor extends PolicyFile_2565_crawlmonitor
 
     private static function markdownText(string $text): string
     {
-        $text = str_replace(array('\\', '[', ']'), array('\\\\', '\\[', '\\]'), $text);
+        $text = str_replace(['\\', '[', ']'], ['\\\\', '\\[', '\\]'], $text);
 
         return trim((string) preg_replace('/[\r\n\t]+/', ' ', $text));
     }
 
     private static function markdownUrl(string $url): string
     {
-        $url = trim(str_replace(array("\r", "\n"), '', $url));
+        $url = trim(str_replace(["\r", "\n"], '', $url));
 
-        return str_replace(array(' ', ')', '('), array('%20', '%29', '%28'), $url);
+        return str_replace([' ', ')', '('], ['%20', '%29', '%28'], $url);
     }
 }

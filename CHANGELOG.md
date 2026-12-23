@@ -1,5 +1,12 @@
 # 更新记录
 
+## 1.0.4
+
+- 后台 CSS/JS 改由 `Filter_Plugin_Admin_Header` 钩子统一输出，并改用 Heredoc + `strtr` 模板。
+- 授权 API 地址限制为 HTTPS，仅 localhost / 127.0.0.1 / ::1 可用于本机 HTTP 调试。
+- 修正 Composer 根包错误的 `wordpress-plugin` 类型元数据。
+- 接入 `wdssmq/zbp-app-lint` 与 `wdssmq/zbp-app-pack` GitHub Actions，按官方 lint 规则整理全仓代码。
+
 ## 1.0.3
 
 - 改用 Z-Blog 自带 Network 组件发送授权、推送和策略文件请求。

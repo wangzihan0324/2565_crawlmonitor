@@ -1,18 +1,21 @@
 <?php
 
 require __DIR__ . '/../../../zb_system/function/c_system_base.php';
+
 require __DIR__ . '/../../../zb_system/function/c_system_admin.php';
 
 $zbp->Load();
 
 if (!$zbp->CheckRights('root')) {
     $zbp->ShowError(6);
-    die();
+
+    exit;
 }
 
 if (!$zbp->CheckPlugin('2565_crawlmonitor')) {
     $zbp->ShowError(48);
-    die();
+
+    exit;
 }
 
 if (!defined('WCM_ZB_ADMIN')) {
@@ -40,9 +43,10 @@ if ('' !== $wcm_action) {
     CheckIsRefererValid();
 
     // 授权无效时只允许验证 / 清除授权，其余写操作一律拒绝。
-    if (!in_array($wcm_action, array('license_verify', 'license_clear'), true) && !wcm_zb_ui_license_valid_2565_crawlmonitor()) {
+    if (!in_array($wcm_action, ['license_verify', 'license_clear'], true) && !wcm_zb_ui_license_valid_2565_crawlmonitor()) {
         $zbp->SetHint('bad', '当前授权无效，请先验证授权后再保存');
         Redirect('./main.php?tab=license');
+
         exit;
     }
 
@@ -50,41 +54,43 @@ if ('' !== $wcm_action) {
 
     if ('save_blocking' === $wcm_action) {
         $allowed = wcm_zb_types_2565_crawlmonitor();
-        $posted = (isset($_POST['blocking_types']) && is_array($_POST['blocking_types'])) ? $_POST['blocking_types'] : array();
-        $types = array();
+        $posted = (isset($_POST['blocking_types']) && is_array($_POST['blocking_types'])) ? $_POST['blocking_types'] : [];
+        $types = [];
         foreach ($posted as $type) {
             if (is_scalar($type) && in_array((string) $type, $allowed, true)) {
                 $types[] = (string) $type;
             }
         }
 
-        $patch = array(
+        $patch = [
             'blocking_enabled' => wcm_zb_ui_post_bool_2565_crawlmonitor('blocking_enabled'),
             'blocking_types'   => array_values(array_unique($types)),
             'blocking_bots'    => wcm_zb_ui_split_list_2565_crawlmonitor(isset($_POST['blocking_bots']) && is_scalar($_POST['blocking_bots']) ? (string) $_POST['blocking_bots'] : ''),
             'blocking_ips'     => wcm_zb_ui_split_list_2565_crawlmonitor(isset($_POST['blocking_ips']) && is_scalar($_POST['blocking_ips']) ? (string) $_POST['blocking_ips'] : ''),
-        );
+        ];
         if (wcm_zb_ui_update_settings_2565_crawlmonitor($patch)) {
             $zbp->SetHint('good', '自动屏蔽设置已保存');
         } else {
             $zbp->SetHint('bad', '保存失败，请稍后重试');
         }
         Redirect('./main.php?tab=blocking');
+
         exit;
     }
 
     if ('save_push' === $wcm_action) {
-        $patch = array(
+        $patch = [
             'push_enabled'     => wcm_zb_ui_post_bool_2565_crawlmonitor('push_enabled'),
             'push_baidu_token' => isset($_POST['push_baidu_token']) && is_scalar($_POST['push_baidu_token']) ? trim((string) $_POST['push_baidu_token']) : '',
             'push_bing_key'    => isset($_POST['push_bing_key']) && is_scalar($_POST['push_bing_key']) ? trim((string) $_POST['push_bing_key']) : '',
-        );
+        ];
         if (wcm_zb_ui_update_settings_2565_crawlmonitor($patch)) {
             $zbp->SetHint('good', '搜索推送设置已保存');
         } else {
             $zbp->SetHint('bad', '保存失败，请稍后重试');
         }
         Redirect('./main.php?tab=push');
+
         exit;
     }
 
@@ -94,18 +100,19 @@ if ('' !== $wcm_action) {
         $retention_days = max(0, min(3650, $retention_days));
         $retention_max = max(0, min(10000000, $retention_max));
 
-        $patch = array(
+        $patch = [
             'collect_enabled'  => wcm_zb_ui_post_bool_2565_crawlmonitor('collect_enabled'),
             'retention_days'   => $retention_days,
             'retention_max'    => $retention_max,
             'license_api_base' => isset($_POST['license_api_base']) && is_scalar($_POST['license_api_base']) ? trim((string) $_POST['license_api_base']) : '',
-        );
+        ];
         if (wcm_zb_ui_update_settings_2565_crawlmonitor($patch)) {
             $zbp->SetHint('good', '设置已保存');
         } else {
             $zbp->SetHint('bad', '保存失败，请稍后重试');
         }
         Redirect('./main.php?tab=settings');
+
         exit;
     }
 
@@ -117,6 +124,7 @@ if ('' !== $wcm_action) {
             $zbp->SetHint('bad', '清空日志失败，请稍后重试');
         }
         Redirect('./main.php?tab=settings');
+
         exit;
     }
 
@@ -125,24 +133,27 @@ if ('' !== $wcm_action) {
         if ('' === $code) {
             $zbp->SetHint('bad', '请输入授权码');
             Redirect('./main.php?tab=license');
+
             exit;
         }
 
         $valid = false;
         $message = '';
+
         try {
             $result = wcm_zb_license_verify_2565_crawlmonitor($code);
             if (is_array($result)) {
                 if (array_key_exists('valid', $result)) {
                     $valid = (bool) $result['valid'];
-                } elseif (isset($result['status']) && in_array(strtolower((string) $result['status']), array('active', 'valid'), true)) {
+                } elseif (isset($result['status']) && in_array(strtolower((string) $result['status']), ['active', 'valid'], true)) {
                     $valid = true;
                 } elseif (isset($result['code']) && is_numeric($result['code'])) {
                     $valid = (int) $result['code'] >= 200 && (int) $result['code'] < 300;
                 }
-                foreach (array('message', 'error', 'msg') as $field) {
+                foreach (['message', 'error', 'msg'] as $field) {
                     if (isset($result[$field]) && is_scalar($result[$field]) && '' !== (string) $result[$field]) {
                         $message = (string) $result[$field];
+
                         break;
                     }
                 }
@@ -162,6 +173,7 @@ if ('' !== $wcm_action) {
             $zbp->SetHint('bad', '' !== $message ? $message : '授权验证失败，请检查授权码后重试');
         }
         Redirect('./main.php?tab=license');
+
         exit;
     }
 
@@ -173,6 +185,7 @@ if ('' !== $wcm_action) {
             $zbp->SetHint('bad', '清除授权失败，请稍后重试');
         }
         Redirect('./main.php?tab=license');
+
         exit;
     }
 }
@@ -181,18 +194,18 @@ if ('' !== $wcm_action) {
  * 标签页与页面外壳。
  * ---------------------------------------------------------------------- */
 
-$wcm_tabs = array(
-    'overview' => array('label' => '概览', 'icon' => 'icon-bar-chart'),
-    'search'   => array('label' => '搜索爬虫', 'icon' => 'icon-search'),
-    'ai'       => array('label' => 'AI 爬虫', 'icon' => 'icon-lightning'),
-    'other'    => array('label' => '其他爬虫', 'icon' => 'icon-globe'),
-    'logs'     => array('label' => '日志', 'icon' => 'icon-list'),
-    'push'     => array('label' => '推送', 'icon' => 'icon-cloud-arrow-up'),
-    'robots'   => array('label' => 'robots.txt / llms.txt', 'icon' => 'icon-file-text'),
-    'blocking' => array('label' => '自动屏蔽', 'icon' => 'icon-shield'),
-    'settings' => array('label' => '设置', 'icon' => 'icon-gear'),
-    'license'  => array('label' => '许可证', 'icon' => 'icon-key'),
-);
+$wcm_tabs = [
+    'overview' => ['label' => '概览', 'icon' => 'icon-bar-chart'],
+    'search'   => ['label' => '搜索爬虫', 'icon' => 'icon-search'],
+    'ai'       => ['label' => 'AI 爬虫', 'icon' => 'icon-lightning'],
+    'other'    => ['label' => '其他爬虫', 'icon' => 'icon-globe'],
+    'logs'     => ['label' => '日志', 'icon' => 'icon-list'],
+    'push'     => ['label' => '推送', 'icon' => 'icon-cloud-arrow-up'],
+    'robots'   => ['label' => 'robots.txt / llms.txt', 'icon' => 'icon-file-text'],
+    'blocking' => ['label' => '自动屏蔽', 'icon' => 'icon-shield'],
+    'settings' => ['label' => '设置', 'icon' => 'icon-gear'],
+    'license'  => ['label' => '许可证', 'icon' => 'icon-key'],
+];
 
 $wcm_tab = wcm_zb_ui_get_2565_crawlmonitor('tab', 'overview');
 if (!is_string($wcm_tab) || !isset($wcm_tabs[$wcm_tab])) {
@@ -205,27 +218,16 @@ $wcm_license_valid = wcm_zb_ui_license_valid_2565_crawlmonitor();
 if (!$wcm_license_valid && 'license' !== $wcm_tab) {
     $zbp->SetHint('tips', '当前授权无效，请先验证授权。');
     Redirect('./main.php?tab=license');
+
     exit;
 }
 
 $wcm_settings = wcm_zb_settings_2565_crawlmonitor();
-$wcm_plugin_url = $zbp->host . 'zb_users/plugin/2565_crawlmonitor/';
 
-$wcm_css_file = __DIR__ . '/css/admin.css';
-$wcm_js_file = __DIR__ . '/script/admin.js';
-$wcm_css_version = is_file($wcm_css_file) ? (string) filemtime($wcm_css_file) : '1';
-$wcm_js_version = is_file($wcm_js_file) ? (string) filemtime($wcm_js_file) : '1';
-
-$wcm_chart_tabs = array('overview', 'search', 'ai', 'other');
-$wcm_chart_file = __DIR__ . '/assets/vendor/chart.umd.min.js';
-$wcm_chart_version = is_file($wcm_chart_file) ? (string) filemtime($wcm_chart_file) : '1';
+Add_Filter_Plugin('Filter_Plugin_Admin_Header', 'wcm_zb_admin_assets_header_2565_crawlmonitor');
 
 require $blogpath . 'zb_system/admin/admin_header.php';
-echo '<link rel="stylesheet" href="' . wcm_zb_ui_e_2565_crawlmonitor($wcm_plugin_url . 'css/admin.css?v=' . $wcm_css_version) . '">' . "\n";
-if (in_array($wcm_tab, $wcm_chart_tabs, true) && is_file($wcm_chart_file)) {
-    echo '<script src="' . wcm_zb_ui_e_2565_crawlmonitor($wcm_plugin_url . 'assets/vendor/chart.umd.min.js?v=' . $wcm_chart_version) . '" defer></script>' . "\n";
-}
-echo '<script src="' . wcm_zb_ui_e_2565_crawlmonitor($wcm_plugin_url . 'script/admin.js?v=' . $wcm_js_version) . '" defer></script>' . "\n";
+
 require $blogpath . 'zb_system/admin/admin_top.php';
 ?>
 <div id="divMain">
@@ -244,15 +246,15 @@ require $blogpath . 'zb_system/admin/admin_top.php';
                 <?php foreach ($wcm_tabs as $wcm_tab_key => $wcm_tab_meta) {
                     if (!$wcm_license_valid && 'license' !== $wcm_tab_key) {
                         continue;
-                    }
-                    ?>
+                    } ?>
                     <a class="wcm-zb-tab<?php echo $wcm_tab_key === $wcm_tab ? ' is-active' : ''; ?>"
                        href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor($wcm_tab_key)); ?>"
                        <?php echo $wcm_tab_key === $wcm_tab ? 'aria-current="page"' : ''; ?>>
                         <i class="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_tab_meta['icon']); ?>" aria-hidden="true"></i>
                         <span><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_tab_meta['label']); ?></span>
                     </a>
-                <?php } ?>
+                <?php
+                } ?>
             </nav>
 
             <?php if (!$wcm_license_valid) { ?>
@@ -264,11 +266,11 @@ require $blogpath . 'zb_system/admin/admin_top.php';
 
             <div class="wcm-zb-tab-content">
                 <?php
-                $wcm_tab_file = __DIR__ . '/main-tab/' . $wcm_tab . '.php';
-                if (is_file($wcm_tab_file)) {
-                    require $wcm_tab_file;
-                } else {
-                    ?>
+                                $wcm_tab_file = __DIR__ . '/main-tab/' . $wcm_tab . '.php';
+if (is_file($wcm_tab_file)) {
+    require $wcm_tab_file;
+} else {
+    ?>
                     <section class="wcm-zb-card">
                         <div class="wcm-zb-card-body">
                             <div class="wcm-zb-empty">
@@ -278,8 +280,8 @@ require $blogpath . 'zb_system/admin/admin_top.php';
                         </div>
                     </section>
                     <?php
-                }
-                ?>
+}
+?>
             </div>
 
         </div>

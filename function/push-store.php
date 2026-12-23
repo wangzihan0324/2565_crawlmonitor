@@ -22,21 +22,21 @@ function wcm_zb_push_table_2565_crawlmonitor(): string
 
 function wcm_zb_push_datainfo_2565_crawlmonitor(): array
 {
-    return array(
-        'ID'            => array('id', 'integer', '', 0),
-        'PostID'        => array('post_id', 'integer', '', 0),
-        'PostType'      => array('post_type', 'string', 20, 'post'),
-        'Title'         => array('title', 'string', 255, ''),
-        'Url'           => array('url', 'string', 2048, ''),
-        'PublishedAt'   => array('published_at', 'integer', '', 0),
-        'PushedAt'      => array('pushed_at', 'integer', '', 0),
-        'BaiduStatus'   => array('baidu_status', 'string', 20, ''),
-        'BaiduMessage'  => array('baidu_message', 'string', 1000, ''),
-        'BingStatus'    => array('bing_status', 'string', 20, ''),
-        'BingMessage'   => array('bing_message', 'string', 1000, ''),
-        'BaiduHttpCode' => array('baidu_http_code', 'integer', '', 0),
-        'BingHttpCode'  => array('bing_http_code', 'integer', '', 0),
-    );
+    return [
+        'ID'            => ['id', 'integer', '', 0],
+        'PostID'        => ['post_id', 'integer', '', 0],
+        'PostType'      => ['post_type', 'string', 20, 'post'],
+        'Title'         => ['title', 'string', 255, ''],
+        'Url'           => ['url', 'string', 2048, ''],
+        'PublishedAt'   => ['published_at', 'integer', '', 0],
+        'PushedAt'      => ['pushed_at', 'integer', '', 0],
+        'BaiduStatus'   => ['baidu_status', 'string', 20, ''],
+        'BaiduMessage'  => ['baidu_message', 'string', 1000, ''],
+        'BingStatus'    => ['bing_status', 'string', 20, ''],
+        'BingMessage'   => ['bing_message', 'string', 1000, ''],
+        'BaiduHttpCode' => ['baidu_http_code', 'integer', '', 0],
+        'BingHttpCode'  => ['bing_http_code', 'integer', '', 0],
+    ];
 }
 
 function wcm_zb_push_table_exists_2565_crawlmonitor(): bool
@@ -64,16 +64,16 @@ function wcm_zb_push_ensure_indexes_2565_crawlmonitor(): void
 
     $table = wcm_zb_push_table_2565_crawlmonitor();
     $prefix = isset($zbp->db->dbpre) ? (string) $zbp->db->dbpre : '';
-    $indexes = array(
+    $indexes = [
         $prefix . 'plugin_2565_crawlmonitor_pushes_pushed_at' => 'pushed_at',
         $prefix . 'plugin_2565_crawlmonitor_pushes_post_id'   => 'post_id',
-    );
+    ];
 
     foreach ($indexes as $name => $column) {
         try {
             $sql = $zbp->db->sql->get()
                 ->create($table)
-                ->index(array($name => array($column)))
+                ->index([$name => [$column]])
                 ->sql;
             $zbp->db->Query($sql);
         } catch (\Throwable $e) {
@@ -113,7 +113,7 @@ function wcm_zb_push_get_settings_2565_crawlmonitor(): array
 
 function wcm_zb_push_rows_2565_crawlmonitor(array $rows): array
 {
-    $out = array();
+    $out = [];
 
     foreach ($rows as $row) {
         if (!is_array($row)) {
@@ -123,7 +123,7 @@ function wcm_zb_push_rows_2565_crawlmonitor(array $rows): array
         $pushed_at = isset($row['pushed_at']) ? (int) $row['pushed_at'] : 0;
         $published_at = isset($row['published_at']) ? (int) $row['published_at'] : 0;
 
-        $out[] = array(
+        $out[] = [
             'id'                 => isset($row['id']) ? (int) $row['id'] : 0,
             'post_id'            => isset($row['post_id']) ? (int) $row['post_id'] : 0,
             'post_type'          => isset($row['post_type']) ? (string) $row['post_type'] : '',
@@ -141,7 +141,7 @@ function wcm_zb_push_rows_2565_crawlmonitor(array $rows): array
             'bing_message'       => isset($row['bing_message']) ? (string) $row['bing_message'] : '',
             'baidu_http_code'    => isset($row['baidu_http_code']) ? (int) $row['baidu_http_code'] : 0,
             'bing_http_code'     => isset($row['bing_http_code']) ? (int) $row['bing_http_code'] : 0,
-        );
+        ];
     }
 
     return $out;
@@ -154,11 +154,11 @@ function wcm_zb_push_recent_2565_crawlmonitor(int $limit = 20): array
     $limit = max(1, min(200, $limit));
 
     if (!is_object($zbp) || !isset($zbp->db) || !is_object($zbp->db)) {
-        return array();
+        return [];
     }
 
     if (!wcm_zb_push_table_exists_2565_crawlmonitor()) {
-        return array();
+        return [];
     }
 
     $table = wcm_zb_push_table_2565_crawlmonitor();
@@ -166,15 +166,15 @@ function wcm_zb_push_recent_2565_crawlmonitor(int $limit = 20): array
     try {
         $sql = $zbp->db->sql->get()
             ->select($table)
-            ->orderBy(array('pushed_at' => 'DESC', 'id' => 'DESC'))
+            ->orderBy(['pushed_at' => 'DESC', 'id' => 'DESC'])
             ->limit($limit)
             ->sql;
         $rows = $zbp->db->Query($sql);
     } catch (\Throwable $e) {
-        return array();
+        return [];
     }
 
-    return is_array($rows) ? wcm_zb_push_rows_2565_crawlmonitor($rows) : array();
+    return is_array($rows) ? wcm_zb_push_rows_2565_crawlmonitor($rows) : [];
 }
 
 function wcm_zb_push_count_2565_crawlmonitor(): int
@@ -211,13 +211,13 @@ function wcm_zb_push_page_2565_crawlmonitor(int $page = 1, int $per_page = 20): 
     $per_page = max(1, min(100, $per_page));
     $page = max(1, $page);
 
-    $result = array(
-        'items'    => array(),
+    $result = [
+        'items'    => [],
         'total'    => 0,
         'page'     => 1,
         'per_page' => $per_page,
         'pages'    => 1,
-    );
+    ];
 
     if (!is_object($zbp) || !isset($zbp->db) || !is_object($zbp->db) || !wcm_zb_push_table_exists_2565_crawlmonitor()) {
         return $result;
@@ -232,15 +232,15 @@ function wcm_zb_push_page_2565_crawlmonitor(int $page = 1, int $per_page = 20): 
         // Z-Blog 的 limit() 双参数顺序是 (offset, limit)。
         $sql = $zbp->db->sql->get()
             ->select(wcm_zb_push_table_2565_crawlmonitor())
-            ->orderBy(array('pushed_at' => 'DESC', 'id' => 'DESC'))
+            ->orderBy(['pushed_at' => 'DESC', 'id' => 'DESC'])
             ->limit($offset, $per_page)
             ->sql;
         $rows = $zbp->db->Query($sql);
     } catch (\Throwable $e) {
-        $rows = array();
+        $rows = [];
     }
 
-    $result['items'] = is_array($rows) ? wcm_zb_push_rows_2565_crawlmonitor($rows) : array();
+    $result['items'] = is_array($rows) ? wcm_zb_push_rows_2565_crawlmonitor($rows) : [];
     $result['total'] = $total;
     $result['page'] = $page;
     $result['pages'] = $pages;
@@ -312,13 +312,13 @@ function wcm_zb_push_save_record_2565_crawlmonitor(array $record): int
     $now = time();
     $post_type = isset($record['post_type']) ? $record['post_type'] : 'post';
     if (is_numeric($post_type)) {
-        $post_type = ((int) $post_type === 1) ? 'page' : 'post';
+        $post_type = (1 === (int) $post_type) ? 'page' : 'post';
     }
     $post_type = strtolower(trim((string) $post_type));
     if ('article' === $post_type) {
         $post_type = 'post';
     }
-    if (!in_array($post_type, array('post', 'page'), true)) {
+    if (!in_array($post_type, ['post', 'page'], true)) {
         $post_type = wcm_zb_push_clip_2565_crawlmonitor($post_type, 20);
     }
 
@@ -326,7 +326,7 @@ function wcm_zb_push_save_record_2565_crawlmonitor(array $record): int
     $published_at_raw = isset($record['published_at']) ? $record['published_at'] : $pushed_at_raw;
     $url_raw = isset($record['url']) && is_scalar($record['url']) ? (string) $record['url'] : '';
 
-    $data = array(
+    $data = [
         'post_id'         => isset($record['post_id']) ? max(0, (int) $record['post_id']) : 0,
         'post_type'       => $post_type,
         'title'           => wcm_zb_push_plain_text_2565_crawlmonitor(isset($record['title']) ? $record['title'] : '', 255),
@@ -339,15 +339,15 @@ function wcm_zb_push_save_record_2565_crawlmonitor(array $record): int
         'bing_message'    => wcm_zb_push_plain_text_2565_crawlmonitor(isset($record['bing_message']) ? $record['bing_message'] : '', 1000),
         'baidu_http_code' => isset($record['baidu_http_code']) ? max(0, (int) $record['baidu_http_code']) : 0,
         'bing_http_code'  => isset($record['bing_http_code']) ? max(0, (int) $record['bing_http_code']) : 0,
-    );
+    ];
 
     try {
         if ($data['post_id'] > 0) {
             $sql = $zbp->db->sql->get()
                 ->select(wcm_zb_push_table_2565_crawlmonitor())
-                ->column(array('id'))
-                ->where(array('=', 'post_id', $data['post_id']))
-                ->orderBy(array('id' => 'DESC'))
+                ->column(['id'])
+                ->where(['=', 'post_id', $data['post_id']])
+                ->orderBy(['id' => 'DESC'])
                 ->limit(1)
                 ->sql;
             $existing = $zbp->db->Query($sql);
@@ -356,7 +356,7 @@ function wcm_zb_push_save_record_2565_crawlmonitor(array $record): int
                 $update_sql = $zbp->db->sql->get()
                     ->update(wcm_zb_push_table_2565_crawlmonitor())
                     ->data($data)
-                    ->where(array(array('=', 'id', $existing_id)))
+                    ->where([['=', 'id', $existing_id]])
                     ->sql;
                 $zbp->db->Update($update_sql);
 

@@ -82,7 +82,7 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
         <div class="wcm-zb-card-head">
             <div>
                 <h3 class="wcm-zb-card-title">高级</h3>
-                <p class="wcm-zb-card-sub">通常无需修改。修改授权接口地址后，请到「授权」页重新验证。</p>
+                <p class="wcm-zb-card-sub">通常无需修改。仅支持 HTTPS 地址（本机调试可用 localhost / 127.0.0.1 的 HTTP）。修改后请到「授权」页重新验证。</p>
             </div>
         </div>
         <div class="wcm-zb-card-body">

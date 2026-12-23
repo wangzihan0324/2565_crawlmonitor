@@ -1,0 +1,39 @@
+name: Build & Release ZBA
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: zlib, simplexml, json
+
+      - name: Pack ZBA
+        id: pack
+        uses: wdssmq/zbp-app-pack@v1
+        with:
+          path: '.'
+          gzip: 'true'
+          verbose: 'false'
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: ${{ steps.pack.outputs.zba-path }}
+          name: ${{ steps.pack.outputs.app-name }} ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true

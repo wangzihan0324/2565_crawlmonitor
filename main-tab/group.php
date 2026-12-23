@@ -8,36 +8,36 @@ require_once __DIR__ . '/chart-helpers.php';
 
 $wcm_group = isset($wcm_group) ? (string) $wcm_group : 'other';
 $wcm_days = wcm_zb_ui_days_2565_crawlmonitor();
-$wcm_ai_types = array('ai_training', 'ai_search', 'ai_assistant');
+$wcm_ai_types = ['ai_training', 'ai_search', 'ai_assistant'];
 
-$wcm_group_meta = array(
-    'search' => array(
+$wcm_group_meta = [
+    'search' => [
         'title'    => '搜索爬虫',
         'all'      => '所有爬虫',
         'filters'  => false,
         'show_type' => false,
-    ),
-    'ai' => array(
+    ],
+    'ai' => [
         'title'    => 'AI 爬虫',
         'all'      => '所有 AI 爬虫',
         'filters'  => true,
         'show_type' => true,
         'types'    => $wcm_ai_types,
-    ),
-    'other' => array(
+    ],
+    'other' => [
         'title'    => '其他爬虫',
         'all'      => '所有其他爬虫',
         'filters'  => true,
         'show_type' => true,
-        'types'    => array_values(array_diff(wcm_zb_types_2565_crawlmonitor(), array_merge(array('search'), $wcm_ai_types))),
-    ),
-);
+        'types'    => array_values(array_diff(wcm_zb_types_2565_crawlmonitor(), array_merge(['search'], $wcm_ai_types))),
+    ],
+];
 
 if (!isset($wcm_group_meta[$wcm_group])) {
     $wcm_group = 'other';
 }
 $wcm_meta = $wcm_group_meta[$wcm_group];
-$wcm_all_types = 'search' === $wcm_group ? array('search') : $wcm_meta['types'];
+$wcm_all_types = 'search' === $wcm_group ? ['search'] : $wcm_meta['types'];
 
 $wcm_active_type = '';
 if ($wcm_meta['filters']) {
@@ -47,8 +47,8 @@ if ($wcm_meta['filters']) {
     }
 }
 
-$wcm_types = '' !== $wcm_active_type ? array($wcm_active_type) : $wcm_all_types;
-$wcm_period_args = '' !== $wcm_active_type ? array('type' => $wcm_active_type) : array();
+$wcm_types = '' !== $wcm_active_type ? [$wcm_active_type] : $wcm_all_types;
+$wcm_period_args = '' !== $wcm_active_type ? ['type' => $wcm_active_type] : [];
 
 $wcm_stats = \WCM\Reports_2565_crawlmonitor::periodStats($wcm_days, $wcm_types);
 $wcm_trend = \WCM\Reports_2565_crawlmonitor::trend($wcm_days, $wcm_types);
@@ -58,32 +58,35 @@ $wcm_type_counts = \WCM\Reports_2565_crawlmonitor::typeCounts($wcm_days, $wcm_ty
 $wcm_bots = \WCM\Reports_2565_crawlmonitor::botStats($wcm_types);
 $wcm_top_paths_by_bot = \WCM\Reports_2565_crawlmonitor::topPathsByBot(array_column($wcm_bots, 'bot_key'));
 
-$wcm_type_filters = array();
+$wcm_type_filters = [];
 if ($wcm_meta['filters']) {
     $wcm_type_totals = \WCM\Reports_2565_crawlmonitor::typeCounts(0, $wcm_all_types);
 
-    $wcm_type_filters[] = array(
+    $wcm_type_filters[] = [
         'label'  => $wcm_meta['all'],
         'count'  => array_sum($wcm_type_totals),
-        'url'    => wcm_zb_ui_url_2565_crawlmonitor($wcm_tab, array('days' => $wcm_days)),
+        'url'    => wcm_zb_ui_url_2565_crawlmonitor($wcm_tab, ['days' => $wcm_days]),
         'active' => '' === $wcm_active_type,
-    );
+    ];
 
     foreach ($wcm_all_types as $wcm_type) {
-        $wcm_type_filters[] = array(
+        $wcm_type_filters[] = [
             'label'  => wcm_zb_type_label_2565_crawlmonitor($wcm_type),
             'count'  => isset($wcm_type_totals[$wcm_type]) ? (int) $wcm_type_totals[$wcm_type] : 0,
-            'url'    => wcm_zb_ui_url_2565_crawlmonitor($wcm_tab, array('days' => $wcm_days, 'type' => $wcm_type)),
+            'url'    => wcm_zb_ui_url_2565_crawlmonitor($wcm_tab, ['days' => $wcm_days, 'type' => $wcm_type]),
             'active' => $wcm_active_type === $wcm_type,
-        );
+        ];
     }
 }
 
 $wcm_hero_title = $wcm_meta['title'];
 
 include __DIR__ . '/hero.php';
+
 include __DIR__ . '/type-pills.php';
+
 include __DIR__ . '/group-kpis.php';
+
 include __DIR__ . '/group-charts.php';
 
 $wcm_table_title = '' !== $wcm_active_type ? wcm_zb_type_label_2565_crawlmonitor($wcm_active_type) : $wcm_meta['title'];

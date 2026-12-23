@@ -15,7 +15,7 @@ final class Blocker_2565_crawlmonitor
         if (empty($settings['blocking_enabled'])) {
             return false;
         }
-        if (!is_array($settings['blocking_ips']) || array() === $settings['blocking_ips']) {
+        if (!is_array($settings['blocking_ips']) || [] === $settings['blocking_ips']) {
             return false;
         }
 
@@ -42,11 +42,11 @@ final class Blocker_2565_crawlmonitor
             return true;
         }
 
-        if (is_array($settings['blocking_bots']) && array() !== $settings['blocking_bots']) {
+        if (is_array($settings['blocking_bots']) && [] !== $settings['blocking_bots']) {
             $haystack = strtolower(
                 $ua . ' ' . (isset($match['key']) ? $match['key'] : '')
                 . ' ' . (isset($match['name']) ? $match['name'] : '')
-                . ' ' . (isset($match['vendor']) ? $match['vendor'] : '')
+                . ' ' . (isset($match['vendor']) ? $match['vendor'] : ''),
             );
             foreach ($settings['blocking_bots'] as $rule) {
                 $rule = strtolower(trim((string) $rule));
@@ -56,7 +56,7 @@ final class Blocker_2565_crawlmonitor
             }
         }
 
-        if (is_array($settings['blocking_ips']) && array() !== $settings['blocking_ips']) {
+        if (is_array($settings['blocking_ips']) && [] !== $settings['blocking_ips']) {
             foreach ($settings['blocking_ips'] as $rule) {
                 if (self::ipMatches($ip, (string) $rule)) {
                     return true;
@@ -108,7 +108,7 @@ final class Blocker_2565_crawlmonitor
             return false;
         }
         if ($remainingBits > 0) {
-            $mask = (0xff << (8 - $remainingBits)) & 0xff;
+            $mask = (0xFF << (8 - $remainingBits)) & 0xFF;
             $a = ord($ipBin[$fullBytes]) & $mask;
             $b = ord($subnetBin[$fullBytes]) & $mask;
             if ($a !== $b) {
@@ -133,7 +133,9 @@ final class Blocker_2565_crawlmonitor
         }
 
         $wcm_blocker_css_url = $blocked_css_url;
+
         require __DIR__ . '/../views/blocked-page.php';
+
         exit;
     }
 }

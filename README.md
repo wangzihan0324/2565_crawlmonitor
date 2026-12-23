@@ -4,6 +4,8 @@
 
 在 Z-BlogPHP 本地记录搜索引擎、AI 爬虫和其他自动化访问，查看请求路径、状态码与 IP，并按规则自动屏蔽。
 
+使用前需要注册或登录 2565 账号，在用户中心免费获取授权码，再到后台「许可证」页验证。未授权时只能访问许可证页，不采集、不屏蔽，也不提供 robots.txt / llms.txt 和搜索推送。
+
 ![Z-Blog 后台概览](screenshot.png)
 
 ## 环境
@@ -20,6 +22,8 @@
 - `main.php`、`main-tab/`、`views/`：后台主入口和页面模板。
 - `admin/`：导出、robots.txt / llms.txt 动作入口。
 - `css/`、`script/`：样式与脚本；`assets/` 为随插件提供的第三方图表库。
+
+GitHub Actions 会运行 `wdssmq/zbp-app-lint`，推送 `v*` 标签时由 `wdssmq/zbp-app-pack` 自动打包并发布 `.zba`。
 
 ## 安装
 

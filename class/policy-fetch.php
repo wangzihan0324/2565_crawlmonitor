@@ -21,7 +21,7 @@ trait PolicyFileFetch_2565_crawlmonitor
             }
         }
 
-        $result = array(
+        $result = [
             'url' => $url,
             'exists' => false,
             'status' => 0,
@@ -35,12 +35,12 @@ trait PolicyFileFetch_2565_crawlmonitor
             'local_content' => static::content(),
             'matches_local' => false,
             'conflict' => false,
-            'conflict_reasons' => array(),
+            'conflict_reasons' => [],
             'analysis' => null,
-        );
+        ];
 
         $response = static::request($url);
-        $reasons = array();
+        $reasons = [];
 
         if ('' !== $response['note']) {
             $result['note'] = $response['note'];
@@ -87,9 +87,23 @@ trait PolicyFileFetch_2565_crawlmonitor
         return $result;
     }
 
+    protected static function sitemapUrl(): string
+    {
+        global $zbp;
+
+        if (!is_object($zbp) || empty($zbp->path) || empty($zbp->host)) {
+            return '';
+        }
+        if (!is_file(rtrim((string) $zbp->path, '/\\') . '/sitemap.xml')) {
+            return '';
+        }
+
+        return rtrim((string) $zbp->host, '/') . '/sitemap.xml';
+    }
+
     private static function request(string $url): array
     {
-        $out = array('ok' => false, 'status' => 0, 'body' => '', 'error' => '', 'note' => '');
+        $out = ['ok' => false, 'status' => 0, 'body' => '', 'error' => '', 'note' => ''];
 
         if (!preg_match('#^https?://#i', $url)) {
             $out['error'] = '站点地址无效';
@@ -124,7 +138,7 @@ trait PolicyFileFetch_2565_crawlmonitor
     private static function localFallback(string $url): ?array
     {
         $host = strtolower((string) parse_url($url, PHP_URL_HOST));
-        if (!in_array($host, array('localhost', '127.0.0.1', '::1', '[::1]'), true)) {
+        if (!in_array($host, ['localhost', '127.0.0.1', '::1', '[::1]'], true)) {
             return null;
         }
 
@@ -134,44 +148,30 @@ trait PolicyFileFetch_2565_crawlmonitor
         }
 
         if (!is_file($path)) {
-            return array(
+            return [
                 'ok' => true,
                 'status' => 404,
                 'body' => '',
                 'error' => '',
                 'note' => '本地 PHP 开发服务器无法在请求中访问自身，已按物理文件不存在返回 404。',
-            );
+            ];
         }
 
         $body = @file_get_contents($path, false, null, 0, self::MAX_READ_BYTES);
 
-        return array(
+        return [
             'ok' => true,
             'status' => is_string($body) ? 200 : 500,
             'body' => is_string($body) ? $body : '',
             'error' => '',
             'note' => '本地 PHP 开发服务器无法在请求中访问自身，已改为读取物理文件。',
-        );
+        ];
     }
 
     private static function normalize(string $content): string
     {
-        $content = str_replace(array("\r\n", "\r"), "\n", $content);
+        $content = str_replace(["\r\n", "\r"], "\n", $content);
 
         return trim($content);
-    }
-
-    protected static function sitemapUrl(): string
-    {
-        global $zbp;
-
-        if (!is_object($zbp) || empty($zbp->path) || empty($zbp->host)) {
-            return '';
-        }
-        if (!is_file(rtrim((string) $zbp->path, '/\\') . '/sitemap.xml')) {
-            return '';
-        }
-
-        return rtrim((string) $zbp->host, '/') . '/sitemap.xml';
     }
 }

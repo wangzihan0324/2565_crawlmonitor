@@ -14,12 +14,12 @@ final class Collector_2565_crawlmonitor
 
     private static $handled = false;
 
-    private static $staticExtensions = array(
+    private static $staticExtensions = [
         'css', 'js', 'mjs', 'map', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico', 'bmp',
         'avif', 'woff', 'woff2', 'ttf', 'eot', 'otf', 'mp3', 'mp4', 'webm', 'ogg', 'wav',
         'avi', 'mov', 'pdf', 'zip', 'rar', '7z', 'gz', 'tar', 'tgz', 'bz2', 'exe', 'apk',
         'dmg', 'flv',
-    );
+    ];
 
     public static function onViewAutoBegin($originalUrl = '', $url = ''): void
     {
@@ -85,12 +85,12 @@ final class Collector_2565_crawlmonitor
                 if (!$ipBlocked) {
                     return;
                 }
-                $match = array(
+                $match = [
                     'key'    => 'blocked-ip',
                     'name'   => '已屏蔽 IP',
                     'type'   => 'unknown',
                     'vendor' => '',
-                );
+                ];
             }
 
             $blocked = $ipBlocked || ($blocking && Blocker_2565_crawlmonitor::isBlocked($match, $ua, $ip));
@@ -107,7 +107,7 @@ final class Collector_2565_crawlmonitor
                 self::$requestStart = microtime(true);
             }
 
-            $row = array(
+            $row = [
                 'hit_Time'    => time(),
                 'hit_Method'  => $method,
                 'hit_Path'    => $path,
@@ -122,7 +122,7 @@ final class Collector_2565_crawlmonitor
                 'hit_Referer' => $refererHost,
                 'hit_Duration' => 0,
                 'hit_Blocked' => $blocked ? 1 : 0,
-            );
+            ];
 
             $id = 0;
             if ($collect) {
@@ -134,7 +134,7 @@ final class Collector_2565_crawlmonitor
 
             if ($id > 0) {
                 self::$pendingId = $id;
-                register_shutdown_function(array(__CLASS__, 'finalize'));
+                register_shutdown_function([__CLASS__, 'finalize']);
             }
 
             if ($blocked) {
@@ -163,7 +163,7 @@ final class Collector_2565_crawlmonitor
             if ($duration < 0) {
                 $duration = 0;
             }
-            Storage_2565_crawlmonitor::update($id, array('hit_Status' => $status, 'hit_Duration' => $duration));
+            Storage_2565_crawlmonitor::update($id, ['hit_Status' => $status, 'hit_Duration' => $duration]);
 
             // 低频执行保留策略（后台保存设置时也会执行）。
             if (function_exists('mt_rand') && 1 === mt_rand(1, 100)) {
@@ -233,13 +233,13 @@ final class Collector_2565_crawlmonitor
 
     private static function sensitiveQueryKeys(): array
     {
-        $keys = array(
+        $keys = [
             'token', 'access_token', 'refresh_token', 'id_token', 'api_key', 'apikey', 'key',
             'secret', 'client_secret', 'password', 'passwd', 'pwd', 'pw', 'auth', 'authorization',
             'signature', 'sig', 'nonce', 'csrf', 'csrftoken', 'csrf_token', '_csrf',
             'reset_key', 'activation_key', 'code', 'state', 'session', 'session_id', 'jwt',
-        );
-        $normalized = array();
+        ];
+        $normalized = [];
         foreach ($keys as $key) {
             $normalized[strtolower($key)] = true;
         }
@@ -250,14 +250,14 @@ final class Collector_2565_crawlmonitor
     private static function queryKeySegments(string $rawKey): array
     {
         $key = urldecode($rawKey);
-        $segments = array();
+        $segments = [];
         if (preg_match_all('/[^\[\]]+/', $key, $matches)) {
             $segments = $matches[0];
         }
-        if (array() === $segments) {
-            $segments = array($key);
+        if ([] === $segments) {
+            $segments = [$key];
         }
-        $normalized = array();
+        $normalized = [];
         foreach ($segments as $segment) {
             $segment = strtolower(trim((string) $segment));
             if ('' !== $segment) {
@@ -287,7 +287,7 @@ final class Collector_2565_crawlmonitor
             return true;
         }
         // 爬虫策略文件始终可读，不记录命中，也不参与自动屏蔽。
-        if (in_array(strtolower(basename($normalized)), array('robots.txt', 'llms.txt'), true)) {
+        if (in_array(strtolower(basename($normalized)), ['robots.txt', 'llms.txt'], true)) {
             return true;
         }
         // 后台入口常见的全路径入口（zb_system/cmd.php 等）已由上面的判断覆盖。
@@ -321,13 +321,13 @@ final class Collector_2565_crawlmonitor
 
     private static function requestHeaders(): array
     {
-        $keys = array(
+        $keys = [
             'HTTP_USER_AGENT', 'HTTP_FROM', 'HTTP_X_SCANNER', 'HTTP_SEC_CH_UA',
             'HTTP_X_OPERAMINI_PHONE_UA', 'HTTP_X_DEVICE_USER_AGENT', 'HTTP_X_ORIGINAL_USER_AGENT',
             'HTTP_X_SKYFIRE_PHONE', 'HTTP_X_BOLT_PHONE_UA', 'HTTP_DEVICE_STOCK_UA',
             'HTTP_X_UCBROWSER_DEVICE_UA',
-        );
-        $headers = array();
+        ];
+        $headers = [];
         foreach ($keys as $key) {
             if (isset($_SERVER[$key]) && is_scalar($_SERVER[$key])) {
                 $headers[$key] = (string) $_SERVER[$key];

@@ -16,11 +16,11 @@ $wcm_all_types = wcm_zb_types_2565_crawlmonitor();
     <i class="icon-exclamation-triangle" aria-hidden="true"></i>
     <div>
         屏蔽依据 User-Agent、爬虫标识与 IP，User-Agent 可以被伪造，因此它不能替代 WAF 或 DDoS 防护。被屏蔽的请求在开启采集时仍会记录到请求日志中。
-        <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', array('blocked' => '1'))); ?>">查看已屏蔽日志</a>
+        <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', ['blocked' => '1'])); ?>">查看已屏蔽日志</a>
     </div>
 </div>
 
-<?php if ($wcm_blocking_on && array() === $wcm_blocking_rules) { ?>
+<?php if ($wcm_blocking_on && [] === $wcm_blocking_rules) { ?>
     <div class="wcm-zb-note wcm-zb-note--warn">
         <i class="icon-exclamation-triangle" aria-hidden="true"></i>
         <div><strong>自动屏蔽已开启，但还没有任何规则。</strong>请至少选择一个爬虫类型，或填写爬虫标识 / IP。</div>

@@ -41,7 +41,7 @@ function wcm_zb_bot_options_2565_crawlmonitor(): array
     return \WCM\Storage_2565_crawlmonitor::botOptions();
 }
 
-function wcm_zb_hit_page_2565_crawlmonitor(array $filters = array(), int $page = 1, int $per_page = 20): array
+function wcm_zb_hit_page_2565_crawlmonitor(array $filters = [], int $page = 1, int $per_page = 20): array
 {
     return \WCM\Storage_2565_crawlmonitor::hitPage($filters, $page, $per_page);
 }
@@ -63,7 +63,7 @@ function wcm_zb_types_2565_crawlmonitor(): array
 
 function wcm_zb_type_labels_2565_crawlmonitor(): array
 {
-    return array(
+    return [
         'search'       => '搜索',
         'ai_training'  => 'AI 训练',
         'ai_search'    => 'AI 搜索',
@@ -75,7 +75,7 @@ function wcm_zb_type_labels_2565_crawlmonitor(): array
         'feed'         => '订阅源',
         'other'        => '其他',
         'unknown'      => '未知',
-    );
+    ];
 }
 
 function wcm_zb_type_label_2565_crawlmonitor($type): string
@@ -106,7 +106,7 @@ function wcm_zb_admin_left_menu_2565_crawlmonitor(&$leftmenus): void
         'nav_2565crawl',
         'a2565crawl',
         $zbp->host . 'zb_users/plugin/2565_crawlmonitor/logo.png',
-        ''
+        '',
     );
 }
 

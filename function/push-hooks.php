@@ -10,6 +10,7 @@ if (defined('WCM_ZB_PUSH_HOOKS_LOADED')) {
 define('WCM_ZB_PUSH_HOOKS_LOADED', true);
 
 require_once __DIR__ . '/push-store.php';
+
 require_once __DIR__ . '/push-client.php';
 
 function wcm_zb_push_is_public_target_2565_crawlmonitor($post): bool
@@ -23,7 +24,7 @@ function wcm_zb_push_is_public_target_2565_crawlmonitor($post): bool
         return false;
     }
 
-    return isset($post->Status) && (int) $post->Status === 0;
+    return isset($post->Status) && 0 === (int) $post->Status;
 }
 
 // 只有本次从草稿转为公开的文章才推；编辑已公开文章不重复推送。
@@ -43,8 +44,8 @@ function wcm_zb_push_post_was_public_2565_crawlmonitor(int $id): bool
         $table = isset($zbp->table['Post']) ? $zbp->table['Post'] : '%pre%post';
         $sql = $zbp->db->sql->get()
             ->select($table)
-            ->column(array('log_Status'))
-            ->where(array('=', 'log_ID', $id))
+            ->column(['log_Status'])
+            ->where(['=', 'log_ID', $id])
             ->limit(1)
             ->sql;
         $rows = $zbp->db->Query($sql);
@@ -56,7 +57,7 @@ function wcm_zb_push_post_was_public_2565_crawlmonitor(int $id): bool
         return false;
     }
 
-    return isset($rows[0]['log_Status']) && (int) $rows[0]['log_Status'] === 0;
+    return isset($rows[0]['log_Status']) && 0 === (int) $rows[0]['log_Status'];
 }
 
 function wcm_zb_push_on_core_2565_crawlmonitor($post): void
@@ -119,7 +120,7 @@ function wcm_zb_push_on_succeed_2565_crawlmonitor($post): void
 
 function &wcm_zb_push_candidates_2565_crawlmonitor(): array
 {
-    static $candidates = array();
+    static $candidates = [];
 
     return $candidates;
 }
@@ -189,14 +190,14 @@ function wcm_zb_push_post_2565_crawlmonitor($post)
         }
 
         $site_url = wcm_zb_push_site_url_2565_crawlmonitor();
-        $baidu = array('status' => '', 'message' => '', 'http_code' => 0);
-        $bing = array('status' => '', 'message' => '', 'http_code' => 0);
+        $baidu = ['status' => '', 'message' => '', 'http_code' => 0];
+        $bing = ['status' => '', 'message' => '', 'http_code' => 0];
 
         if ('' !== $baidu_token) {
             try {
                 $baidu = wcm_zb_push_baidu_2565_crawlmonitor($site_url, $baidu_token, $url);
             } catch (\Throwable $e) {
-                $baidu = array('status' => 'failed', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($e->getMessage(), 1000), 'http_code' => 0);
+                $baidu = ['status' => 'failed', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($e->getMessage(), 1000), 'http_code' => 0];
             }
         }
 
@@ -204,7 +205,7 @@ function wcm_zb_push_post_2565_crawlmonitor($post)
             try {
                 $bing = wcm_zb_push_bing_2565_crawlmonitor($site_url, $bing_key, $url);
             } catch (\Throwable $e) {
-                $bing = array('status' => 'failed', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($e->getMessage(), 1000), 'http_code' => 0);
+                $bing = ['status' => 'failed', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($e->getMessage(), 1000), 'http_code' => 0];
             }
         }
 
@@ -216,7 +217,7 @@ function wcm_zb_push_post_2565_crawlmonitor($post)
             $published_at = $now;
         }
 
-        $record = array(
+        $record = [
             'post_id'         => $post_id,
             'post_type'       => wcm_zb_push_post_type_name_2565_crawlmonitor($post_type),
             'title'           => wcm_zb_push_plain_text_2565_crawlmonitor(isset($post->Title) ? $post->Title : '', 255),
@@ -230,7 +231,7 @@ function wcm_zb_push_post_2565_crawlmonitor($post)
             'bing_message'    => (string) $bing['message'],
             'baidu_http_code' => isset($baidu['http_code']) ? (int) $baidu['http_code'] : 0,
             'bing_http_code'  => isset($bing['http_code']) ? (int) $bing['http_code'] : 0,
-        );
+        ];
 
         $id = wcm_zb_push_save_record_2565_crawlmonitor($record);
         if ($id > 0) {
@@ -249,14 +250,14 @@ function wcm_zb_push_register_hooks_2565_crawlmonitor(): void
         return;
     }
 
-    $hooks = array(
+    $hooks = [
         'Filter_Plugin_PostArticle_Core'    => 'wcm_zb_push_on_core_2565_crawlmonitor',
         'Filter_Plugin_PostArticle_Succeed' => 'wcm_zb_push_on_succeed_2565_crawlmonitor',
         'Filter_Plugin_PostPage_Core'       => 'wcm_zb_push_on_core_2565_crawlmonitor',
         'Filter_Plugin_PostPage_Succeed'    => 'wcm_zb_push_on_succeed_2565_crawlmonitor',
         'Filter_Plugin_PostPost_Core'       => 'wcm_zb_push_on_core_2565_crawlmonitor',
         'Filter_Plugin_PostPost_Succeed'    => 'wcm_zb_push_on_succeed_2565_crawlmonitor',
-    );
+    ];
 
     foreach ($hooks as $hook => $callback) {
         Add_Filter_Plugin($hook, $callback);

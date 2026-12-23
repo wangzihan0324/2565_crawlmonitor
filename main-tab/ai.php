@@ -5,4 +5,5 @@ if (!defined('WCM_ZB_ADMIN')) {
 }
 
 $wcm_group = 'ai';
+
 require __DIR__ . '/group.php';

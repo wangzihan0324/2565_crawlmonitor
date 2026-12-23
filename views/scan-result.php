@@ -9,7 +9,7 @@ if (empty($wcm_scan) || !is_array($wcm_scan)) {
 }
 
 $wcm_kind = isset($wcm_kind) && 'llms' === $wcm_kind ? 'llms' : 'robots';
-$wcm_result = isset($wcm_scan['result']) && is_array($wcm_scan['result']) ? $wcm_scan['result'] : array();
+$wcm_result = isset($wcm_scan['result']) && is_array($wcm_scan['result']) ? $wcm_scan['result'] : [];
 $wcm_cached = !empty($wcm_scan['cached']);
 $wcm_time = isset($wcm_scan['fetched_at']) ? (int) $wcm_scan['fetched_at'] : time();
 $wcm_filename = 'llms' === $wcm_kind ? 'llms.txt' : 'robots.txt';
@@ -24,15 +24,15 @@ $wcm_physical = !empty($wcm_result['physical_exists']);
 $wcm_physical_path = isset($wcm_result['physical_path']) ? (string) $wcm_result['physical_path'] : '';
 $wcm_managed = !empty($wcm_result['physical_managed']);
 $wcm_reasons = isset($wcm_result['conflict_reasons']) && is_array($wcm_result['conflict_reasons'])
-    ? $wcm_result['conflict_reasons'] : array();
-$wcm_reason_messages = array(
+    ? $wcm_result['conflict_reasons'] : [];
+$wcm_reason_messages = [
     'physical_file_exists' => '站点根目录已存在物理 ' . $wcm_filename . '。',
     'not_served' => '已启用插件 ' . $wcm_filename . ' 内容，但线上 URL 未提供该内容。',
     'remote_content_differs' => '线上内容与插件中配置的内容不同。',
     'unreachable' => '无法获取线上文件。',
     'disabled_but_served' => '插件已停用该内容，但线上 URL 仍返回了文件，可能是站点根目录的用户文件。',
     'license_invalid_but_served' => '授权无效，但线上 URL 仍返回了文件，可能是站点根目录的用户文件。',
-);
+];
 ?>
 <div class="wcm-rb-scan">
     <h3>线上 <?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_filename); ?> 分析</h3>
@@ -107,6 +107,7 @@ $wcm_reason_messages = array(
         <h4>内容分析</h4>
         <?php
         $wcm_analysis = $wcm_result['analysis'];
+
         include __DIR__ . ('llms' === $wcm_kind ? '/llms-analysis.php' : '/robots-analysis.php');
         ?>
     <?php } ?>

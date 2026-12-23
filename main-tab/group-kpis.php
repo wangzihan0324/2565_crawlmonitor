@@ -4,7 +4,7 @@ if (!defined('WCM_ZB_ADMIN')) {
     exit;
 }
 
-$wcm_ps = isset($wcm_stats) && is_array($wcm_stats) ? $wcm_stats : array();
+$wcm_ps = isset($wcm_stats) && is_array($wcm_stats) ? $wcm_stats : [];
 
 $wcm_kpi_total = isset($wcm_ps['total']) ? (int) $wcm_ps['total'] : 0;
 $wcm_kpi_bots = isset($wcm_ps['unique_bots']) ? (int) $wcm_ps['unique_bots'] : 0;

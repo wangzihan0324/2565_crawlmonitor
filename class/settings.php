@@ -15,12 +15,12 @@ final class Settings_2565_crawlmonitor
 
     public static function defaults(): array
     {
-        return array(
+        return [
             'collect_enabled'    => true,
             'blocking_enabled'   => false,
-            'blocking_types'     => array('ai_training'),
-            'blocking_bots'      => array(),
-            'blocking_ips'       => array(),
+            'blocking_types'     => ['ai_training'],
+            'blocking_bots'      => [],
+            'blocking_ips'       => [],
             'retention_days'     => 30,
             'retention_max'      => 50000,
             'license_api_base'   => self::DEFAULT_API_BASE,
@@ -33,7 +33,7 @@ final class Settings_2565_crawlmonitor
             'llms_enabled'       => true,
             'llms_content'       => '',
             'llms_file_hash'     => '',
-        );
+        ];
     }
 
     public static function readStored(): array
@@ -41,17 +41,17 @@ final class Settings_2565_crawlmonitor
         global $zbp;
 
         if (!is_object($zbp) || !isset($zbp->db)) {
-            return array();
+            return [];
         }
 
         $raw = $zbp->Config(self::CONFIG_NAME)->{self::KEY};
         if (!is_string($raw) || '' === trim($raw)) {
-            return array();
+            return [];
         }
 
         $decoded = json_decode($raw, true);
 
-        return is_array($decoded) ? $decoded : array();
+        return is_array($decoded) ? $decoded : [];
     }
 
     public static function all(): array
@@ -89,7 +89,7 @@ final class Settings_2565_crawlmonitor
 
     public static function install(): void
     {
-        self::update(array());
+        self::update([]);
     }
 
     public static function sanitize(array $settings): array
@@ -98,9 +98,9 @@ final class Settings_2565_crawlmonitor
         $settings['blocking_enabled'] = self::toBool(isset($settings['blocking_enabled']) ? $settings['blocking_enabled'] : false);
         $settings['push_enabled'] = self::toBool(isset($settings['push_enabled']) ? $settings['push_enabled'] : false);
 
-        $types = self::toList(isset($settings['blocking_types']) ? $settings['blocking_types'] : array());
+        $types = self::toList(isset($settings['blocking_types']) ? $settings['blocking_types'] : []);
         $allowed = self::allowedTypes();
-        $cleanTypes = array();
+        $cleanTypes = [];
         foreach ($types as $type) {
             if (in_array($type, $allowed, true) && !in_array($type, $cleanTypes, true)) {
                 $cleanTypes[] = $type;
@@ -108,20 +108,20 @@ final class Settings_2565_crawlmonitor
         }
         $settings['blocking_types'] = $cleanTypes;
 
-        $settings['blocking_bots'] = self::cleanLines(isset($settings['blocking_bots']) ? $settings['blocking_bots'] : array(), 200);
-        $settings['blocking_ips'] = self::cleanIps(isset($settings['blocking_ips']) ? $settings['blocking_ips'] : array());
+        $settings['blocking_bots'] = self::cleanLines(isset($settings['blocking_bots']) ? $settings['blocking_bots'] : [], 200);
+        $settings['blocking_ips'] = self::cleanIps(isset($settings['blocking_ips']) ? $settings['blocking_ips'] : []);
 
         $settings['retention_days'] = self::clampInt(
             isset($settings['retention_days']) ? $settings['retention_days'] : 30,
             0,
             3650,
-            30
+            30,
         );
         $settings['retention_max'] = self::clampInt(
             isset($settings['retention_max']) ? $settings['retention_max'] : 50000,
             0,
             10000000,
-            50000
+            50000,
         );
 
         $base = isset($settings['license_api_base']) && is_string($settings['license_api_base'])
@@ -132,27 +132,31 @@ final class Settings_2565_crawlmonitor
         }
         $base = rtrim($base, '/');
         $parts = parse_url($base);
+        $scheme = is_array($parts) && isset($parts['scheme']) ? strtolower((string) $parts['scheme']) : '';
+        $host = is_array($parts) && isset($parts['host']) ? strtolower((string) $parts['host']) : '';
+        $localHost = in_array($host, ['localhost', '127.0.0.1', '::1'], true);
         if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])
-            || !in_array(strtolower($parts['scheme']), array('http', 'https'), true)) {
+            || !in_array($scheme, ['http', 'https'], true)
+            || ('http' === $scheme && !$localHost)) {
             $base = self::DEFAULT_API_BASE;
         }
         $settings['license_api_base'] = $base;
 
         $settings['push_baidu_token'] = self::cleanText(
             isset($settings['push_baidu_token']) ? $settings['push_baidu_token'] : '',
-            1000
+            1000,
         );
         $settings['push_bing_key'] = self::cleanText(
             isset($settings['push_bing_key']) ? $settings['push_bing_key'] : '',
-            1000
+            1000,
         );
 
-        foreach (array('robots', 'llms') as $policy) {
+        foreach (['robots', 'llms'] as $policy) {
             $settings[$policy . '_enabled'] = self::toBool(
-                isset($settings[$policy . '_enabled']) ? $settings[$policy . '_enabled'] : true
+                isset($settings[$policy . '_enabled']) ? $settings[$policy . '_enabled'] : true,
             );
             $settings[$policy . '_content'] = self::cleanPolicyText(
-                isset($settings[$policy . '_content']) ? $settings[$policy . '_content'] : ''
+                isset($settings[$policy . '_content']) ? $settings[$policy . '_content'] : '',
             );
             $hash = isset($settings[$policy . '_file_hash']) && is_string($settings[$policy . '_file_hash'])
                 ? strtolower(trim($settings[$policy . '_file_hash']))
@@ -169,16 +173,16 @@ final class Settings_2565_crawlmonitor
             return CrawlerDetector_2565_crawlmonitor::TYPES;
         }
 
-        return array(
+        return [
             'search', 'ai_training', 'ai_search', 'ai_assistant', 'seo_tool', 'social',
             'monitoring', 'security', 'feed', 'other', 'unknown',
-        );
+        ];
     }
 
     private static function cleanLines($value, int $maxLength): array
     {
         $items = self::toList($value);
-        $clean = array();
+        $clean = [];
         foreach ($items as $item) {
             $item = trim($item);
             if ('' === $item) {
@@ -199,7 +203,7 @@ final class Settings_2565_crawlmonitor
 
     private static function cleanIps($value): array
     {
-        $clean = array();
+        $clean = [];
         foreach (self::toList($value) as $item) {
             $item = trim($item);
             if ('' === $item) {
@@ -240,22 +244,23 @@ final class Settings_2565_crawlmonitor
     private static function toList($value): array
     {
         if (is_array($value)) {
-            $list = array();
+            $list = [];
             foreach ($value as $item) {
                 if (is_scalar($item)) {
                     $list[] = (string) $item;
                 }
             }
+
             return $list;
         }
         if (!is_scalar($value)) {
-            return array();
+            return [];
         }
 
         $string = (string) $value;
         $parts = preg_split('/[\r\n,]+/', $string);
 
-        return is_array($parts) ? $parts : array();
+        return is_array($parts) ? $parts : [];
     }
 
     private static function toBool($value): bool
@@ -264,7 +269,7 @@ final class Settings_2565_crawlmonitor
             return $value;
         }
         if (is_string($value)) {
-            return in_array(strtolower(trim($value)), array('1', 'true', 'yes', 'on'), true);
+            return in_array(strtolower(trim($value)), ['1', 'true', 'yes', 'on'], true);
         }
 
         return (bool) $value;
@@ -299,7 +304,7 @@ final class Settings_2565_crawlmonitor
         if (!is_scalar($value)) {
             return '';
         }
-        $value = str_replace(array("\r\n", "\r"), "\n", (string) $value);
+        $value = str_replace(["\r\n", "\r"], "\n", (string) $value);
         $value = str_replace("\0", '', $value);
         if ('' === trim($value)) {
             return '';

@@ -8,43 +8,48 @@ if (!defined('ZBP_PATH')) {
 
 final class Http_2565_crawlmonitor
 {
-    public static function post(string $url, string $body, array $headers = array(), int $timeout = 15): array
+    public static function post(string $url, string $body, array $headers = [], int $timeout = 15): array
     {
         return self::request('POST', $url, $body, $headers, $timeout, 0);
     }
 
     public static function get(string $url, int $timeout = 6, int $maxRedirects = 0): array
     {
-        return self::request('GET', $url, '', array(), $timeout, $maxRedirects);
+        return self::request('GET', $url, '', [], $timeout, $maxRedirects);
     }
 
     private static function request(string $method, string $url, string $body, array $headers, int $timeout, int $maxRedirects): array
     {
-        $out = array('ok' => false, 'code' => 0, 'body' => '', 'error' => '');
+        $out = ['ok' => false, 'code' => 0, 'body' => '', 'error' => ''];
         if ('' === $url) {
             $out['error'] = '请求地址为空';
+
             return $out;
         }
         $timeout = max(1, $timeout);
         $core = '\\Network';
         if (!class_exists($core) || !method_exists($core, 'Create')) {
             $out['error'] = 'Z-Blog Network 组件不可用';
+
             return $out;
         }
         $hasAgent = false;
         foreach ($headers as $header) {
             if (is_string($header) && 0 === stripos($header, 'User-Agent:')) {
                 $hasAgent = true;
+
                 break;
             }
         }
         if (!$hasAgent) {
             $headers[] = 'User-Agent: 2565-CrawlMonitor-ZBlog/1.0';
         }
+
         try {
             $http = $core::Create();
             if (!is_object($http)) {
                 $out['error'] = 'Z-Blog Network 无法发送请求';
+
                 return $out;
             }
             $http->open($method, $url);
@@ -59,9 +64,10 @@ final class Http_2565_crawlmonitor
             $ch = is_a($http, 'Network__curl') ? $http->ch : null;
             if (!is_object($ch)) {
                 $out['error'] = 'PHP cURL 扩展未启用，无法安全发送请求';
+
                 return $out;
             }
-            $options = array(
+            $options = [
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_HEADER => false,
                 CURLOPT_FOLLOWLOCATION => $maxRedirects > 0,
@@ -71,7 +77,7 @@ final class Http_2565_crawlmonitor
                 CURLOPT_SSL_VERIFYPEER => true,
                 CURLOPT_SSL_VERIFYHOST => 2,
                 CURLOPT_HTTPHEADER => $headers,
-            );
+            ];
             if ('POST' === $method) {
                 $options[CURLOPT_POST] = true;
                 $options[CURLOPT_POSTFIELDS] = $body;
@@ -84,6 +90,7 @@ final class Http_2565_crawlmonitor
                 if ('' === $out['error']) {
                     $out['error'] = '请求未完成';
                 }
+
                 return $out;
             }
             $out['ok'] = $out['code'] > 0;
@@ -94,6 +101,7 @@ final class Http_2565_crawlmonitor
         } catch (\Throwable $e) {
             $out['error'] = $e->getMessage();
         }
+
         return $out;
     }
 }

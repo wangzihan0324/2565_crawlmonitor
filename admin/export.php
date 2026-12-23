@@ -9,23 +9,27 @@ if ('GET' !== strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'))) {
     header('Allow: GET');
     header('Content-Type: text/plain; charset=utf-8');
     echo '仅支持 GET 请求。';
+
     exit;
 }
 
 if (!$zbp->CheckRights('root')) {
     $zbp->ShowError(6);
-    die();
+
+    exit;
 }
 
 if (!$zbp->CheckPlugin('2565_crawlmonitor')) {
     $zbp->ShowError(48);
-    die();
+
+    exit;
 }
 
 if (!wcm_zb_license_is_valid_2565_crawlmonitor()) {
     http_response_code(403);
     header('Content-Type: text/plain; charset=utf-8');
     echo '授权无效，无法导出。';
+
     exit;
 }
 
@@ -42,6 +46,7 @@ if (!headers_sent()) {
 $wcm_output = fopen('php://output', 'w');
 if (false === $wcm_output) {
     http_response_code(500);
+
     exit;
 }
 
@@ -49,10 +54,10 @@ fwrite($wcm_output, "\xEF\xBB\xBF");
 
 fputcsv(
     $wcm_output,
-    array('时间（UTC）', '爬虫标识', '爬虫名称', '类型', '厂商', '方法', '路径', '查询字符串', '状态码', '响应时间（毫秒）', 'IP', '用户代理', '来源', '已屏蔽'),
+    ['时间（UTC）', '爬虫标识', '爬虫名称', '类型', '厂商', '方法', '路径', '查询字符串', '状态码', '响应时间（毫秒）', 'IP', '用户代理', '来源', '已屏蔽'],
     ',',
     '"',
-    ''
+    '',
 );
 
 $wcm_csv_cell = static function ($value): string {
@@ -68,7 +73,7 @@ $wcm_csv_cell = static function ($value): string {
 };
 
 foreach ($wcm_rows as $wcm_row) {
-    $wcm_line = array(
+    $wcm_line = [
         gmdate('Y-m-d H:i:s', (int) $wcm_row['hit_Time']),
         (string) $wcm_row['hit_BotKey'],
         (string) $wcm_row['hit_BotName'],
@@ -83,10 +88,11 @@ foreach ($wcm_rows as $wcm_row) {
         (string) $wcm_row['hit_UA'],
         (string) $wcm_row['hit_Referer'],
         empty($wcm_row['hit_Blocked']) ? '否' : '是',
-    );
+    ];
 
     fputcsv($wcm_output, array_map($wcm_csv_cell, $wcm_line), ',', '"', '');
 }
 
 fclose($wcm_output);
+
 exit;

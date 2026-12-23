@@ -10,7 +10,7 @@ final class LogFilters_2565_crawlmonitor
 {
     public static function fromArray(array $source): array
     {
-        $filters = array();
+        $filters = [];
 
         $type = self::text($source, 'type');
         if ('ai' === $type || in_array($type, Storage_2565_crawlmonitor::types(), true)) {
@@ -40,7 +40,7 @@ final class LogFilters_2565_crawlmonitor
         $from = self::date(self::text($source, 'from'));
         $to = self::date(self::text($source, 'to'));
         if ('' !== $from && '' !== $to && $from > $to) {
-            list($from, $to) = array($to, $from);
+            list($from, $to) = [$to, $from];
         }
         if ('' !== $from) {
             $filters['from'] = $from;
@@ -50,7 +50,7 @@ final class LogFilters_2565_crawlmonitor
         }
 
         $days = (int) self::text($source, 'days');
-        if (in_array($days, array(7, 30, 90), true)) {
+        if (in_array($days, [7, 30, 90], true)) {
             $filters['days'] = $days;
         }
 

@@ -5,4 +5,5 @@ if (!defined('WCM_ZB_ADMIN')) {
 }
 
 $wcm_group = 'search';
+
 require __DIR__ . '/group.php';

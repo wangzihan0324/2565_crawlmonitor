@@ -40,13 +40,13 @@ function wcm_zb_push_crawlers_for_paths_2565_crawlmonitor(array $paths): array
 {
     global $zbp;
 
-    $normalized = array();
-    $variants = array();
+    $normalized = [];
+    $variants = [];
 
     foreach ($paths as $rawPath) {
         $path = wcm_zb_push_normalize_path_2565_crawlmonitor($rawPath);
         if (!isset($normalized[$path])) {
-            $normalized[$path] = array();
+            $normalized[$path] = [];
         }
 
         $bare = '/' === $path ? '/' : rtrim($path, '/');
@@ -56,7 +56,7 @@ function wcm_zb_push_crawlers_for_paths_2565_crawlmonitor(array $paths): array
         }
     }
 
-    if (array() === $variants || !is_object($zbp) || !isset($zbp->db) || !is_object($zbp->db)) {
+    if ([] === $variants || !is_object($zbp) || !isset($zbp->db) || !is_object($zbp->db)) {
         return $normalized;
     }
 
@@ -66,14 +66,14 @@ function wcm_zb_push_crawlers_for_paths_2565_crawlmonitor(array $paths): array
 
     $sql = $zbp->db->sql->get()
         ->select($table)
-        ->column(array('hit_Path', 'hit_BotKey'))
+        ->column(['hit_Path', 'hit_BotKey'])
         ->max('hit_BotName', 'bot_name')
         ->max('hit_Type', 'bot_type')
         ->count('*', 'hits')
         ->max('hit_Time', 'last_hit')
-        ->where(array('IN', 'hit_Path', array_keys($variants)))
-        ->groupBy(array('hit_Path', 'hit_BotKey'))
-        ->orderBy(array('hits' => 'DESC', 'hit_BotKey' => 'ASC'))
+        ->where(['IN', 'hit_Path', array_keys($variants)])
+        ->groupBy(['hit_Path', 'hit_BotKey'])
+        ->orderBy(['hits' => 'DESC', 'hit_BotKey' => 'ASC'])
         ->limit(5000)
         ->sql;
 
@@ -112,16 +112,17 @@ function wcm_zb_push_crawlers_for_paths_2565_crawlmonitor(array $paths): array
             if ($lastHit > $normalized[$target][$key]['last_hit']) {
                 $normalized[$target][$key]['last_hit'] = $lastHit;
             }
+
             continue;
         }
 
-        $normalized[$target][$key] = array(
+        $normalized[$target][$key] = [
             'bot_key'  => $key,
             'bot_name' => $name,
             'bot_type' => isset($row['bot_type']) ? (string) $row['bot_type'] : '',
             'hits'     => $hits,
             'last_hit' => $lastHit,
-        );
+        ];
     }
 
     foreach ($normalized as &$crawlers) {
@@ -133,7 +134,7 @@ function wcm_zb_push_crawlers_for_paths_2565_crawlmonitor(array $paths): array
                 }
 
                 return $b['hits'] <=> $a['hits'];
-            }
+            },
         );
 
         if (count($crawlers) > WCM_ZB_PUSH_CRAWLER_LIMIT) {

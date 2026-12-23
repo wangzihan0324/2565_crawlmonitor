@@ -4,8 +4,8 @@ if (!defined('WCM_ZB_ADMIN')) {
     exit;
 }
 
-$wcm_bots = isset($wcm_bots) && is_array($wcm_bots) ? $wcm_bots : array();
-$wcm_path_map = isset($wcm_top_paths_by_bot) && is_array($wcm_top_paths_by_bot) ? $wcm_top_paths_by_bot : array();
+$wcm_bots = isset($wcm_bots) && is_array($wcm_bots) ? $wcm_bots : [];
+$wcm_path_map = isset($wcm_top_paths_by_bot) && is_array($wcm_top_paths_by_bot) ? $wcm_top_paths_by_bot : [];
 $wcm_show_type = !empty($wcm_show_type);
 $wcm_table_title = isset($wcm_table_title) ? (string) $wcm_table_title : '所有爬虫';
 $wcm_table_desc = isset($wcm_table_desc) ? (string) $wcm_table_desc : '';
@@ -21,7 +21,7 @@ $wcm_table_desc = isset($wcm_table_desc) ? (string) $wcm_table_desc : '';
     </div>
 
     <div class="wcm-zb-card-body wcm-zb-card-body--table">
-        <?php if (array() === $wcm_bots) { ?>
+        <?php if ([] === $wcm_bots) { ?>
             <div class="wcm-zb-empty">
                 <p>尚未记录到该分组的爬虫流量。</p>
             </div>
@@ -52,18 +52,17 @@ $wcm_table_desc = isset($wcm_table_desc) ? (string) $wcm_table_desc : '';
                             $wcm_name = isset($wcm_bot['bot_name']) ? trim((string) $wcm_bot['bot_name']) : '';
                             $wcm_type = isset($wcm_bot['bot_type']) ? (string) $wcm_bot['bot_type'] : '';
                             $wcm_vendor = isset($wcm_bot['vendor']) ? (string) $wcm_bot['vendor'] : '';
-                            $wcm_paths = isset($wcm_path_map[$wcm_key]) && is_array($wcm_path_map[$wcm_key]) ? $wcm_path_map[$wcm_key] : array();
+                            $wcm_paths = isset($wcm_path_map[$wcm_key]) && is_array($wcm_path_map[$wcm_key]) ? $wcm_path_map[$wcm_key] : [];
                             $wcm_client = isset($wcm_bot['client_errors']) ? (int) $wcm_bot['client_errors'] : 0;
                             $wcm_server = isset($wcm_bot['server_errors']) ? (int) $wcm_bot['server_errors'] : 0;
                             $wcm_hits = isset($wcm_bot['hits']) ? (int) $wcm_bot['hits'] : 0;
                             $wcm_last = isset($wcm_bot['last_seen']) ? (int) $wcm_bot['last_seen'] : 0;
                             $wcm_block = isset($wcm_bot['blocked']) ? (int) $wcm_bot['blocked'] : 0;
-                            $wcm_label = '' !== $wcm_name ? $wcm_name : $wcm_key;
-                            ?>
+                            $wcm_label = '' !== $wcm_name ? $wcm_name : $wcm_key; ?>
                             <tr>
                                 <td>
                                     <?php if ('' !== $wcm_key) { ?>
-                                        <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', array('q' => $wcm_key))); ?>"><strong><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_label ? $wcm_label : '未知'); ?></strong></a>
+                                        <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', ['q' => $wcm_key])); ?>"><strong><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_label ? $wcm_label : '未知'); ?></strong></a>
                                     <?php } else { ?>
                                         <strong><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_label ? $wcm_label : '未知'); ?></strong>
                                     <?php } ?>
@@ -78,7 +77,7 @@ $wcm_table_desc = isset($wcm_table_desc) ? (string) $wcm_table_desc : '';
                                 <td><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_hits); ?></td>
                                 <td class="wcm-zb-nowrap"><?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_time_2565_crawlmonitor($wcm_last, 'Y-m-d H:i')); ?></td>
                                 <td>
-                                    <?php if (array() === $wcm_paths) { ?>
+                                    <?php if ([] === $wcm_paths) { ?>
                                         <span class="wcm-zb-muted">—</span>
                                     <?php } else { ?>
                                         <ul class="wcm-zb-top-paths">
@@ -87,20 +86,21 @@ $wcm_table_desc = isset($wcm_table_desc) ? (string) $wcm_table_desc : '';
                                                     continue;
                                                 }
                                                 $wcm_path = isset($wcm_path_row['request_path']) ? (string) $wcm_path_row['request_path'] : '';
-                                                $wcm_path_hits = isset($wcm_path_row['hits']) ? (int) $wcm_path_row['hits'] : 0;
-                                                ?>
+                                                $wcm_path_hits = isset($wcm_path_row['hits']) ? (int) $wcm_path_row['hits'] : 0; ?>
                                                 <li>
-                                                    <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', array('q' => $wcm_path))); ?>"><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_path ? $wcm_path : '/'); ?></a>
+                                                    <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('logs', ['q' => $wcm_path])); ?>"><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_path ? $wcm_path : '/'); ?></a>
                                                     <span class="wcm-zb-muted">(<?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_path_hits); ?>)</span>
                                                 </li>
-                                            <?php } ?>
+                                            <?php
+                                            } ?>
                                         </ul>
                                     <?php } ?>
                                 </td>
                                 <td class="wcm-zb-nowrap"><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_client) . ' / ' . wcm_zb_ui_num_2565_crawlmonitor($wcm_server); ?></td>
                                 <td><?php echo wcm_zb_ui_num_2565_crawlmonitor($wcm_block); ?></td>
                             </tr>
-                        <?php } ?>
+                        <?php
+                        } ?>
                     </tbody>
                 </table>
             </div>

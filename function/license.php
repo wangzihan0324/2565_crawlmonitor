@@ -50,18 +50,18 @@ function wcm_zb_license_verify_2565_crawlmonitor(string $code): array
     }
 
     $url = wcm_zb_license_api_base_2565_crawlmonitor() . '/api/v1/software-license/verify';
-    $payload = array(
+    $payload = [
         'code'     => $code,
         'site'     => wcm_zb_license_site_host_2565_crawlmonitor(),
         'software' => wcm_zb_license_software_2565_crawlmonitor(),
-    );
+    ];
 
     $body = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if (!is_string($body)) {
         $state = wcm_zb_license_temporary_error_state_2565_crawlmonitor(
             $code,
             '授权校验失败：请求数据无法编码，请检查授权码后重试。',
-            $previous
+            $previous,
         );
         wcm_zb_license_write_state_2565_crawlmonitor($state);
 
@@ -118,7 +118,7 @@ function wcm_zb_license_verify_2565_crawlmonitor(string $code): array
         $state = wcm_zb_license_temporary_error_state_2565_crawlmonitor(
             $code,
             '授权校验失败：授权服务器返回的数据缺少 valid 字段，请稍后重试。',
-            $previous
+            $previous,
         );
         wcm_zb_license_write_state_2565_crawlmonitor($state);
 
@@ -157,7 +157,7 @@ function wcm_zb_license_is_valid_2565_crawlmonitor(): bool
 
 function wcm_zb_license_default_state_2565_crawlmonitor(): array
 {
-    return array(
+    return [
         'valid'        => false,
         'code'         => '',
         'status'       => 'unlicensed',
@@ -167,6 +167,5 @@ function wcm_zb_license_default_state_2565_crawlmonitor(): array
         'message'      => '尚未验证授权。',
         'last_error'   => '',
         'last_success' => null,
-    );
+    ];
 }
-

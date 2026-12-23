@@ -30,8 +30,12 @@ function wcm_zb_license_api_base_2565_crawlmonitor(): string
 
     $base = rtrim($base, '/');
     $parts = @parse_url($base);
+    $scheme = is_array($parts) && isset($parts['scheme']) ? strtolower((string) $parts['scheme']) : '';
+    $host = is_array($parts) && isset($parts['host']) ? strtolower((string) $parts['host']) : '';
+    $localHost = in_array($host, ['localhost', '127.0.0.1', '::1'], true);
     if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])
-        || !in_array(strtolower($parts['scheme']), array('http', 'https'), true)) {
+        || !in_array($scheme, ['http', 'https'], true)
+        || ('http' === $scheme && !$localHost)) {
         $base = $default;
     }
 
@@ -40,7 +44,7 @@ function wcm_zb_license_api_base_2565_crawlmonitor(): string
 
 function wcm_zb_license_site_host_2565_crawlmonitor(): string
 {
-    $candidates = array();
+    $candidates = [];
 
     if (isset($_SERVER['HTTP_HOST'])) {
         $candidates[] = $_SERVER['HTTP_HOST'];
@@ -95,13 +99,13 @@ function wcm_zb_license_site_host_2565_crawlmonitor(): string
 
 function wcm_zb_license_http_post_2565_crawlmonitor(string $url, string $body): array
 {
-    $result = array('ok' => false, 'http_code' => 0, 'body' => '', 'error' => '');
+    $result = ['ok' => false, 'http_code' => 0, 'body' => '', 'error' => ''];
 
-    $headers = array(
+    $headers = [
         'Content-Type: application/json',
         'Accept: application/json',
         'Cache-Control: no-store',
-    );
+    ];
 
     try {
         $response = \WCM\Http_2565_crawlmonitor::post($url, $body, $headers, 8);
@@ -148,7 +152,7 @@ function wcm_zb_license_extract_message_2565_crawlmonitor(array $data, string $d
         }
     }
 
-    $candidate = trim(str_replace(array("\r\n", "\r", "\n"), ' ', $candidate));
+    $candidate = trim(str_replace(["\r\n", "\r", "\n"], ' ', $candidate));
 
     return '' === $candidate ? $default : wcm_zb_license_excerpt_2565_crawlmonitor($candidate, 500);
 }
