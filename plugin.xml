@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin version="php">
+<id>2565_crawlmonitor</id>
+<name>2565 爬虫监控</name>
+<url>https://www.2565.cn/crawler-monitor</url>
+<note>记录搜索爬虫、AI 爬虫与自动化访问，支持日志、自动屏蔽和搜索推送。</note>
+<description>在 Z-BlogPHP 本地记录爬虫访问，提供分类统计、日志筛选与 CSV 导出、自动屏蔽、robots.txt / llms.txt 管理和百度、Bing 推送。</description>
+<path>main.php</path>
+<include>include.php</include>
+<level>1</level>
+<author>
+  <name>2565</name>
+  <email></email>
+  <url>https://www.2565.cn</url>
+</author>
+<source>
+  <name></name>
+  <email></email>
+  <url></url>
+</source>
+<adapted>170000</adapted>
+<version>1.0.0</version>
+<pubdate>2026-12-23</pubdate>
+<modified>2026-12-23</modified>
+<price>0</price>
+<phpver>7.4</phpver>
+<advanced>
+  <dependency></dependency>
+  <rewritefunctions></rewritefunctions>
+  <existsfunctions></existsfunctions>
+  <conflict></conflict>
+</advanced>
+<sidebars>
+  <sidebar1></sidebar1>
+  <sidebar2></sidebar2>
+  <sidebar3></sidebar3>
+  <sidebar4></sidebar4>
+  <sidebar5></sidebar5>
+  <sidebar6></sidebar6>
+  <sidebar7></sidebar7>
+  <sidebar8></sidebar8>
+  <sidebar9></sidebar9>
+</sidebars>
+</plugin>
