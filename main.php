@@ -106,7 +106,6 @@ if ('' !== $wcm_action) {
             'collect_enabled'  => wcm_zb_ui_post_bool_2565_crawlmonitor('collect_enabled'),
             'retention_days'   => $retention_days,
             'retention_max'    => $retention_max,
-            'license_api_base' => isset($_POST['license_api_base']) && is_scalar($_POST['license_api_base']) ? trim((string) $_POST['license_api_base']) : '',
         ];
         if (wcm_zb_ui_update_settings_2565_crawlmonitor($patch)) {
             $zbp->SetHint('good', '设置已保存');
@@ -130,74 +129,6 @@ if ('' !== $wcm_action) {
         exit;
     }
 
-    if ('license_verify' === $wcm_action) {
-        $code = isset($_POST['license_code']) && is_scalar($_POST['license_code']) ? trim((string) $_POST['license_code']) : '';
-        if ('' === $code) {
-            $zbp->SetHint('bad', '请输入授权码');
-            Redirect('./main.php?tab=settings#wcm-license');
-
-            exit;
-        }
-
-        $valid = false;
-        $message = '';
-
-        try {
-            $result = wcm_zb_license_verify_2565_crawlmonitor($code);
-            if (is_array($result)) {
-                if (array_key_exists('valid', $result)) {
-                    $valid = (bool) $result['valid'];
-                } elseif (isset($result['status']) && in_array(strtolower((string) $result['status']), ['active', 'valid'], true)) {
-                    $valid = true;
-                } elseif (isset($result['code']) && is_numeric($result['code'])) {
-                    $valid = (int) $result['code'] >= 200 && (int) $result['code'] < 300;
-                }
-                foreach (['message', 'error', 'msg'] as $field) {
-                    if (isset($result[$field]) && is_scalar($result[$field]) && '' !== (string) $result[$field]) {
-                        $message = (string) $result[$field];
-
-                        break;
-                    }
-                }
-            } elseif (is_bool($result)) {
-                $valid = $result;
-            } elseif (is_numeric($result)) {
-                $valid = ((int) $result) > 0;
-            }
-        } catch (\Throwable $e) {
-            $valid = false;
-            $message = $e->getMessage();
-        }
-
-        if ($valid) {
-            $zbp->SetHint('good', '' !== $message ? $message : '授权验证成功，已保存授权码');
-        } else {
-            $zbp->SetHint('bad', '' !== $message ? $message : '授权验证失败，请检查授权码后重试');
-        }
-        Redirect('./main.php?tab=settings#wcm-license');
-
-        exit;
-    }
-
-    if ('license_clear' === $wcm_action) {
-        try {
-            wcm_zb_license_clear_2565_crawlmonitor();
-            $zbp->SetHint('good', '授权已清除');
-        } catch (\Throwable $e) {
-            $zbp->SetHint('bad', '清除授权失败，请稍后重试');
-        }
-        Redirect('./main.php?tab=settings#wcm-license');
-
-        exit;
-    }
-
-    if ('license_notice_dismiss' === $wcm_action) {
-        wcm_zb_license_dismiss_notice_2565_crawlmonitor();
-        $zbp->SetHint('good', '已关闭授权提示，未绑定授权不影响使用');
-        Redirect('./main.php?tab=overview');
-
-        exit;
-    }
 }
 
 /* -------------------------------------------------------------------------
@@ -217,18 +148,9 @@ $wcm_tabs = [
 ];
 
 $wcm_tab = wcm_zb_ui_get_2565_crawlmonitor('tab', 'overview');
-if ('license' === $wcm_tab) {
-    // 兼容旧链接：授权已经并入设置的「可选授权」区域。
-    Redirect('./main.php?tab=settings#wcm-license');
-
-    exit;
-}
 if (!is_string($wcm_tab) || !isset($wcm_tabs[$wcm_tab])) {
     $wcm_tab = 'overview';
 }
-
-$wcm_license_prompt = !wcm_zb_ui_license_valid_2565_crawlmonitor()
-    && !wcm_zb_license_notice_dismissed_2565_crawlmonitor();
 
 $wcm_settings = wcm_zb_settings_2565_crawlmonitor();
 
@@ -262,24 +184,6 @@ require $blogpath . 'zb_system/admin/admin_top.php';
                 <?php
                 } ?>
             </nav>
-
-            <?php if ($wcm_license_prompt) { ?>
-                <div class="wcm-zb-note wcm-zb-license-prompt">
-                    <i class="icon-info" aria-hidden="true"></i>
-                    <div class="wcm-zb-license-prompt__text">
-                        <strong>2565 授权码是可选的。</strong>
-                        不填写也能使用全部功能；需要登记授权时，可在「设置」中手动绑定。
-                    </div>
-                    <div class="wcm-zb-license-prompt__actions">
-                        <a href="<?php echo wcm_zb_ui_e_2565_crawlmonitor(wcm_zb_ui_url_2565_crawlmonitor('settings')); ?>#wcm-license">查看授权</a>
-                        <form method="post" action="main.php">
-                            <input type="hidden" name="wcm_action" value="license_notice_dismiss">
-                            <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($zbp->GetCSRFToken()); ?>">
-                            <button type="submit" class="wcm-zb-btn wcm-zb-btn--ghost wcm-zb-btn--sm">暂不授权，继续使用</button>
-                        </form>
-                    </div>
-                </div>
-            <?php } ?>
 
             <div class="wcm-zb-tab-content">
                 <?php

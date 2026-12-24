@@ -10,8 +10,6 @@ final class Settings_2565_crawlmonitor
 {
     public const CONFIG_NAME = '2565_crawlmonitor';
     public const KEY = 'wcm_settings';
-    public const LICENSE_KEY = 'wcm_license';
-    public const DEFAULT_API_BASE = 'https://www.2565.cn';
 
     public static function defaults(): array
     {
@@ -23,7 +21,6 @@ final class Settings_2565_crawlmonitor
             'blocking_ips'       => [],
             'retention_days'     => 30,
             'retention_max'      => 50000,
-            'license_api_base'   => self::DEFAULT_API_BASE,
             'push_enabled'       => false,
             'push_baidu_token'   => '',
             'push_indexnow_key'  => '',
@@ -123,24 +120,6 @@ final class Settings_2565_crawlmonitor
             10000000,
             50000,
         );
-
-        $base = isset($settings['license_api_base']) && is_string($settings['license_api_base'])
-            ? trim($settings['license_api_base'])
-            : '';
-        if ('' === $base) {
-            $base = self::DEFAULT_API_BASE;
-        }
-        $base = rtrim($base, '/');
-        $parts = parse_url($base);
-        $scheme = is_array($parts) && isset($parts['scheme']) ? strtolower((string) $parts['scheme']) : '';
-        $host = is_array($parts) && isset($parts['host']) ? strtolower((string) $parts['host']) : '';
-        $localHost = in_array($host, ['localhost', '127.0.0.1', '::1'], true);
-        if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])
-            || !in_array($scheme, ['http', 'https'], true)
-            || ('http' === $scheme && !$localHost)) {
-            $base = self::DEFAULT_API_BASE;
-        }
-        $settings['license_api_base'] = $base;
 
         $settings['push_baidu_token'] = self::cleanText(
             isset($settings['push_baidu_token']) ? $settings['push_baidu_token'] : '',

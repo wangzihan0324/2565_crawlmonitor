@@ -7,7 +7,6 @@ if (!defined('WCM_ZB_ADMIN')) {
 $wcm_collect = !empty($wcm_settings['collect_enabled']);
 $wcm_retention_days = max(0, min(3650, (int) $wcm_settings['retention_days']));
 $wcm_retention_max = max(0, min(10000000, (int) $wcm_settings['retention_max']));
-$wcm_api_base = (string) $wcm_settings['license_api_base'];
 ?>
 
 <form method="post" action="main.php?tab=settings" class="wcm-zb-form" autocomplete="off">
@@ -78,28 +77,6 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
         </div>
     </section>
 
-    <section class="wcm-zb-card">
-        <div class="wcm-zb-card-head">
-            <div>
-                <h3 class="wcm-zb-card-title">高级</h3>
-                <p class="wcm-zb-card-sub">通常无需修改。仅支持 HTTPS 地址（本机调试可用 localhost / 127.0.0.1 的 HTTP）。修改后可在本页下方「授权码（可选）」重新验证。</p>
-            </div>
-        </div>
-        <div class="wcm-zb-card-body">
-            <div class="wcm-zb-field">
-                <div class="wcm-zb-field-label">
-                    <label for="wcm-license-api-base">授权 API 地址（可选）</label>
-                    <p>仅在你手动验证授权码时使用；不影响插件其它功能。</p>
-                </div>
-                <div class="wcm-zb-field-control">
-                    <input class="wcm-zb-input wcm-zb-input--wide wcm-zb-mono" type="text" id="wcm-license-api-base" name="license_api_base"
-                           value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_api_base); ?>" placeholder="https://www.2565.cn" spellcheck="false" autocomplete="off">
-                    <p class="wcm-zb-help">留空会恢复默认值 https://www.2565.cn。本地调试时也可以填写本地授权服务地址。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <div class="wcm-zb-form-foot">
         <button type="submit" class="wcm-zb-btn wcm-zb-btn--primary">保存设置</button>
     </div>
@@ -109,7 +86,7 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
     <div class="wcm-zb-card-head">
         <div>
             <h3 class="wcm-zb-card-title">清空日志</h3>
-            <p class="wcm-zb-card-sub">删除全部爬虫命中记录。插件设置、自动屏蔽规则与已保存的授权信息不受影响。</p>
+            <p class="wcm-zb-card-sub">删除全部爬虫命中记录。插件设置与自动屏蔽规则不受影响。</p>
         </div>
     </div>
     <div class="wcm-zb-card-body">
@@ -124,5 +101,3 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
         </form>
     </div>
 </section>
-
-<?php require __DIR__ . '/license.php'; ?>

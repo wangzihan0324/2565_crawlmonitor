@@ -263,28 +263,6 @@
     color: #64480f;
 }
 
-#divMain2 .wcm-zb .wcm-zb-license-prompt {
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-prompt__text {
-    flex: 1 1 360px;
-    min-width: 0;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-prompt__actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-left: auto;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-prompt__actions form {
-    margin: 0;
-}
-
 /* --------------------------------------------------------------------------
    KPI cards
    -------------------------------------------------------------------------- */
@@ -1178,10 +1156,6 @@
     color: #8a93ae;
 }
 
-#divMain2 .wcm-zb .wcm-zb-error-text {
-    color: #a6402f;
-}
-
 /* --------------------------------------------------------------------------
    Pagination
    -------------------------------------------------------------------------- */
@@ -1304,131 +1278,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   License
+   Inline code
    -------------------------------------------------------------------------- */
-
-#divMain2 .wcm-zb .wcm-zb-license-card .wcm-zb-card-body {
-    padding-top: 14px;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-banner {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 22px 24px;
-    color: #fff;
-    background:
-        radial-gradient(480px 200px at 95% -40%, rgba(160, 120, 255, .6), transparent 68%),
-        linear-gradient(112deg, #0d1a58 0%, #2a2b9d 56%, #612cc5 100%);
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-banner--invalid {
-    background:
-        radial-gradient(480px 200px at 95% -40%, rgba(140, 160, 220, .35), transparent 68%),
-        linear-gradient(112deg, #1b2547 0%, #313e68 65%, #46517a 100%);
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-icon {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    border: 1px solid rgba(255, 255, 255, .22);
-    border-radius: 5px;
-    background: rgba(255, 255, 255, .13);
-    color: #fff;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-icon i {
-    font-size: 24px;
-    line-height: 1;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-copy {
-    min-width: 0;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-title {
-    margin: 0 0 3px;
-    padding: 0;
-    border: 0;
-    color: #fff;
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-desc {
-    margin: 0;
-    max-width: 700px;
-    color: rgba(255, 255, 255, .79);
-    font-size: 12.5px;
-    line-height: 1.65;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-center {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 1px;
-    margin-left: auto;
-    padding: 7px 12px;
-    border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: 5px;
-    background: rgba(255, 255, 255, .12);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.5;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-center:hover {
-    background: rgba(255, 255, 255, .21);
-    color: #fff;
-    text-decoration: none;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-center i {
-    font-size: 16px;
-}
-
-#divMain2 .wcm-zb .wcm-zb-kv {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 36px;
-    margin: 0;
-}
-
-#divMain2 .wcm-zb .wcm-zb-kv-row {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    padding: 11px 0;
-    border-bottom: 1px solid #eef1f8;
-}
-
-#divMain2 .wcm-zb .wcm-zb-kv-row dt {
-    flex: none;
-    width: 84px;
-    margin: 0;
-    color: #77809d;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.6;
-}
-
-#divMain2 .wcm-zb .wcm-zb-kv-row dd {
-    min-width: 0;
-    margin: 0;
-    color: #222b4c;
-    font-size: 12.5px;
-    line-height: 1.6;
-    word-break: break-word;
-}
 
 #divMain2 .wcm-zb .wcm-zb-code {
     padding: 2px 6px;
@@ -1440,36 +1291,6 @@
     font-size: 11.5px;
     line-height: 1.6;
     word-break: break-all;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-form {
-    margin: 0;
-    max-width: 800px;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-form-label {
-    display: block;
-    margin-bottom: 7px;
-    color: #1b2447;
-    font-size: 12.5px;
-    font-weight: 600;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-form-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-form-row .wcm-zb-input {
-    flex: 1 1 320px;
-    width: auto;
-    max-width: 560px;
-}
-
-#divMain2 .wcm-zb .wcm-zb-license-clear .wcm-zb-card-body form {
-    margin: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -1648,18 +1469,6 @@
         padding: 16px 0;
     }
 
-    #divMain2 .wcm-zb .wcm-zb-kv {
-        grid-template-columns: 1fr;
-    }
-
-    #divMain2 .wcm-zb .wcm-zb-license-banner {
-        flex-wrap: wrap;
-        align-items: flex-start;
-    }
-
-    #divMain2 .wcm-zb .wcm-zb-license-center {
-        margin-left: 0;
-    }
 }
 
 @media (max-width: 640px) {

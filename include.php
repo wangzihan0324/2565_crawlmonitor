@@ -32,12 +32,6 @@ require_once __DIR__ . '/class/llms.php';
 
 require_once __DIR__ . '/function.php';
 
-require_once __DIR__ . '/function/license-api.php';
-
-require_once __DIR__ . '/function/license-state.php';
-
-require_once __DIR__ . '/function/license.php';
-
 require_once __DIR__ . '/function/push-store.php';
 
 require_once __DIR__ . '/function/push-client.php';

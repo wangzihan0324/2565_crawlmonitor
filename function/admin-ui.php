@@ -183,35 +183,6 @@ function wcm_zb_ui_status_tone_2565_crawlmonitor($status)
     return 'muted';
 }
 
-function wcm_zb_ui_license_valid_2565_crawlmonitor()
-{
-    return (bool) wcm_zb_license_is_valid_2565_crawlmonitor();
-}
-
-function wcm_zb_ui_license_label_2565_crawlmonitor($state)
-{
-    $status = isset($state['status']) && is_scalar($state['status']) ? strtolower((string) $state['status']) : '';
-    $valid = !empty($state['valid']);
-
-    if ($valid || in_array($status, ['active', 'valid'], true)) {
-        return ['授权已绑定', 'ok'];
-    }
-    if (in_array($status, ['expired'], true)) {
-        return ['授权已过期', 'warn'];
-    }
-    if (in_array($status, ['invalid', 'revoked'], true)) {
-        return ['授权验证未通过', 'bad'];
-    }
-    if (in_array($status, ['error'], true)) {
-        return ['校验异常', 'warn'];
-    }
-    if ('' === $status || in_array($status, ['unlicensed', 'inactive'], true)) {
-        return ['未绑定授权码（可选）', 'muted'];
-    }
-
-    return [$status, 'muted'];
-}
-
 function wcm_zb_ui_update_settings_2565_crawlmonitor($patch)
 {
     try {
