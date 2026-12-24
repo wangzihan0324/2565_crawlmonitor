@@ -82,14 +82,14 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
         <div class="wcm-zb-card-head">
             <div>
                 <h3 class="wcm-zb-card-title">高级</h3>
-                <p class="wcm-zb-card-sub">通常无需修改。仅支持 HTTPS 地址（本机调试可用 localhost / 127.0.0.1 的 HTTP）。修改后请到「授权」页重新验证。</p>
+                <p class="wcm-zb-card-sub">通常无需修改。仅支持 HTTPS 地址（本机调试可用 localhost / 127.0.0.1 的 HTTP）。修改后可在本页下方「授权码（可选）」重新验证。</p>
             </div>
         </div>
         <div class="wcm-zb-card-body">
             <div class="wcm-zb-field">
                 <div class="wcm-zb-field-label">
-                    <label for="wcm-license-api-base">授权 API 地址</label>
-                    <p>授权校验与用户中心链接使用的服务地址。</p>
+                    <label for="wcm-license-api-base">授权 API 地址（可选）</label>
+                    <p>仅在你手动验证授权码时使用；不影响插件其它功能。</p>
                 </div>
                 <div class="wcm-zb-field-control">
                     <input class="wcm-zb-input wcm-zb-input--wide wcm-zb-mono" type="text" id="wcm-license-api-base" name="license_api_base"
@@ -109,7 +109,7 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
     <div class="wcm-zb-card-head">
         <div>
             <h3 class="wcm-zb-card-title">清空日志</h3>
-            <p class="wcm-zb-card-sub">删除全部爬虫命中记录。插件设置、自动屏蔽规则与授权状态不受影响。</p>
+            <p class="wcm-zb-card-sub">删除全部爬虫命中记录。插件设置、自动屏蔽规则与已保存的授权信息不受影响。</p>
         </div>
     </div>
     <div class="wcm-zb-card-body">
@@ -124,3 +124,5 @@ $wcm_api_base = (string) $wcm_settings['license_api_base'];
         </form>
     </div>
 </section>
+
+<?php require __DIR__ . '/license.php'; ?>

@@ -25,11 +25,6 @@ abstract class PolicyFile_2565_crawlmonitor
         return (bool) Settings_2565_crawlmonitor::get(static::key() . '_enabled', true);
     }
 
-    public static function isLicensed(): bool
-    {
-        return wcm_zb_license_is_valid_2565_crawlmonitor();
-    }
-
     public static function editableContent(): string
     {
         $saved = Settings_2565_crawlmonitor::get(static::key() . '_content', '');
@@ -88,7 +83,7 @@ abstract class PolicyFile_2565_crawlmonitor
             return $out;
         }
 
-        if (!static::isLicensed() || !static::isEnabled()) {
+        if (!static::isEnabled()) {
             return static::removeOwned();
         }
 
@@ -168,12 +163,6 @@ abstract class PolicyFile_2565_crawlmonitor
         $path = static::path();
         $out = ['status' => 'error', 'message' => '', 'path' => $path, 'backup' => ''];
 
-        if (!static::isLicensed()) {
-            $out['message'] = '授权无效，不能覆盖 ' . static::filename() . '。';
-
-            return $out;
-        }
-
         if (!static::isEnabled()) {
             $out['message'] = '请先启用 ' . static::filename() . '，再覆盖物理文件。';
 
@@ -221,7 +210,7 @@ abstract class PolicyFile_2565_crawlmonitor
             $key = static::key();
             $hash = (string) Settings_2565_crawlmonitor::get($key . '_file_hash', '');
 
-            if (!static::isLicensed() || !static::isEnabled()) {
+            if (!static::isEnabled()) {
                 if ('' !== $hash) {
                     static::removeOwned();
                 }

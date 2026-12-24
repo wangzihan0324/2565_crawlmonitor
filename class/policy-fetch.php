@@ -68,9 +68,6 @@ trait PolicyFileFetch_2565_crawlmonitor
         if (!static::isEnabled() && $result['exists']) {
             $reasons[] = 'disabled_but_served';
         }
-        if (!static::isLicensed() && $result['exists']) {
-            $reasons[] = 'license_invalid_but_served';
-        }
         if (static::isEnabled() && '' !== trim($result['local_content']) && !$result['exists']) {
             $reasons[] = 'not_served';
         }

@@ -263,6 +263,28 @@
     color: #64480f;
 }
 
+#divMain2 .wcm-zb .wcm-zb-license-prompt {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#divMain2 .wcm-zb .wcm-zb-license-prompt__text {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+#divMain2 .wcm-zb .wcm-zb-license-prompt__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-left: auto;
+}
+
+#divMain2 .wcm-zb .wcm-zb-license-prompt__actions form {
+    margin: 0;
+}
+
 /* --------------------------------------------------------------------------
    KPI cards
    -------------------------------------------------------------------------- */

@@ -41,10 +41,6 @@ final class Collector_2565_crawlmonitor
     public static function process($originalUrl = '', $url = ''): void
     {
         try {
-            if (!wcm_zb_license_is_valid_2565_crawlmonitor()) {
-                return;
-            }
-
             $settings = Settings_2565_crawlmonitor::all();
             $collect = !empty($settings['collect_enabled']);
             $blocking = !empty($settings['blocking_enabled']);

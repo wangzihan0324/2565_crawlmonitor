@@ -17,6 +17,28 @@ function wcm_zb_license_config_2565_crawlmonitor()
     return is_object($config) ? $config : null;
 }
 
+function wcm_zb_license_notice_dismissed_2565_crawlmonitor(): bool
+{
+    $config = wcm_zb_license_config_2565_crawlmonitor();
+
+    return null !== $config && !empty($config->wcm_license_notice_dismissed);
+}
+
+function wcm_zb_license_dismiss_notice_2565_crawlmonitor(): bool
+{
+    global $zbp;
+
+    $config = wcm_zb_license_config_2565_crawlmonitor();
+    if (null === $config || !is_object($zbp) || !method_exists($zbp, 'SaveConfig')) {
+        return false;
+    }
+
+    $config->wcm_license_notice_dismissed = '1';
+    $zbp->SaveConfig('2565_crawlmonitor');
+
+    return true;
+}
+
 function wcm_zb_license_read_stored_2565_crawlmonitor()
 {
     $config = wcm_zb_license_config_2565_crawlmonitor();
@@ -379,7 +401,7 @@ function wcm_zb_license_default_message_2565_crawlmonitor(bool $valid, string $s
 
     $status = strtolower($status);
     if ('unverified' === $status || 'unlicensed' === $status || 'inactive' === $status) {
-        return '尚未验证授权。';
+        return '未绑定授权码（可选，不影响使用）。';
     }
     if ('expired' === $status) {
         return '授权已过期，请重新验证或续期。';

@@ -194,19 +194,19 @@ function wcm_zb_ui_license_label_2565_crawlmonitor($state)
     $valid = !empty($state['valid']);
 
     if ($valid || in_array($status, ['active', 'valid'], true)) {
-        return ['授权有效', 'ok'];
+        return ['授权已绑定', 'ok'];
     }
     if (in_array($status, ['expired'], true)) {
         return ['授权已过期', 'warn'];
     }
     if (in_array($status, ['invalid', 'revoked'], true)) {
-        return ['授权无效', 'bad'];
+        return ['授权验证未通过', 'bad'];
     }
     if (in_array($status, ['error'], true)) {
         return ['校验异常', 'warn'];
     }
     if ('' === $status || in_array($status, ['unlicensed', 'inactive'], true)) {
-        return ['未授权', 'muted'];
+        return ['未绑定授权码（可选）', 'muted'];
     }
 
     return [$status, 'muted'];

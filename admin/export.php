@@ -25,14 +25,6 @@ if (!$zbp->CheckPlugin('2565_crawlmonitor')) {
     exit;
 }
 
-if (!wcm_zb_license_is_valid_2565_crawlmonitor()) {
-    http_response_code(403);
-    header('Content-Type: text/plain; charset=utf-8');
-    echo '授权无效，无法导出。';
-
-    exit;
-}
-
 $wcm_filters = \WCM\LogFilters_2565_crawlmonitor::fromArray($_GET);
 $wcm_rows = \WCM\Storage_2565_crawlmonitor::exportHits($wcm_filters);
 

@@ -4,7 +4,7 @@
 <name>2565 爬虫监控</name>
 <url>https://www.2565.cn/</url>
 <note>记录搜索爬虫、AI 爬虫与自动化访问，支持日志、自动屏蔽和搜索推送。</note>
-<description>在 Z-BlogPHP 本地记录爬虫访问，提供分类统计、日志筛选与 CSV 导出、自动屏蔽、robots.txt / llms.txt 管理和百度、IndexNow 推送。使用前需注册 2565 账号并免费获取授权码。</description>
+<description>在 Z-BlogPHP 本地记录爬虫访问，提供分类统计、日志筛选与 CSV 导出、自动屏蔽、robots.txt / llms.txt 管理和百度、IndexNow 推送。无需注册或登录 2565 也能使用完整功能，授权码为可选服务。</description>
 <path>main.php</path>
 <include>include.php</include>
 <level>1</level>
@@ -19,7 +19,7 @@
   <url></url>
 </source>
 <adapted>170000</adapted>
-<version>1.0.5</version>
+<version>1.0.6</version>
 <pubdate>2026-12-24</pubdate>
 <modified>2026-12-24</modified>
 <price>0</price>

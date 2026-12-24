@@ -20,6 +20,12 @@ $wcm_license_checked = isset($wcm_license['checked_at']) ? $wcm_license['checked
 $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_license['last_error']) ? trim((string) $wcm_license['last_error']) : '';
 ?>
 
+<div id="wcm-license">
+<div class="wcm-zb-note">
+    <i class="icon-info" aria-hidden="true"></i>
+    <div><strong>授权完全可选。</strong>不填写授权码也可以使用全部功能；只有点击「验证并保存」时才会访问 2565 授权服务，不会自动校验。</div>
+</div>
+
 <?php if ($wcm_license_valid && '' !== $wcm_license_last_error) { ?>
     <div class="wcm-zb-note wcm-zb-note--warn">
         <i class="icon-exclamation-triangle" aria-hidden="true"></i>
@@ -32,7 +38,7 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
         <span class="wcm-zb-license-icon"><i class="icon-<?php echo $wcm_license_valid ? 'shield-check' : 'key'; ?>" aria-hidden="true"></i></span>
         <div class="wcm-zb-license-copy">
             <h3 class="wcm-zb-license-title"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_license_label); ?></h3>
-            <p class="wcm-zb-license-desc"><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_license_message ? $wcm_license_message : ($wcm_license_valid ? '授权有效。' : '尚未验证授权。')); ?></p>
+            <p class="wcm-zb-license-desc"><?php echo wcm_zb_ui_e_2565_crawlmonitor('' !== $wcm_license_message ? $wcm_license_message : ($wcm_license_valid ? '授权已绑定。' : '未绑定授权码（不影响使用）。')); ?></p>
         </div>
         <a class="wcm-zb-license-center" href="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_user_center); ?>" target="_blank" rel="noopener noreferrer">
             2565 用户中心 <i class="icon-arrow-right-short" aria-hidden="true"></i>
@@ -46,7 +52,7 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
                     <?php if ('' !== $wcm_license_code) { ?>
                         <code class="wcm-zb-code"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_license_code); ?></code>
                     <?php } else { ?>
-                        <span class="wcm-zb-muted">未保存授权码</span>
+                        <span class="wcm-zb-muted">未绑定授权码（不影响使用）</span>
                     <?php } ?>
                 </dd>
             </div>
@@ -81,12 +87,12 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
 <section class="wcm-zb-card">
     <div class="wcm-zb-card-head">
         <div>
-            <h3 class="wcm-zb-card-title">输入授权码</h3>
-            <p class="wcm-zb-card-sub">提交后调用 2565 授权服务验证，并保存结果。</p>
+            <h3 class="wcm-zb-card-title">绑定授权码（可选）</h3>
+            <p class="wcm-zb-card-sub">只有点击「验证并保存」时才会调用 2565 授权服务；不填写也不影响任何功能。</p>
         </div>
     </div>
     <div class="wcm-zb-card-body">
-        <form method="post" action="main.php?tab=license" class="wcm-zb-license-form" autocomplete="off">
+        <form method="post" action="main.php?tab=settings" class="wcm-zb-license-form" autocomplete="off">
             <input type="hidden" name="wcm_action" value="license_verify">
             <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($zbp->GetCSRFToken()); ?>">
             <label class="wcm-zb-license-form-label" for="wcm-license-code">授权码</label>
@@ -95,7 +101,7 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
                        value="" placeholder="粘贴 2565 授权码" spellcheck="false" autocomplete="off" required>
                 <button type="submit" class="wcm-zb-btn wcm-zb-btn--primary">验证并保存</button>
             </div>
-            <p class="wcm-zb-help">授权码只保存在本机数据库中。验证失败时会显示授权服务返回的原因。</p>
+            <p class="wcm-zb-help">授权码只保存在本机数据库中。验证会发送授权码、站点 host 和软件标识 zblog；不验证时不会发起请求。</p>
         </form>
     </div>
 </section>
@@ -103,19 +109,20 @@ $wcm_license_last_error = isset($wcm_license['last_error']) && is_scalar($wcm_li
 <section class="wcm-zb-card wcm-zb-license-clear">
     <div class="wcm-zb-card-head">
         <div>
-            <h3 class="wcm-zb-card-title">清除授权</h3>
-            <p class="wcm-zb-card-sub">移除本机保存的授权状态。插件设置、日志与屏蔽规则不会受影响。</p>
+            <h3 class="wcm-zb-card-title">清除已保存的授权码</h3>
+            <p class="wcm-zb-card-sub">只移除本机保存的授权信息；采集、屏蔽、策略文件、推送和其它设置都不受影响。</p>
         </div>
     </div>
     <div class="wcm-zb-card-body">
-        <form method="post" action="main.php?tab=license"
-              data-wcm-confirm="确定要清除当前授权吗？清除后自动屏蔽与搜索推送会停止，直到重新验证授权。">
+        <form method="post" action="main.php?tab=settings"
+              data-wcm-confirm="确定要清除本机保存的授权信息吗？所有功能和其它设置都不受影响。">
             <input type="hidden" name="wcm_action" value="license_clear">
             <input type="hidden" name="csrfToken" value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($zbp->GetCSRFToken()); ?>">
             <button type="submit" class="wcm-zb-btn wcm-zb-btn--danger">
                 <i class="icon-trash" aria-hidden="true"></i>
-                清除授权
+                清除授权信息
             </button>
         </form>
     </div>
 </section>
+</div>

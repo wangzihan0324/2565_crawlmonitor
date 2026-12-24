@@ -31,7 +31,6 @@ $wcm_reason_messages = [
     'remote_content_differs' => '线上内容与插件中配置的内容不同。',
     'unreachable' => '无法获取线上文件。',
     'disabled_but_served' => '插件已停用该内容，但线上 URL 仍返回了文件，可能是站点根目录的用户文件。',
-    'license_invalid_but_served' => '授权无效，但线上 URL 仍返回了文件，可能是站点根目录的用户文件。',
 ];
 ?>
 <div class="wcm-rb-scan">

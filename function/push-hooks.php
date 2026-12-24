@@ -176,14 +176,6 @@ function wcm_zb_push_post_2565_crawlmonitor($post)
             return null;
         }
 
-        try {
-            if (!wcm_zb_license_is_valid_2565_crawlmonitor()) {
-                return null;
-            }
-        } catch (\Throwable $e) {
-            return null;
-        }
-
         $url = trim((string) $post->Url);
         if ('' === $url) {
             return null;

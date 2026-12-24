@@ -35,13 +35,6 @@ if (!in_array($wcm_action, $wcm_actions, true)) {
 
 CheckIsRefererValid();
 
-if (!wcm_zb_license_is_valid_2565_crawlmonitor()) {
-    $zbp->SetHint('bad', '当前授权无效，请先验证授权后再操作');
-    Redirect('../main.php?tab=license');
-
-    exit;
-}
-
 $wcm_kind = false === strpos($wcm_action, 'llms') ? 'robots' : 'llms';
 $wcm_class = 'robots' === $wcm_kind ? '\\WCM\\Robots_2565_crawlmonitor' : '\\WCM\\Llms_2565_crawlmonitor';
 $wcm_filename = 'robots' === $wcm_kind ? 'robots.txt' : 'llms.txt';

@@ -164,7 +164,7 @@ function wcm_zb_license_default_state_2565_crawlmonitor(): array
         'plan'         => '',
         'expires_at'   => null,
         'checked_at'   => 0,
-        'message'      => '尚未验证授权。',
+        'message'      => '未绑定授权码（可选，不影响使用）。',
         'last_error'   => '',
         'last_success' => null,
     ];
