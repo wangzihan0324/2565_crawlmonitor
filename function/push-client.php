@@ -11,6 +11,8 @@ define('WCM_ZB_PUSH_CLIENT_LOADED', true);
 
 require_once __DIR__ . '/push-store.php';
 
+require_once __DIR__ . '/../class/settings.php';
+
 if (!defined('WCM_ZB_PUSH_HTTP_TIMEOUT')) {
     define('WCM_ZB_PUSH_HTTP_TIMEOUT', 15);
 }
@@ -131,14 +133,20 @@ function wcm_zb_push_parse_baidu_response_2565_crawlmonitor($response): array
     return ['status' => 'success', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($body, 1000), 'http_code' => $code];
 }
 
-function wcm_zb_push_parse_bing_response_2565_crawlmonitor($response): array
+function wcm_zb_push_parse_indexnow_response_2565_crawlmonitor($response): array
 {
     $response = wcm_zb_push_normalize_http_response_2565_crawlmonitor($response);
     $code = $response['code'];
     $body = trim($response['body']);
 
-    if ('' !== $response['error']) {
-        return ['status' => 'failed', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($response['error'], 1000), 'http_code' => $code];
+    if ('' !== $response['error'] || $code <= 0) {
+        $error = '' !== $response['error'] ? $response['error'] : '网络请求失败';
+
+        return [
+            'status'    => 'failed',
+            'message'   => wcm_zb_push_plain_text_2565_crawlmonitor('IndexNow 请求失败：' . $error, 1000),
+            'http_code' => $code,
+        ];
     }
 
     if ($code < 200 || $code >= 300) {
@@ -149,16 +157,12 @@ function wcm_zb_push_parse_bing_response_2565_crawlmonitor($response): array
         ];
     }
 
-    $data = json_decode($body, true);
-    if (is_array($data) && (!empty($data['ErrorCode']) || !empty($data['Message']))) {
-        $message = 'HTTP ' . $code . ': ErrorCode '
-            . (isset($data['ErrorCode']) ? (string) $data['ErrorCode'] : '0')
-            . ': ' . (isset($data['Message']) ? (string) $data['Message'] : '');
-
-        return ['status' => 'failed', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($message, 1000), 'http_code' => $code];
-    }
-
-    return ['status' => 'success', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($body, 1000), 'http_code' => $code];
+    // IndexNow 成功后常返回空 body，不能按 JSON 解析；2xx 即为成功。
+    return [
+        'status'    => 'success',
+        'message'   => wcm_zb_push_plain_text_2565_crawlmonitor($body, 1000),
+        'http_code' => $code,
+    ];
 }
 
 function wcm_zb_push_baidu_2565_crawlmonitor(string $site_url, string $token, string $url): array
@@ -170,43 +174,52 @@ function wcm_zb_push_baidu_2565_crawlmonitor(string $site_url, string $token, st
     return wcm_zb_push_parse_baidu_response_2565_crawlmonitor($response);
 }
 
-function wcm_zb_push_bing_2565_crawlmonitor(string $site_url, string $key, string $url): array
+function wcm_zb_push_indexnow_key_location_2565_crawlmonitor(string $site_url): string
 {
-    $base = rtrim($site_url, '/');
-    $attempts = [$base . '/', $base];
-    $messages = [];
-    $last_code = 0;
+    return rtrim($site_url, '/') . '/zb_users/plugin/2565_crawlmonitor/admin/indexnow-key.php';
+}
 
-    foreach ($attempts as $candidate) {
-        $endpoint = 'https://ssl.bing.com/webmaster/api.svc/json/SubmitUrl?apikey=' . rawurlencode($key);
-        $payload = json_encode(['siteUrl' => $candidate, 'url' => $url]);
-
-        if (!is_string($payload)) {
-            return ['status' => 'failed', 'message' => '无法编码 Bing 请求', 'http_code' => 0];
-        }
-
-        $response = wcm_zb_push_http_post_2565_crawlmonitor(
-            $endpoint,
-            $payload,
-            [
-                'Content-Type: application/json; charset=utf-8',
-                'Accept: application/json',
-                'charset: utf-8',
-            ],
-        );
-        $result = wcm_zb_push_parse_bing_response_2565_crawlmonitor($response);
-        $last_code = (int) $result['http_code'];
-
-        if ('success' === $result['status']) {
-            return $result;
-        }
-
-        $messages[] = 'siteUrl=' . $candidate . ': ' . $result['message'];
-    }
+function wcm_zb_push_indexnow_payload_2565_crawlmonitor(string $site_url, string $key, string $url): array
+{
+    $host = parse_url($site_url, PHP_URL_HOST);
 
     return [
-        'status'    => 'failed',
-        'message'   => wcm_zb_push_plain_text_2565_crawlmonitor(implode(' | ', $messages), 1000),
-        'http_code' => $last_code,
+        'host'        => is_string($host) ? $host : '',
+        'key'         => $key,
+        'keyLocation' => wcm_zb_push_indexnow_key_location_2565_crawlmonitor($site_url),
+        'urlList'     => [$url],
     ];
+}
+
+function wcm_zb_push_indexnow_2565_crawlmonitor(string $site_url, string $key, string $url): array
+{
+    $key = trim($key);
+    if ('' === $key) {
+        return ['status' => 'failed', 'message' => 'IndexNow Key 为空，未提交', 'http_code' => 0];
+    }
+    if (!\WCM\Settings_2565_crawlmonitor::isIndexNowKeyValid($key)) {
+        return ['status' => 'failed', 'message' => 'IndexNow Key 格式无效：需为 8–128 位字母、数字或连字符', 'http_code' => 0];
+    }
+
+    $site_url = rtrim(trim($site_url), '/');
+    $payload = wcm_zb_push_indexnow_payload_2565_crawlmonitor($site_url, $key, $url);
+    if ('' === $payload['host']) {
+        return ['status' => 'failed', 'message' => '站点地址无效，无法确定 IndexNow host', 'http_code' => 0];
+    }
+
+    $body = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if (!is_string($body)) {
+        return ['status' => 'failed', 'message' => '无法编码 IndexNow 请求', 'http_code' => 0];
+    }
+
+    $response = wcm_zb_push_http_post_2565_crawlmonitor(
+        'https://api.indexnow.org/indexnow',
+        $body,
+        [
+            'Content-Type: application/json; charset=utf-8',
+            'Accept: application/json, text/plain, */*',
+        ],
+    );
+
+    return wcm_zb_push_parse_indexnow_response_2565_crawlmonitor($response);
 }

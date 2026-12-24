@@ -79,10 +79,20 @@ if ('' !== $wcm_action) {
     }
 
     if ('save_push' === $wcm_action) {
+        $indexnow_key = isset($_POST['push_indexnow_key']) && is_scalar($_POST['push_indexnow_key'])
+            ? trim((string) $_POST['push_indexnow_key'])
+            : '';
+        if ('' !== $indexnow_key && !\WCM\Settings_2565_crawlmonitor::isIndexNowKeyValid($indexnow_key)) {
+            $zbp->SetHint('bad', 'IndexNow Key 格式不正确：需为 8–128 位字母、数字或连字符');
+            Redirect('./main.php?tab=push');
+
+            exit;
+        }
+
         $patch = [
-            'push_enabled'     => wcm_zb_ui_post_bool_2565_crawlmonitor('push_enabled'),
-            'push_baidu_token' => isset($_POST['push_baidu_token']) && is_scalar($_POST['push_baidu_token']) ? trim((string) $_POST['push_baidu_token']) : '',
-            'push_bing_key'    => isset($_POST['push_bing_key']) && is_scalar($_POST['push_bing_key']) ? trim((string) $_POST['push_bing_key']) : '',
+            'push_enabled'      => wcm_zb_ui_post_bool_2565_crawlmonitor('push_enabled'),
+            'push_baidu_token'  => isset($_POST['push_baidu_token']) && is_scalar($_POST['push_baidu_token']) ? trim((string) $_POST['push_baidu_token']) : '',
+            'push_indexnow_key' => $indexnow_key,
         ];
         if (wcm_zb_ui_update_settings_2565_crawlmonitor($patch)) {
             $zbp->SetHint('good', '搜索推送设置已保存');

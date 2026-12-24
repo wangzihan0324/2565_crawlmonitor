@@ -26,7 +26,7 @@ final class Settings_2565_crawlmonitor
             'license_api_base'   => self::DEFAULT_API_BASE,
             'push_enabled'       => false,
             'push_baidu_token'   => '',
-            'push_bing_key'      => '',
+            'push_indexnow_key'  => '',
             'robots_enabled'     => true,
             'robots_content'     => '',
             'robots_file_hash'   => '',
@@ -146,8 +146,8 @@ final class Settings_2565_crawlmonitor
             isset($settings['push_baidu_token']) ? $settings['push_baidu_token'] : '',
             1000,
         );
-        $settings['push_bing_key'] = self::cleanText(
-            isset($settings['push_bing_key']) ? $settings['push_bing_key'] : '',
+        $settings['push_indexnow_key'] = self::cleanText(
+            isset($settings['push_indexnow_key']) ? $settings['push_indexnow_key'] : '',
             1000,
         );
 
@@ -164,7 +164,13 @@ final class Settings_2565_crawlmonitor
             $settings[$policy . '_file_hash'] = preg_match('/^[a-f0-9]{64}$/', $hash) ? $hash : '';
         }
 
-        return $settings;
+        // 只保存当前版本认识的设置项，旧版推送字段不会被继续读取或写回。
+        return array_intersect_key($settings, self::defaults());
+    }
+
+    public static function isIndexNowKeyValid($key): bool
+    {
+        return is_string($key) && 1 === preg_match('/^[A-Za-z0-9-]{8,128}$/D', $key);
     }
 
     private static function allowedTypes(): array

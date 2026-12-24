@@ -1,5 +1,12 @@
 # 更新记录
 
+## 1.0.5
+
+- 将 Bing Webmaster 推送切换为 IndexNow（`https://api.indexnow.org/indexnow`），改用独立的 `push_indexnow_key` 设置。
+- 新增公开的 IndexNow Key 验证文件 `admin/indexnow-key.php`，按设置自动输出 Key；Key 需为 8–128 位字母、数字或连字符。
+- IndexNow Key 支持手动填写，也可点击「生成随机 Key」自动填入。
+- 旧的 Bing API Key 不再读取或使用；推送记录继续使用原有 `bing_*` 数据库列，不改表结构。
+
 ## 1.0.4
 
 - 后台 CSS/JS 改由 `Filter_Plugin_Admin_Header` 钩子统一输出，并改用 Heredoc + `strtr` 模板。

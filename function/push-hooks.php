@@ -168,11 +168,11 @@ function wcm_zb_push_post_2565_crawlmonitor($post)
         $baidu_token = isset($settings['push_baidu_token']) && is_scalar($settings['push_baidu_token'])
             ? trim((string) $settings['push_baidu_token'])
             : '';
-        $bing_key = isset($settings['push_bing_key']) && is_scalar($settings['push_bing_key'])
-            ? trim((string) $settings['push_bing_key'])
+        $indexnow_key = isset($settings['push_indexnow_key']) && is_scalar($settings['push_indexnow_key'])
+            ? trim((string) $settings['push_indexnow_key'])
             : '';
 
-        if ('' === $baidu_token && '' === $bing_key) {
+        if ('' === $baidu_token && '' === $indexnow_key) {
             return null;
         }
 
@@ -191,7 +191,7 @@ function wcm_zb_push_post_2565_crawlmonitor($post)
 
         $site_url = wcm_zb_push_site_url_2565_crawlmonitor();
         $baidu = ['status' => '', 'message' => '', 'http_code' => 0];
-        $bing = ['status' => '', 'message' => '', 'http_code' => 0];
+        $indexnow = ['status' => '', 'message' => '', 'http_code' => 0];
 
         if ('' !== $baidu_token) {
             try {
@@ -201,11 +201,11 @@ function wcm_zb_push_post_2565_crawlmonitor($post)
             }
         }
 
-        if ('' !== $bing_key) {
+        if ('' !== $indexnow_key) {
             try {
-                $bing = wcm_zb_push_bing_2565_crawlmonitor($site_url, $bing_key, $url);
+                $indexnow = wcm_zb_push_indexnow_2565_crawlmonitor($site_url, $indexnow_key, $url);
             } catch (\Throwable $e) {
-                $bing = ['status' => 'failed', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($e->getMessage(), 1000), 'http_code' => 0];
+                $indexnow = ['status' => 'failed', 'message' => wcm_zb_push_plain_text_2565_crawlmonitor($e->getMessage(), 1000), 'http_code' => 0];
             }
         }
 
@@ -227,10 +227,11 @@ function wcm_zb_push_post_2565_crawlmonitor($post)
             'time'            => $now,
             'baidu_status'    => (string) $baidu['status'],
             'baidu_message'   => (string) $baidu['message'],
-            'bing_status'     => (string) $bing['status'],
-            'bing_message'    => (string) $bing['message'],
+            // bing_* 是旧表列名，继续承载 IndexNow 推送结果以兼容现有数据表。
+            'bing_status'     => (string) $indexnow['status'],
+            'bing_message'    => (string) $indexnow['message'],
             'baidu_http_code' => isset($baidu['http_code']) ? (int) $baidu['http_code'] : 0,
-            'bing_http_code'  => isset($bing['http_code']) ? (int) $bing['http_code'] : 0,
+            'bing_http_code'  => isset($indexnow['http_code']) ? (int) $indexnow['http_code'] : 0,
         ];
 
         $id = wcm_zb_push_save_record_2565_crawlmonitor($record);

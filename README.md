@@ -20,7 +20,7 @@
 - `class/`：设置、存储、统计、爬虫识别、策略文件等类与 trait。
 - `function/`：授权、推送和后台 UI 等按职责拆分的函数。
 - `main.php`、`main-tab/`、`views/`：后台主入口和页面模板。
-- `admin/`：导出、robots.txt / llms.txt 动作入口。
+- `admin/`：导出、robots.txt / llms.txt 动作入口和 IndexNow Key 验证文件。
 - `css/`、`script/`：样式与脚本；`assets/` 为随插件提供的第三方图表库。
 
 GitHub Actions 会运行 `wdssmq/zbp-app-lint`，推送 `v*` 标签时由 `wdssmq/zbp-app-pack` 自动打包并发布 `.zba`。
@@ -39,7 +39,7 @@ GitHub Actions 会运行 `wdssmq/zbp-app-lint`，推送 `v*` 标签时由 `wdssm
 - 概览、分类页、日志筛选与 CSV 导出。
 - 自动屏蔽：按类型、爬虫或 IP。屏蔽的请求仍会记入日志。
 - robots.txt / llms.txt：生成、编辑、分析，并写入站点根目录。
-- 文章和页面发布后推送百度、Bing，并保留推送记录。
+- 文章和页面发布后推送百度、IndexNow，并保留推送记录。IndexNow Key 需为 8–128 位字母、数字或连字符；留空则不推送。
 
 ## 说明
 

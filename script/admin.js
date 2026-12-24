@@ -57,6 +57,24 @@
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 
+  function createIndexNowKey() {
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      let bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+
+      return Array.prototype.map.call(bytes, function(byte) {
+        return byte.toString(16).padStart(2, "0");
+      }).join("");
+    }
+
+    let key = "";
+    while (key.length < 32) {
+      key += Math.floor(Math.random() * 0x100000000).toString(16).padStart(8, "0");
+    }
+
+    return key.slice(0, 32);
+  }
+
   function buildDoughnutTooltipLabel(context) {
     let value = context.raw;
     let total = 0;
@@ -284,6 +302,20 @@
         } else {
           form.submit();
         }
+      });
+    });
+
+    /* IndexNow Key 可一键随机生成，也可以继续手动填写。 */
+    each(root.querySelectorAll("[data-wcm-generate-indexnow]"), function(button) {
+      button.addEventListener("click", function() {
+        let target = document.getElementById(button.getAttribute("data-wcm-generate-indexnow") || "");
+        if (!target) {
+          return;
+        }
+
+        target.value = createIndexNowKey();
+        target.focus();
+        target.dispatchEvent(new Event("input", { bubbles: true }));
       });
     });
 

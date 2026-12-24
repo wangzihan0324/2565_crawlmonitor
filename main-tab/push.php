@@ -62,12 +62,15 @@ $wcm_push_state = function ($status) {
 
             <div class="wcm-zb-field">
                 <div class="wcm-zb-field-label">
-                    <label for="wcm-push-bing-key">Bing API Key</label>
+                    <label for="wcm-push-indexnow-key">IndexNow Key</label>
                 </div>
                 <div class="wcm-zb-field-control">
-                    <input class="wcm-zb-input wcm-zb-input--wide wcm-zb-mono" type="text" id="wcm-push-bing-key" name="push_bing_key"
-                           value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_settings['push_bing_key']); ?>" spellcheck="false" autocomplete="off">
-                    <p class="wcm-zb-help">来自 Bing Webmaster Tools。留空则不推送 Bing。</p>
+                    <input class="wcm-zb-input wcm-zb-input--wide wcm-zb-mono" type="text" id="wcm-push-indexnow-key" name="push_indexnow_key"
+                           value="<?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_settings['push_indexnow_key']); ?>"
+                           minlength="8" maxlength="128" pattern="[A-Za-z0-9-]{8,128}" spellcheck="false" autocomplete="off">
+                    <p class="wcm-zb-help">8–128 位字母、数字或连字符。可手动填写，也可以点「生成随机 Key」自动填入；保存后插件自动在站点提供验证文件。留空则不推送 IndexNow。</p>
+                    <button type="button" class="wcm-zb-btn wcm-zb-btn--ghost wcm-zb-btn--sm"
+                            data-wcm-generate-indexnow="wcm-push-indexnow-key">生成随机 Key</button>
                 </div>
             </div>
 
@@ -156,7 +159,7 @@ $wcm_push_state = function ($status) {
                             <td class="wcm-zb-nowrap"><span class="wcm-zb-time"><?php echo wcm_zb_ui_e_2565_crawlmonitor($wcm_row_published); ?></span></td>
                             <td>
                                 <div class="wcm-zb-push-state">
-                                    <?php foreach (['baidu' => '百度', 'bing' => 'Bing'] as $wcm_push_service => $wcm_push_service_label) {
+                                    <?php foreach (['baidu' => '百度', 'bing' => 'IndexNow'] as $wcm_push_service => $wcm_push_service_label) {
                                         $wcm_push_status = isset($wcm_push_row[$wcm_push_service . '_status']) ? (string) $wcm_push_row[$wcm_push_service . '_status'] : '';
                                         $wcm_push_message = isset($wcm_push_row[$wcm_push_service . '_message']) ? trim((string) $wcm_push_row[$wcm_push_service . '_message']) : '';
                                         $wcm_push_badge = $wcm_push_state($wcm_push_status);
