@@ -62,7 +62,7 @@ function wcm_zb_push_crawlers_for_paths_2565_crawlmonitor(array $paths): array
 
     $table = class_exists('\\WCM\\Storage_2565_crawlmonitor')
         ? \WCM\Storage_2565_crawlmonitor::tableName()
-        : $zbp->db->dbpre . 'wcm_hits';
+        : $zbp->db->dbpre . 'plugin_2565_crawlmonitor_hits';
 
     $sql = $zbp->db->sql->get()
         ->select($table)
