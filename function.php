@@ -109,15 +109,6 @@ function wcm_zb_admin_left_menu_2565_crawlmonitor(&$leftmenus): void
         '',
     );
 
-    $leftmenus['nav_2565official'] = MakeLeftMenu(
-        'root',
-        '2565官方',
-        'https://www.2565.cn/',
-        'nav_2565official',
-        'a2565official',
-        '',
-        'icon-window-fill',
-    );
 }
 
 function InstallPlugin_2565_crawlmonitor(): void
