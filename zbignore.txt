@@ -5,6 +5,7 @@ zbignore.txt
 .editorconfig
 README.md
 CHANGELOG.md
+NOTICE.md
 vendor/composer/installed.json
 vendor/composer/installed.php
 vendor/composer/InstalledVersions.php

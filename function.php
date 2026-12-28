@@ -108,7 +108,6 @@ function wcm_zb_admin_left_menu_2565_crawlmonitor(&$leftmenus): void
         $zbp->host . 'zb_users/plugin/2565_crawlmonitor/logo.png',
         '',
     );
-
 }
 
 function InstallPlugin_2565_crawlmonitor(): void

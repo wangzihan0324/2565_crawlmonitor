@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.0.8
+
+- 按 Z-Blog 应用收录维护者 wdssmq（沉冰浮水）的纠偏意见：扩充 `zbignore.txt` 打包排除清单，排除 `.editorconfig`、Markdown 文档以及 `vendor/composer/` 中不影响自动加载的辅助文件，让 `.zba` 包不携带这些开发文件。
+- 修正推送详情页（`function/push-details.php`）回退查询仍使用旧表名 `wcm_hits` 的问题，统一为规范表名 `plugin_2565_crawlmonitor_hits`。
+- 移除后台左侧「2565官方」菜单入口，并修复对应的代码检查空白行。
+
 ## 1.0.7
 
 - 彻底移除 2565 授权码、账号验证及相关授权服务调用：删除授权页面、授权提示、授权设置项和验证代码。
